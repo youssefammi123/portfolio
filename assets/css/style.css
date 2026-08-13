@@ -2798,6 +2798,29 @@ textarea.form-input::-webkit-resizer { display: none; }
   transition: transform var(--transition-1), border-color var(--transition-1), background var(--transition-1);
 }
 
+.project-modal-video {
+  margin-top: 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--jet);
+  background: hsl(240, 2%, 8%);
+}
+
+.project-modal-video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: min(52vh, 480px);
+  background: #000;
+}
+
+.project-modal-video-caption {
+  padding: 10px 12px 12px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+}
+
 .project-modal-link ion-icon {
   font-size: 18px;
 }

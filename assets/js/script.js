@@ -368,16 +368,21 @@ const PROJECTS = {
   },
   "nlp-cv": {
     title: "NLP CV Analysis System",
-    meta: "3D Smart Factory · July 2024 — February 2025 · Mohammedia",
+    meta: "3D Smart Factory · PFA · juil. 2024 — févr. 2025 · Mohammedia",
     image: "./assets/images/project-nlp-cv.jpg",
-    logo: "",
-    text: "PFA internship: a React + Flask platform that reads CVs, matches skills to job descriptions, and generates adaptive recruitment tests in real time with RAG and LLMs (including GPT-4).",
+    logo: "./assets/images/logos/3d-smart-factory.png",
+    video: "./assets/videos/nlp-cv-demo.mp4",
+    videoCaption: "Démo applicative — analyse de CV & tests adaptatifs (RAG / LLM)",
+    link: "https://www.linkedin.com/posts/youssef-am_nlp-rag-llm-activity-7268365782978289664-m_I_",
+    linkLabel: "Voir le post LinkedIn + démo",
+    linkIcon: "logo-linkedin",
+    text: "Stage PFA chez 3D Smart Factory : application React + Flask pour analyser des CV (extraction de compétences vs fiches de poste) et générer des tests de recrutement adaptatifs en temps réel avec RAG et LLM (GPT-4). Livré en équipe sous Scrum.",
     points: [
-      "Skill extraction and comparison against job requirements.",
-      "Question bank by difficulty, with live adaptive testing.",
-      "Team delivery under Scrum with GitHub and REST APIs."
+      "Extraction et comparaison des compétences par rapport aux job descriptions.",
+      "Générateur de questions adaptatives (RAG / LLM) pour des évaluations live.",
+      "App React + Flask, APIs REST, GitHub — équipe PFA encadrée (Thierry Bertin Gardelle)."
     ],
-    tags: ["NLP", "RAG", "LLM", "GPT-4", "React", "Flask", "API", "Scrum"]
+    tags: ["NLP", "RAG", "LLM", "GPT-4", "React", "Flask", "API", "Scrum", "3D Smart Factory"]
   },
   "azure-de": {
     title: "Azure Data Engineering",
@@ -411,17 +416,19 @@ const PROJECTS = {
     tags: ["Grafana", "Kafka", "Spark", "InfluxDB", "ZooKeeper", "Docker Compose", "Yahoo Finance", "GitHub"]
   },
   "aws-ms": {
-    title: "Microservices & CI/CD on AWS",
-    meta: "AWS Academy · 2024",
-    image: "./assets/images/project-aws.jpg",
-    logo: "",
-    text: "Moved a monolith to microservices on AWS and wired a continuous delivery path so each service can ship independently.",
+    title: "AWS — Monolithe → Microservices & CI/CD",
+    meta: "ENSAO · Projet AWS · Transition monolithique → microservices",
+    image: "./assets/images/project-aws-cicd-arch.png?v=1",
+    extra: "./assets/images/project-aws.jpg",
+    logo: "./assets/images/logos/ensao.png",
+    diagram: true,
+    text: "Transformation d'une application monolithique vers des microservices sur AWS pour gagner en scalabilité, maintenabilité et efficacité de déploiement. Pipeline CI/CD automatisé jusqu'à ECS Fargate, derrière un load balancer haute disponibilité.",
     points: [
-      "Images in ECR, source in CodeCommit, flow in CodePipeline + CodeDeploy.",
-      "Runtime on ECS Fargate behind a load balancer.",
-      "Blue/green style updates for safer releases."
+      "ECR pour les images Docker ; CodeCommit pour le code et les specs (task definition ECS, appspec CodeDeploy).",
+      "CodePipeline orchestre le flux ; CodeDeploy automatise les mises à jour sans interruption.",
+      "Runtime ECS Fargate dans un VPC (subnets publics, Internet Gateway, Application Load Balancer) — microservices mis à jour indépendamment."
     ],
-    tags: ["AWS", "ECS Fargate", "ECR", "CodePipeline", "Docker", "CI/CD"]
+    tags: ["AWS", "ECS Fargate", "ECR", "CodeCommit", "CodePipeline", "CodeDeploy", "Docker", "Load Balancer", "CI/CD", "Microservices"]
   },
   "face-cnn": {
     title: "Facial Expression Recognition",
@@ -497,6 +504,11 @@ const openProjectModal = function (id) {
   const galleryEl = projectModal.querySelector("[data-project-modal-gallery]");
   const linkEl = projectModal.querySelector("[data-project-modal-link]");
   const linkText = projectModal.querySelector("[data-project-modal-link-text]");
+  const linkIcon = projectModal.querySelector("[data-project-modal-link-icon]");
+  const videoWrap = projectModal.querySelector("[data-project-modal-video-wrap]");
+  const videoEl = projectModal.querySelector("[data-project-modal-video]");
+  const videoSrc = projectModal.querySelector("[data-project-modal-video-src]");
+  const videoCaption = projectModal.querySelector("[data-project-modal-video-caption]");
 
   img.src = project.image;
   img.alt = project.title;
@@ -526,9 +538,27 @@ const openProjectModal = function (id) {
   if (project.link && linkEl) {
     linkEl.href = project.link;
     if (linkText) linkText.textContent = project.linkLabel || "View on GitHub";
+    if (linkIcon) linkIcon.setAttribute("name", project.linkIcon || "logo-github");
     linkEl.hidden = false;
   } else if (linkEl) {
     linkEl.hidden = true;
+  }
+
+  if (project.video && videoWrap && videoEl && videoSrc) {
+    videoSrc.src = project.video;
+    videoEl.load();
+    if (videoCaption) {
+      videoCaption.textContent = project.videoCaption || "Démo vidéo";
+      videoCaption.hidden = !project.videoCaption;
+    }
+    videoWrap.hidden = false;
+  } else if (videoWrap) {
+    if (videoEl) {
+      videoEl.pause();
+      if (videoSrc) videoSrc.removeAttribute("src");
+      videoEl.load();
+    }
+    videoWrap.hidden = true;
   }
 
   if (galleryEl) {
@@ -554,7 +584,7 @@ const openProjectModal = function (id) {
     extraImg.src = project.extra;
     extraImg.alt = project.title + " — detail";
     extraWrap.hidden = false;
-    if (/architecture/i.test(project.extra)) {
+    if (/architecture|cicd-arch|aws-cicd-arch/i.test(project.extra)) {
       extraWrap.classList.remove("is-ui");
       extraWrap.classList.add("is-diagram-extra");
     } else if (project.ui) {
@@ -594,6 +624,8 @@ const openProjectModal = function (id) {
 
 const closeProjectModal = function () {
   if (!projectModal || !projectModal.classList.contains("active")) return;
+  const videoEl = projectModal.querySelector("[data-project-modal-video]");
+  if (videoEl) videoEl.pause();
   projectModal.classList.remove("active");
   document.body.style.overflow = "";
   setTimeout(function () {
