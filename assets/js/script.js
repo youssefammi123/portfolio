@@ -370,9 +370,11 @@ const PROJECTS = {
     title: "NLP CV Analysis System",
     meta: "3D Smart Factory · PFA · juil. 2024 — févr. 2025 · Mohammedia",
     image: "./assets/images/project-nlp-cv.jpg",
+    extra: "./assets/images/project-nlp-cv-architecture.png",
     logo: "./assets/images/logos/3d-smart-factory.png",
     video: "./assets/videos/nlp-cv-demo.mp4",
     videoCaption: "Démo applicative — analyse de CV & tests adaptatifs (RAG / LLM)",
+    diagram: true,
     link: "https://www.linkedin.com/posts/youssef-am_nlp-rag-llm-activity-7268365782978289664-m_I_",
     linkLabel: "Voir le post LinkedIn + démo",
     linkIcon: "logo-linkedin",
@@ -380,9 +382,10 @@ const PROJECTS = {
     points: [
       "Extraction et comparaison des compétences par rapport aux job descriptions.",
       "Générateur de questions adaptatives (RAG / LLM) pour des évaluations live.",
+      "Pipeline embeddings (LangChain, Hugging Face, Llama) + collections ChromaDB (CV, jobs, questions).",
       "App React + Flask, APIs REST, GitHub — équipe PFA encadrée (Thierry Bertin Gardelle)."
     ],
-    tags: ["NLP", "RAG", "LLM", "GPT-4", "React", "Flask", "API", "Scrum", "3D Smart Factory"]
+    tags: ["NLP", "RAG", "LLM", "GPT-4", "LangChain", "ChromaDB", "React", "Flask", "API", "Scrum", "3D Smart Factory"]
   },
   "azure-de": {
     title: "Azure Data Engineering",
