@@ -162,6 +162,7 @@ html {
 body {
   background: var(--smoky-black);
   overflow-x: hidden;
+  position: relative;
 }
 
 body.is-loading {
@@ -170,19 +171,112 @@ body.is-loading {
 
 body.is-loading .site-main {
   opacity: 0;
-  transform: translateY(14px) scale(0.985);
-  filter: blur(6px);
+  transform: translateY(18px) scale(0.98);
+  filter: blur(8px);
   pointer-events: none;
 }
 
 .site-main {
+  position: relative;
+  z-index: 2;
   opacity: 1;
   transform: none;
   filter: none;
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
-    filter 0.65s ease 0.05s;
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+    filter 0.75s ease 0.05s;
+}
+
+/*-----------------------------------*\
+  #FX BACKGROUND
+\*-----------------------------------*/
+
+.fx-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.fx-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation: orbFloat 14s ease-in-out infinite;
+}
+
+.fx-orb-1 {
+  width: 420px;
+  height: 420px;
+  left: -8%;
+  top: 12%;
+  background: radial-gradient(circle, hsl(45, 90%, 55% / 0.35), transparent 70%);
+}
+
+.fx-orb-2 {
+  width: 360px;
+  height: 360px;
+  right: -6%;
+  bottom: 18%;
+  background: radial-gradient(circle, hsl(28, 95%, 52% / 0.28), transparent 70%);
+  animation-delay: -4s;
+  animation-duration: 18s;
+}
+
+.fx-orb-3 {
+  width: 280px;
+  height: 280px;
+  left: 40%;
+  top: 60%;
+  background: radial-gradient(circle, hsl(45, 70%, 48% / 0.18), transparent 70%);
+  animation-delay: -8s;
+  animation-duration: 16s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.08); }
+}
+
+.fx-cursor-spot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(circle, hsl(45, 90%, 55% / 0.14), transparent 70%);
+  transition: opacity 0.35s ease;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.fx-cursor-spot.is-on { opacity: 1; }
+
+.project-item > a {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.project-item > a:hover {
+  box-shadow: 0 18px 40px hsla(0, 0%, 0%, 0.35);
 }
 
 /*-----------------------------------*\
@@ -196,79 +290,164 @@ body.is-loading .site-main {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 80% 60% at 50% 35%, hsl(45, 54%, 20% / 0.22), transparent 60%),
-    linear-gradient(160deg, hsl(240, 2%, 10%) 0%, hsl(240, 2%, 6%) 55%, hsl(240, 1%, 4%) 100%);
+    radial-gradient(ellipse 70% 50% at 50% 40%, hsl(45, 80%, 30% / 0.18), transparent 65%),
+    linear-gradient(165deg, hsl(240, 3%, 8%) 0%, hsl(240, 2%, 4%) 100%);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.55s,
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.65s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-intro-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    hsla(0, 0%, 100%, 0.015) 2px,
+    hsla(0, 0%, 100%, 0.015) 4px
+  );
+  pointer-events: none;
+  opacity: 0.5;
 }
 
 .site-intro.is-done {
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.04);
+  transform: scale(1.06);
   pointer-events: none;
 }
 
 .site-intro-inner {
   position: relative;
+  width: min(520px, 92vw);
+  text-align: left;
+  padding: 28px 24px;
+}
+
+.site-intro-terminal {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.92rem;
+  color: hsl(45, 90%, 70%);
+  margin-bottom: 18px;
+  min-height: 1.4em;
+  white-space: pre-wrap;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.site-intro-terminal.is-fade,
+.site-intro-boot.is-fade {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.t-prompt { color: hsl(45, 100%, 62%); }
+.t-caret {
+  display: inline-block;
+  margin-left: 2px;
+  animation: caretBlink 0.9s steps(1) infinite;
+  color: hsl(45, 100%, 62%);
+}
+
+@keyframes caretBlink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.site-intro-boot {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  color: hsl(0, 0%, 72%);
+  margin: 0 0 20px;
+  line-height: 1.85;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.site-intro-boot li {
+  opacity: 0;
+  animation: introRise 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.site-intro-boot li:nth-child(1) { animation-delay: 0.02s; }
+.site-intro-boot li:nth-child(2) { animation-delay: 0.05s; }
+.site-intro-boot li:nth-child(3) { animation-delay: 0.08s; }
+.site-intro-boot li:nth-child(4) { animation-delay: 0.11s; }
+
+.t-ok { color: hsl(95, 60%, 55%); margin-right: 6px; display: inline; }
+
+.site-intro-hero {
   text-align: center;
-  padding: 24px;
-  animation: introRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-intro-hero.is-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .site-intro-ring {
   position: absolute;
   left: 50%;
-  top: 28px;
-  width: 108px;
-  height: 108px;
-  margin-left: -54px;
+  top: 0;
+  width: 118px;
+  height: 118px;
+  margin-left: -59px;
   border-radius: 50%;
-  border: 1px solid hsl(45, 54%, 58% / 0.35);
+  border: 1px solid hsl(45, 90%, 58% / 0.4);
+  box-shadow: 0 0 40px hsl(45, 90%, 50% / 0.25);
   animation: introPulse 1.6s ease-in-out infinite;
   pointer-events: none;
 }
 
 .site-intro-avatar {
-  width: 88px;
-  height: 88px;
+  position: relative;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 18%;
-  border: 2px solid hsl(45, 54%, 58% / 0.55);
-  box-shadow: 0 12px 40px hsl(0 0% 0% / 0.45);
+  border: 2px solid hsl(45, 90%, 58% / 0.7);
+  box-shadow:
+    0 0 0 6px hsl(45, 90%, 50% / 0.08),
+    0 16px 50px hsl(0 0% 0% / 0.5),
+    0 0 36px hsl(45, 95%, 55% / 0.35);
   display: block;
   margin: 0 auto 18px;
-  animation: introAvatar 0.85s cubic-bezier(0.34, 1.3, 0.64, 1) both;
 }
 
 .site-intro-name {
   color: var(--white-2);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: var(--fw-600);
   letter-spacing: 0.02em;
   margin-bottom: 6px;
-  animation: introRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .site-intro-role {
   color: var(--light-gray-70);
   font-size: var(--fs-7);
   font-weight: var(--fw-300);
-  margin-bottom: 22px;
-  animation: introRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  margin-bottom: 8px;
+}
+
+.site-intro-tag {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  color: hsl(45, 80%, 62%);
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
 }
 
 .site-intro-bar {
-  width: 120px;
+  width: 140px;
   height: 3px;
   margin: 0 auto;
   border-radius: 999px;
   background: hsl(240, 2%, 20%);
   overflow: hidden;
-  animation: introRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
 
 .site-intro-bar span {
@@ -276,8 +455,12 @@ body.is-loading .site-main {
   height: 100%;
   width: 0;
   border-radius: inherit;
-  background: var(--text-gradient-yellow);
-  animation: introLoad 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+  background: linear-gradient(90deg, hsl(45, 100%, 55%), hsl(28, 100%, 55%));
+  box-shadow: 0 0 12px hsl(45, 100%, 55% / 0.7);
+}
+
+.site-intro-hero.is-show .site-intro-bar span {
+  animation: introLoad 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes introRise {
@@ -285,14 +468,9 @@ body.is-loading .site-main {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes introAvatar {
-  from { opacity: 0; transform: scale(0.82); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 @keyframes introPulse {
   0%, 100% { transform: scale(1); opacity: 0.55; }
-  50% { transform: scale(1.08); opacity: 0.2; }
+  50% { transform: scale(1.1); opacity: 0.18; }
 }
 
 @keyframes introLoad {
@@ -312,7 +490,10 @@ body.is-loading .site-main {
     transform: none;
     filter: none;
   }
-  .site-intro { display: none; }
+  .site-intro,
+  .fx-bg,
+  .fx-orbs,
+  .fx-cursor-spot { display: none !important; }
 }
 
 
@@ -325,12 +506,14 @@ body.is-loading .site-main {
 
 .sidebar,
 article {
-  background: var(--eerie-black-2);
+  background: hsla(240, 2%, 13%, 0.84);
   border: 1px solid var(--jet);
   border-radius: 20px;
   padding: 15px;
   box-shadow: var(--shadow-1);
   z-index: 1;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .separator {
@@ -1009,10 +1192,43 @@ main {
 
 .timeline-item:not(:last-child) { margin-bottom: 20px; }
 
+.timeline-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.timeline-heading-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.timeline-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 10px;
+  padding: 5px;
+  background: hsla(0, 0%, 100%, 0.06);
+  border: 1px solid var(--jet);
+  margin-top: 0;
+}
+
+.timeline-logo-light {
+  background: hsla(0, 0%, 100%, 0.92);
+  border-color: hsla(0, 0%, 100%, 0.2);
+}
+
 .timeline-item-title {
   font-size: var(--fs-6);
   line-height: 1.3;
   margin-bottom: 7px;
+}
+
+.timeline-heading .timeline-item-title {
+  margin-bottom: 4px;
 }
 
 .timeline-list span {
@@ -1306,16 +1522,19 @@ main {
   height: 200px;
   border-radius: 12px;
   overflow: hidden;
+  border: 1px solid hsla(45, 54%, 55%, 0.12);
+  background: hsl(240, 2%, 12%);
 }
 
 .blog-banner-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: var(--transition-1);
+  object-position: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.blog-post-item > a:hover .blog-banner-box img { transform: scale(1.1); }
+.blog-post-item > a:hover .blog-banner-box img { transform: scale(1.06); }
 
 .blog-content { padding: 15px; }
 

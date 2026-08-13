@@ -1,9 +1,13 @@
 'use strict';
 
-// opening / intro
+// opening / intro — terminal boot sequence
 (function () {
   const intro = document.querySelector("[data-site-intro]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const typeEl = document.querySelector("[data-intro-type]");
+  const bootEl = document.querySelector("[data-intro-boot]");
+  const heroEl = document.querySelector("[data-intro-hero]");
+  const terminalEl = document.querySelector("[data-intro-terminal]");
 
   const finishIntro = function () {
     document.body.classList.remove("is-loading");
@@ -15,12 +19,61 @@
     return;
   }
 
-  window.addEventListener("load", function () {
-    window.setTimeout(finishIntro, 1450);
-  });
+  const bootLines = [
+    { ok: true, text: "mount neural mesh .............. OK" },
+    { ok: true, text: "load RAG pipelines ............. OK" },
+    { ok: true, text: "init FastAPI / agents .......... OK" },
+    { ok: true, text: "hydrate portfolio modules ...... OK" }
+  ];
 
-  // safety: never block the site if load hangs
-  window.setTimeout(finishIntro, 2800);
+  const sleep = function (ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  };
+
+  const typeText = async function (el, text, speed) {
+    el.textContent = "";
+    for (let i = 0; i < text.length; i++) {
+      el.textContent += text.charAt(i);
+      await sleep(speed);
+    }
+  };
+
+  const runBoot = async function () {
+    try {
+      await typeText(typeEl, "boot portfolio --profile=youssef", 28);
+      await sleep(280);
+
+      if (bootEl) {
+        bootEl.hidden = false;
+        for (let i = 0; i < bootLines.length; i++) {
+          const li = document.createElement("li");
+          li.innerHTML = "<span class=\"t-ok\">✔</span> " + bootLines[i].text;
+          bootEl.appendChild(li);
+          await sleep(220);
+        }
+      }
+
+      await sleep(200);
+      if (terminalEl) terminalEl.classList.add("is-fade");
+      if (bootEl) bootEl.classList.add("is-fade");
+      await sleep(280);
+
+      if (heroEl) {
+        heroEl.hidden = false;
+        heroEl.classList.add("is-show");
+      }
+      await sleep(1400);
+      finishIntro();
+    } catch (err) {
+      finishIntro();
+    }
+  };
+
+  if (document.readyState === "complete") runBoot();
+  else window.addEventListener("load", runBoot);
+
+  // safety: never block the site
+  window.setTimeout(finishIntro, 5200);
 })();
 
 
@@ -586,7 +639,7 @@ const observeReveals = function () {
 };
 
 const bootReveals = function () {
-  const delay = document.body.classList.contains("is-loading") ? 1550 : 80;
+  const delay = document.body.classList.contains("is-loading") ? 3600 : 120;
   window.setTimeout(observeReveals, delay);
 };
 

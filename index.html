@@ -13,18 +13,31 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body class="is-loading">
 
+  <canvas class="fx-bg" data-fx-bg aria-hidden="true"></canvas>
+  <div class="fx-orbs" aria-hidden="true">
+    <span class="fx-orb fx-orb-1"></span>
+    <span class="fx-orb fx-orb-2"></span>
+    <span class="fx-orb fx-orb-3"></span>
+  </div>
+
   <div class="site-intro" data-site-intro aria-hidden="true">
+    <div class="site-intro-scan" aria-hidden="true"></div>
     <div class="site-intro-inner">
-      <div class="site-intro-ring" aria-hidden="true"></div>
-      <img class="site-intro-avatar" src="./assets/images/avatar.png" alt="" width="88" height="88">
-      <p class="site-intro-name">Youssef Ammi</p>
-      <p class="site-intro-role">Ingénieur IA &amp; Data Scientist</p>
-      <div class="site-intro-bar" aria-hidden="true"><span></span></div>
+      <pre class="site-intro-terminal" data-intro-terminal><span class="t-prompt">$</span> <span data-intro-type></span><span class="t-caret">█</span></pre>
+      <ul class="site-intro-boot" data-intro-boot hidden></ul>
+      <div class="site-intro-hero" data-intro-hero hidden>
+        <div class="site-intro-ring" aria-hidden="true"></div>
+        <img class="site-intro-avatar" src="./assets/images/avatar.png" alt="" width="96" height="96">
+        <p class="site-intro-name">Youssef Ammi</p>
+        <p class="site-intro-role">Ingénieur IA &amp; Data Scientist</p>
+        <p class="site-intro-tag">&lt;/portfolio&gt; · LLM · RAG · MLOps</p>
+        <div class="site-intro-bar" aria-hidden="true"><span></span></div>
+      </div>
     </div>
   </div>
 
@@ -358,8 +371,13 @@
           <ol class="timeline-list">
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Ingénieur en Intelligence Artificielle</h4>
-              <span>September 2025 — Present · CDG Capital · Casablanca</span>
+              <div class="timeline-heading">
+                <img class="timeline-logo timeline-logo-light" src="./assets/images/logos/cdg-capital.png" alt="CDG Capital" width="40" height="40" loading="lazy">
+                <div class="timeline-heading-text">
+                  <h4 class="h4 timeline-item-title">Ingénieur en Intelligence Artificielle</h4>
+                  <span>September 2025 — Present · CDG Capital · Casablanca</span>
+                </div>
+              </div>
               <div class="timeline-text">
                 <ul>
                   <li>Assistant Contrat Juridique: plateforme métier (génération, négociation markups Word, OCR, RAG, SSO Keycloak) pour la Direction Juridique.</li>
@@ -381,8 +399,13 @@
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Data Science Intern</h4>
-              <span>February 2025 — August 2025 · Safran Engineering Services · Casablanca</span>
+              <div class="timeline-heading">
+                <img class="timeline-logo timeline-logo-light" src="./assets/images/logos/safran.svg" alt="Safran Engineering Services" width="40" height="40" loading="lazy">
+                <div class="timeline-heading-text">
+                  <h4 class="h4 timeline-item-title">Data Science Intern</h4>
+                  <span>February 2025 — August 2025 · Safran Engineering Services · Casablanca</span>
+                </div>
+              </div>
               <div class="timeline-text">
                 <ul>
                   <li>Automated the processing and preprocessing of aeronautical data.</li>
@@ -401,8 +424,13 @@
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">NLP Internship — Science des données</h4>
-              <span>July 2024 — February 2025 · 3D Smart Factory · Mohammedia</span>
+              <div class="timeline-heading">
+                <img class="timeline-logo" src="./assets/images/logos/3d-smart-factory.png" alt="3D Smart Factory" width="40" height="40" loading="lazy">
+                <div class="timeline-heading-text">
+                  <h4 class="h4 timeline-item-title">NLP Internship — Science des données</h4>
+                  <span>July 2024 — February 2025 · 3D Smart Factory · Mohammedia</span>
+                </div>
+              </div>
               <div class="timeline-text">
                 <ul>
                   <li>Built an NLP CV analysis system (skills extraction and comparison vs job descriptions).</li>
@@ -822,8 +850,8 @@
 
             <li class="blog-post-item">
               <a href="https://learn.365datascience.com/c/fac8c2bdcb/" target="_blank" rel="noopener noreferrer">
-                <figure class="blog-banner-box project-thumb project-thumb-git">
-                  <ion-icon name="git-branch-outline"></ion-icon>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/cert-git-github.jpg" alt="Git and GitHub — 365 Data Science certificate" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -839,8 +867,8 @@
 
             <li class="blog-post-item">
               <a href="https://learn.365datascience.com/c/d131b8b4e0/" target="_blank" rel="noopener noreferrer">
-                <figure class="blog-banner-box project-thumb project-thumb-bi">
-                  <ion-icon name="bar-chart-outline"></ion-icon>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/cert-power-bi.jpg" alt="Power BI — 365 Data Science certificate" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -856,8 +884,8 @@
 
             <li class="blog-post-item">
               <a href="https://coursera.org/share/0dcd25a39e534270a930f24fef5316a2" target="_blank" rel="noopener noreferrer">
-                <figure class="blog-banner-box project-thumb project-thumb-aws">
-                  <ion-icon name="cloud-outline"></ion-icon>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/cert-cloud-ibm.jpg" alt="Cloud Computing — IBM / Coursera certificate" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -873,8 +901,8 @@
 
             <li class="blog-post-item">
               <a href="https://coursera.org/share/caa3af96a393efef6fdfea6e47a7722" target="_blank" rel="noopener noreferrer">
-                <figure class="blog-banner-box project-thumb project-thumb-azure">
-                  <ion-icon name="server-outline"></ion-icon>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/cert-data-warehouse.jpg" alt="Data Warehousing & BI — UCI / Coursera certificate" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -890,8 +918,8 @@
 
             <li class="blog-post-item">
               <a href="https://verify.skilljar.com/c/6waoe92p9oaw" target="_blank" rel="noopener noreferrer">
-                <figure class="blog-banner-box project-thumb project-thumb-reco">
-                  <ion-icon name="sparkles-outline"></ion-icon>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/cert-claude-api.jpg" alt="Building with the Claude API — Anthropic certificate" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -907,8 +935,8 @@
 
             <li class="blog-post-item">
               <a href="https://credly.com/badges/cceba686-3cbe-4be7-b550-26cd96f6f58f/linked_in_profile" target="_blank" rel="noopener noreferrer">
-                <figure class="blog-banner-box project-thumb project-thumb-aws">
-                  <ion-icon name="logo-amazon"></ion-icon>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/cert-aws-cicd.jpg" alt="Microservices and CI/CD — AWS Academy certificate" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -924,8 +952,8 @@
 
             <li class="blog-post-item">
               <a href="https://lms.simplilearn.com/courses/2789/Machine-Learning-using-Python/certificate/download-skillup" target="_blank" rel="noopener noreferrer">
-                <figure class="blog-banner-box project-thumb project-thumb-cnn">
-                  <ion-icon name="analytics-outline"></ion-icon>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/cert-ml-python.jpg" alt="Machine Learning with Python — Simplilearn certificate" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -941,8 +969,8 @@
 
             <li class="blog-post-item">
               <a href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener noreferrer">
-                <figure class="blog-banner-box project-thumb project-thumb-nlp">
-                  <ion-icon name="chatbubbles-outline"></ion-icon>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/cert-claude-101.jpg" alt="Claude 101 — Anthropic certificate" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -1029,7 +1057,10 @@
 
   </main>
 
-  <script src="./assets/js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="./assets/js/fx-background.js" defer></script>
+  <script src="./assets/js/fx-effects.js" defer></script>
+  <script src="./assets/js/script.js" defer></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
