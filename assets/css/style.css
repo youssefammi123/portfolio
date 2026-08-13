@@ -269,6 +269,64 @@ body.is-loading .site-main {
 
 .fx-cursor-spot.is-on { opacity: 1; }
 
+/*-----------------------------------*\
+  #TECH BALLS
+\*-----------------------------------*/
+
+.tech-balls {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.tech-balls.is-ready {
+  opacity: 1;
+}
+
+.tech-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 32% 28%, hsla(0, 0%, 100%, 0.22), transparent 42%),
+    radial-gradient(circle at 70% 75%, hsla(45, 80%, 50%, 0.08), transparent 55%),
+    hsla(240, 4%, 14%, 0.45);
+  border: 1px solid hsla(45, 54%, 58%, 0.18);
+  box-shadow:
+    inset 0 1px 1px hsla(0, 0%, 100%, 0.18),
+    inset 0 -8px 16px hsla(0, 0%, 0%, 0.25),
+    0 8px 24px hsla(0, 0%, 0%, 0.22);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  will-change: transform;
+  opacity: 0.32;
+}
+
+.tech-ball img {
+  width: 52%;
+  height: 52%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tech-ball.is-invert img {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .tech-ball { opacity: 0.22; }
+}
+
 .project-item > a {
   transform-style: preserve-3d;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
@@ -493,7 +551,8 @@ body.is-loading .site-main {
   .site-intro,
   .fx-bg,
   .fx-orbs,
-  .fx-cursor-spot { display: none !important; }
+  .fx-cursor-spot,
+  .tech-balls { display: none !important; }
 }
 
 
