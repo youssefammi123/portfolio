@@ -1,79 +1,129 @@
 'use strict';
 
-// opening / intro — terminal boot sequence
+// opening / intro — a terminal that types real commands, then boots the site
 (function () {
   const intro = document.querySelector("[data-site-intro]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const typeEl = document.querySelector("[data-intro-type]");
-  const bootEl = document.querySelector("[data-intro-boot]");
+  const logEl = document.querySelector("[data-intro-log]");
+  const windowEl = document.querySelector("[data-intro-window]");
+  const skipEl = document.querySelector("[data-intro-skip]");
   const heroEl = document.querySelector("[data-intro-hero]");
-  const terminalEl = document.querySelector("[data-intro-terminal]");
+  let done = false;
 
   const finishIntro = function () {
+    if (done) return;
+    done = true;
     document.body.classList.remove("is-loading");
     if (intro) intro.classList.add("is-done");
+    try { sessionStorage.setItem("introSeen", "1"); } catch (e) { /* private mode */ }
+    document.removeEventListener("keydown", onKey);
   };
 
-  if (reduceMotion || !intro) {
+  const onKey = function (e) {
+    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finishIntro();
+  };
+
+  let seen = false;
+  try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) { /* ignore */ }
+
+  if (reduceMotion || !intro || !logEl) {
     finishIntro();
     return;
   }
 
-  const bootLines = [
-    { ok: true, text: "mount neural mesh .............. OK" },
-    { ok: true, text: "load RAG pipelines ............. OK" },
-    { ok: true, text: "init FastAPI / agents .......... OK" },
-    { ok: true, text: "hydrate portfolio modules ...... OK" }
-  ];
+  document.addEventListener("keydown", onKey);
+  intro.addEventListener("click", finishIntro);
 
   const sleep = function (ms) {
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   };
 
-  const typeText = async function (el, text, speed) {
-    el.textContent = "";
-    for (let i = 0; i < text.length; i++) {
-      el.textContent += text.charAt(i);
-      await sleep(speed);
-    }
+  const PROMPT = "youssef@cdg:~$";
+
+  const SCRIPT = [
+    { cmd: "whoami", out: [
+      ["youssef.ammi", "t-hl"],
+      ["AI Engineer @ CDG Capital, Casablanca", ""]
+    ] },
+    { cmd: "git log --all --author=\"youssef\" --oneline | wc -l", out: [
+      ["1360", "t-num"]
+    ] },
+    { cmd: "ls ~/projects", out: [
+      ["contract-assistant/  legal-ai/  data-lake/", "t-dir"],
+      ["event-repository/  gitops/  sofra-menu-3d/", "t-dir"]
+    ] },
+    { cmd: "./start-portfolio.sh", out: [
+      ["<span class=\"t-ok\">✔</span> load LLM / RAG pipelines ........ OK", "html"],
+      ["<span class=\"t-ok\">✔</span> connect Kafka event bus ......... OK", "html"],
+      ["<span class=\"t-ok\">✔</span> deploy to kubernetes (argocd) ... OK", "html"]
+    ] }
+  ];
+
+  const addLine = function (html, cls) {
+    const div = document.createElement("div");
+    div.className = "t-line" + (cls ? " " + cls : "");
+    div.innerHTML = html;
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
+    return div;
   };
 
-  const runBoot = async function () {
-    try {
-      await typeText(typeEl, "boot portfolio --profile=youssef", 28);
-      await sleep(280);
+  const typeCmd = async function (text, speed) {
+    const line = addLine("<span class=\"t-prompt\">" + PROMPT + "</span> <span class=\"t-cmd\"></span><span class=\"t-caret\">█</span>");
+    const cmdEl = line.querySelector(".t-cmd");
+    for (let i = 0; i < text.length; i++) {
+      if (done) return;
+      cmdEl.textContent += text.charAt(i);
+      await sleep(speed);
+    }
+    const caret = line.querySelector(".t-caret");
+    if (caret) caret.remove();
+  };
 
-      if (bootEl) {
-        bootEl.hidden = false;
-        for (let i = 0; i < bootLines.length; i++) {
-          const li = document.createElement("li");
-          li.innerHTML = "<span class=\"t-ok\">✔</span> " + bootLines[i].text;
-          bootEl.appendChild(li);
-          await sleep(220);
+  const run = async function () {
+    try {
+      const fast = seen;
+      for (let i = 0; i < SCRIPT.length; i++) {
+        if (done) return;
+        const step = SCRIPT[i];
+        await typeCmd(step.cmd, fast ? 6 : (step.cmd.length > 30 ? 16 : 34));
+        await sleep(fast ? 60 : 220);
+        for (let j = 0; j < step.out.length; j++) {
+          if (done) return;
+          const o = step.out[j];
+          if (o[1] === "html") addLine(o[0], "t-out");
+          else {
+            const l = addLine("", "t-out " + o[1]);
+            l.textContent = o[0];
+          }
+          await sleep(fast ? 30 : 140);
         }
+        await sleep(fast ? 60 : 260);
       }
 
-      await sleep(200);
-      if (terminalEl) terminalEl.classList.add("is-fade");
-      if (bootEl) bootEl.classList.add("is-fade");
-      await sleep(280);
+      if (done) return;
+      if (windowEl) windowEl.classList.add("is-fade");
+      if (skipEl) skipEl.classList.add("is-fade");
+      await sleep(320);
+      if (windowEl) windowEl.hidden = true;
+      if (skipEl) skipEl.hidden = true;
 
       if (heroEl) {
         heroEl.hidden = false;
         heroEl.classList.add("is-show");
       }
-      await sleep(1400);
+      await sleep(fast ? 700 : 1300);
       finishIntro();
     } catch (err) {
       finishIntro();
     }
   };
 
-  if (document.readyState === "complete") runBoot();
-  else window.addEventListener("load", runBoot);
+  if (document.readyState === "complete") run();
+  else window.addEventListener("load", run);
 
   // safety: never block the site
-  window.setTimeout(finishIntro, 5200);
+  window.setTimeout(finishIntro, 14000);
 })();
 
 
@@ -262,7 +312,7 @@ for (let i = 0; i < navigationLinks.length; i++) {
 const PROJECTS = {
   "cdg-ai-contrats": {
     title: "Assistant Contrat Juridique",
-    meta: "CDG Capital · Direction Juridique · Full-stack · Microservices",
+    meta: "CDG Capital · Direction Juridique · juin → déc. 2026 · 832 commits",
     image: "./assets/images/project-contrat-dashboard.png?v=2",
     gallery: [
       "./assets/images/project-contrat-nouveau.png?v=2",
@@ -273,85 +323,53 @@ const PROJECTS = {
     logo: "./assets/images/logos/cdg-capital.png",
     diagram: false,
     ui: true,
-    text: "Plateforme métier pour la Direction Juridique : génération de contrats à partir d’un brief, import des versions prestataires (track changes Word), analyse IA des clauses, décisions juriste article par article, OCR des scans, et assistant juridique ancré sur le droit marocain. Workflow complet (statuts, templates, audit, RBAC) — pas un chatbot posé sur des documents.",
+    text: "Plateforme métier de la Direction Juridique : génération de contrats à partir des modèles Word de la banque, négociation des versions prestataires, revue avant signature. Le juriste reste décisionnaire. Je suis le premier contributeur du frontend et je travaille sur le moteur de génération côté backend (832 commits sur 4 dépôts).",
     points: [
-      "Parcours guidé brief → famille → templates → paramètres → génération LLM (CDG Chat / Ollama / Mistral) + articles JurisMaroc, puis suivi dans le cycle de vie.",
-      "Négociation différenciante : import DOCX (commentaires + révisions OOXML), markups MAJOR/MINOR, écran de décisions avec prévisualisation live et export Word — le juriste reste décisionnaire.",
-      "Architecture microservices : Next.js 16 / React 19, FastAPI + PostgreSQL, OCR Qwen3-VL, legal-workflow (OpenAI Agents + File Search), SSO Keycloak, Docker / Jenkins."
+      "Génération article par article : lecture du plan réel des .docx (styles, numérotation Word, tableaux), registre des faits saisis, contradictions détectées et reformulées, relecture « aller-retour » du contrat final.",
+      "Garde-fous LLM : Qwen3 en mode JSON à température 0, budget de jetons, file de génération unique entre workers gunicorn, audits OWASP LLM par prompts juges.",
+      "Revue : « Preuve des faits », « Modifications vs modèle », score de confiance par article, fiche « Contrôle avant signature », export Word fidèle au modèle.",
+      "Anonymisation des données sensibles avant tout appel LLM : intégration de l'API d'anonymisation de l'équipe, routage dédié vers un LLM interne.",
+      "Frontend migré de Next.js vers Vite ; RBAC administrateur / juriste via Keycloak ; déploiement GitOps (Kustomize + ArgoCD)."
     ],
-    tags: ["Next.js", "React 19", "FastAPI", "PostgreSQL", "Keycloak", "OCR", "Qwen3-VL", "OpenAI Agents", "RAG", "DOCX", "Docker", "Jenkins", "LegalTech"]
-  },
-  "cdg-ai-juridique": {
-    title: "Assistant Juridique IA",
-    meta: "CDG Capital · LegalTech · Recette K8s · RAG grounded",
-    image: "./assets/images/project-ai-juridique-dark.png?v=2",
-    extra: "./assets/images/project-ai-juridique-light.png?v=2",
-    logo: "./assets/images/logos/cdg-capital.png",
-    diagram: false,
-    ui: true,
-    text: "Chatbot RAG pour le droit marocain : recherche, extraction et réponses juridiques sourcées (lois, dahirs, circulaires) avec citations cliquables, score de fiabilité « AI as Judge » et SSO Keycloak. Déployé en recette Kubernetes.",
-    points: [
-      "Frontend React 18 + Vite + Tailwind : streaming SSE, citations interactives, modes Synthèse / Analyse détaillée, dark & light.",
-      "Backend FastAPI + agents OpenAI : workflow multi-étapes, JWT Keycloak RS256, Redis (cache 24h + rate limit), PostgreSQL.",
-      "MCP Server scraping Jurismaroc (HTTPX parallèle, sessions cookies, extraction LLM) + anti-hallucination claim-by-claim."
-    ],
-    tags: ["React", "FastAPI", "RAG", "OpenAI Agents", "Agent Builder", "Keycloak", "Redis", "PostgreSQL", "MCP", "SSE", "Kubernetes", "LegalTech"]
-  },
-  "cdg-datalake": {
-    title: "Data Lake",
-    meta: "CDG Capital · FinTech · Data Engineering",
-    image: "./assets/images/project-datalake-pipeline.png?v=3",
-    extra: "./assets/images/project-datalake-watchtower.png?v=3",
-    logo: "./assets/images/logos/cdg-capital.png",
-    diagram: true,
-    text: "Data Lake that turns external unstructured and semi-structured data (PDF, Word, Excel, images, CSV, web) into structured datasets for CDG Capital business lines — economic indicators, financial statements, and press articles.",
-    points: [
-      "Collecte web (AMMC, BKAM / MONIA, financesnews.ma) vers Object Store Nutanix / S3.",
-      "OCR, détection de tableaux (PyTorch R-CNN HRNet) et extraction CSV, orchestrés par Apache Airflow.",
-      "Contrôle qualité et correction via WatchTower (Vue.js + FastAPI), règles Spark, Hive Data Lake, Presto et Apache Superset."
-    ],
-    tags: ["Airflow", "Spark", "OCR", "PyTorch", "Elasticsearch", "PostgreSQL", "Hive", "Superset", "FastAPI", "Vue.js", "S3"]
-  },
-  "cdg-event-repo": {
-    title: "Event Repository",
-    meta: "CDG Capital · Event-driven architecture",
-    image: "./assets/images/project-event-repo.png",
-    extra: "./assets/images/project-event-cicd.png",
-    logo: "./assets/images/logos/cdg-capital.png",
-    diagram: true,
-    text: "Event Repository: an event-driven backbone that captures business events from Core Banking, Payments and CRM, publishes them on Kafka (Avro), and projects them into Oracle, MongoDB and Nexus.",
-    points: [
-      "Producer batch Spring Batch: Reader JDBC (EVENT_HISTORY) → Processor → Composite Writer (SQL, Mongo, Kafka).",
-      "Projector pattern: Converter → Filter → Processor par EventType (microservices extensibles).",
-      "CI/CD Jenkins + Maven + Docker + SonarQube + Nexus pour livrer les starters producer / projector."
-    ],
-    tags: ["Java 17", "Spring", "Spring Batch", "Kafka", "Avro", "Oracle", "MongoDB", "Jenkins", "Docker", "SonarQube"]
-  },
-  "cdg-idscc": {
-    title: "IDSCC — RAG Copilot FinTech",
-    meta: "CDG Capital · September 2025 — Present · Casablanca",
-    image: "./assets/images/project-cdg-rag.jpg",
-    logo: "./assets/images/logos/cdg-capital.png",
-    text: "At CDG Capital I design AI systems for investment banking: retrieval-augmented generation over internal knowledge, document intelligence, and agent workflows that help analysts move from raw files to a usable answer.",
-    points: [
-      "RAG pipelines over financial and internal documents, with OCR for scanned sources.",
-      "Claude-based agents and n8n orchestrations for multi-step research tasks.",
-      "Focus on reliability, access control and auditability in a regulated FinTech context."
-    ],
+    tags: ["FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "pgvector", "Redis", "Qwen3", "Mistral", "Ollama", "OpenAI", "python-docx", "Tesseract", "React", "Vite", "TypeScript", "Tailwind", "shadcn/ui", "Zustand", "Keycloak", "Docker", "Jenkins", "ArgoCD"],
+    tags: ["FastAPI", "OpenAI Agents SDK", "MCP", "Crawl4AI", "Playwright", "React", "Vite", "Tailwind", "Keycloak", "Redis", "PostgreSQL", "Kubernetes", "ArgoCD"],
+    tags: ["Airflow", "Selenium", "BeautifulSoup", "pandas", "S3", "Elastic App Search", "Flask", "Presto", "Spark", "Hive", "Helm", "Jenkins", "SonarQube"],
+    tags: ["Java 17", "Spring Boot", "Spring Kafka", "Avro", "Schema Registry", "CloudEvents", "Spring Batch", "JPA", "Flyway", "Oracle", "PostgreSQL", "MongoDB", "Maven", "Jenkins"],
     tags: ["LLM", "RAG", "Claude", "OCR", "n8n", "FinTech", "Python"]
   },
   "cdg-mlops": {
-    title: "Agents IA & MLOps",
-    meta: "CDG Capital · September 2025 — Present · Casablanca",
+    title: "GitOps & MLOps",
+    meta: "CDG Capital · juil. → déc. 2026 · 292 commits de déploiement",
     image: "./assets/images/project-cdg-mlops.jpg",
     logo: "./assets/images/logos/cdg-capital.png",
-    text: "Alongside the copilot work, I help industrialize AI at CDG Capital: packaging models and agents, automating runs, and keeping deployments repeatable.",
+    text: "Je livre moi-même mes applications en recette, de l'image Docker jusqu'au cluster Kubernetes, en GitOps.",
     points: [
-      "Orchestration with Apache Airflow and n8n for scheduled and event-driven jobs.",
-      "Container delivery with Docker, Harbor and ArgoCD.",
-      "Identity and data layer: Keycloak, PostgreSQL, Flyway."
+      "Manifestes Kubernetes / Kustomize : app FastAPI, worker, service de scraping MCP, frontend + ingress et CA interne, PostgreSQL (pgvector) et Redis en StatefulSet, NetworkPolicy, ExternalSecrets.",
+      "Images construites par Jenkins (shared library), stockées dans Harbor, synchronisées par ArgoCD ; outil interne cdgk-deploy pour enchaîner build → tag → sync.",
+      "Orchestration Airflow et n8n, identité Keycloak, migrations Flyway / Alembic."
     ],
-    tags: ["MLOps", "Airflow", "ArgoCD", "Docker", "Harbor", "Keycloak", "PostgreSQL"]
+    tags: ["Kubernetes", "Kustomize", "ArgoCD", "Helm", "Jenkins", "Harbor", "Docker", "Keycloak", "Airflow", "n8n"]
+  },
+  "sofra": {
+    title: "Sofra — Menu 3D pour restaurants",
+    meta: "Side project · équipe de 3 · sept. → déc. 2026 · 78 commits",
+    image: "./assets/images/project-sofra-menu.png",
+    gallery: [
+      "./assets/images/project-sofra-arabe.png",
+      "./assets/images/project-sofra-kds.png",
+      "./assets/images/project-sofra-mobile.png"
+    ],
+    logo: "",
+    diagram: false,
+    ui: true,
+    text: "Plateforme SaaS qui couvre tout le service d'un restaurant. Le client scanne le QR code de sa table, feuillette un menu en forme de livre et voit chaque plat en 3D avant de commander ; cuisine, salle et caisse suivent la commande en temps réel.",
+    points: [
+      "Aperçu 3D des plats : la photo est traitée par un worker interne puis rendue avec Three.js, validée par le propriétaire avant publication.",
+      "Menu FR / EN / AR (RTL), commande à table, à emporter ou en livraison, promotions et fidélité.",
+      "Espace staff : pilotage, écran cuisine temps réel (SSE), plan de salle, caisse, réservations, stock.",
+      "Migration Next.js → SPA React + Vite sur backend Spring Boot ; recette E2E automatisée avec captures et rapports."
+    ],
+    tags: ["React 19", "Vite", "TypeScript", "Tailwind", "framer-motion", "Three.js", "Java 17", "Spring Boot", "JPA", "PostgreSQL", "Flyway", "SSE", "Docker", "nginx"]
   },
   "safran-rag": {
     title: "Aeronautical Data & LLM / RAG",
@@ -490,7 +508,7 @@ const projectOverlay = document.querySelector("[data-project-overlay]");
 const projectClose = document.querySelector("[data-project-close]");
 const projectLinks = document.querySelectorAll("[data-project]");
 
-const openProjectModal = function (id) {
+var openProjectModal = function (id) {
   const project = PROJECTS[id];
   if (!project || !projectModal) return;
 
@@ -607,6 +625,22 @@ const openProjectModal = function (id) {
     li.textContent = item;
     points.appendChild(li);
   });
+
+  const commitsWrap = projectModal.querySelector("[data-project-modal-commits]");
+  const commitList = projectModal.querySelector("[data-project-modal-commit-list]");
+  if (commitsWrap && commitList) {
+    commitList.innerHTML = "";
+    if (project.commits && project.commits.length) {
+      project.commits.forEach(function (c) {
+        const li = document.createElement("li");
+        li.textContent = c;
+        commitList.appendChild(li);
+      });
+      commitsWrap.hidden = false;
+    } else {
+      commitsWrap.hidden = true;
+    }
+  }
 
   tags.innerHTML = "";
   project.tags.forEach(function (tag) {

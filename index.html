@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://youssefammi123.github.io/portfolio/assets/images/linkedin-portfolio-thumbnail.png">
 
   <link rel="shortcut icon" href="./assets/images/avatar.png" type="image/png">
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261213j">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,8 +40,14 @@
   <div class="site-intro" data-site-intro aria-hidden="true">
     <div class="site-intro-scan" aria-hidden="true"></div>
     <div class="site-intro-inner">
-      <pre class="site-intro-terminal" data-intro-terminal><span class="t-prompt">$</span> <span data-intro-type></span><span class="t-caret">█</span></pre>
-      <ul class="site-intro-boot" data-intro-boot hidden></ul>
+      <div class="intro-window" data-intro-window>
+        <div class="intro-titlebar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <p>youssef@cdg-capital: ~</p>
+        </div>
+        <div class="intro-log" data-intro-log></div>
+      </div>
+      <p class="intro-skip" data-intro-skip>Échap ou clic pour passer</p>
       <div class="site-intro-hero" data-intro-hero hidden>
         <div class="site-intro-ring" aria-hidden="true"></div>
         <img class="site-intro-avatar" src="./assets/images/avatar.png" alt="" width="96" height="96">
@@ -153,6 +159,17 @@
 
         </ul>
 
+        <div class="cv-download">
+          <a href="./assets/cv/CV_Youssef_Ammi_FR.pdf" class="form-btn" download>
+            <ion-icon name="download-outline"></ion-icon>
+            <span>CV (FR)</span>
+          </a>
+          <a href="./assets/cv/CV_Youssef_Ammi_EN.pdf" class="form-btn" download>
+            <ion-icon name="download-outline"></ion-icon>
+            <span>Resume (EN)</span>
+          </a>
+        </div>
+
       </div>
 
     </aside>
@@ -200,6 +217,34 @@
             and adaptive testing). I hold an engineering degree in Data Science &amp; Cloud Computing
             from ENSAO.
           </p>
+          <button class="terminal-cta" type="button" data-open-terminal>
+            <span class="t-prompt">&gt;_</span>
+            <span>Ouvrir le terminal interactif</span>
+            <kbd>Ctrl</kbd><kbd>K</kbd>
+          </button>
+        </section>
+
+        <section class="contrib" aria-labelledby="contrib-title">
+          <div class="contrib-head">
+            <h3 class="h3" id="contrib-title">GitLab activity</h3>
+            <p class="contrib-sub">CDG Capital · sept. 2025 → déc. 2026</p>
+          </div>
+          <ul class="contrib-stats">
+            <li><strong data-count="1360">1360</strong><span>commits</span></li>
+            <li><strong data-count="15">15</strong><span>dépôts</span></li>
+            <li><strong data-count="25">25</strong><span>merge requests</span></li>
+            <li><strong data-count="2">2</strong><span>apps déployées sur K8s</span></li>
+          </ul>
+          <div class="contrib-card content-card">
+            <div class="contrib-scroll">
+              <div class="contrib-grid" data-contrib role="img" aria-label="Commits poussés par jour, septembre 2025 à décembre 2026"></div>
+              <div class="contrib-months" data-contrib-months aria-hidden="true"></div>
+              <ol class="contrib-lanes" data-contrib-lanes></ol>
+            </div>
+            <div class="contrib-legend" aria-hidden="true">
+              <span>moins</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>plus</span>
+            </div>
+          </div>
         </section>
 
         <section class="service">
@@ -345,6 +390,17 @@
           <h2 class="h2 article-title">Resume</h2>
         </header>
 
+        <div class="cv-download cv-download--resume">
+          <a href="./assets/cv/CV_Youssef_Ammi_FR.pdf" class="form-btn" target="_blank" rel="noopener">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <span>Voir le CV (FR)</span>
+          </a>
+          <a href="./assets/cv/CV_Youssef_Ammi_EN.pdf" class="form-btn" target="_blank" rel="noopener">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <span>View Resume (EN)</span>
+          </a>
+        </div>
+
         <section class="timeline">
           <div class="title-wrapper">
             <div class="icon-box">
@@ -392,19 +448,22 @@
               </div>
               <div class="timeline-text">
                 <ul>
-                  <li>Assistant Contrat Juridique: plateforme métier (génération, négociation markups Word, OCR, RAG, SSO Keycloak) pour la Direction Juridique.</li>
-                  <li>Assistant Juridique IA: chatbot RAG grounded on Moroccan law (scraping Jurismaroc, AI-as-Judge, SSO Keycloak).</li>
-                  <li>Data Lake: collect unstructured web/PDF data, OCR + table detection, Spark, Hive, Superset and WatchTower.</li>
-                  <li>Event Repository: event-driven platform with Spring Batch, Kafka/Avro, Oracle, MongoDB and Jenkins CI/CD.</li>
+                  <li>Assistant Contrat Juridique : génération article par article depuis les modèles Word, revue avant signature, anonymisation, OCR FR/AR — 832 commits, 1<sup>er</sup> contributeur du frontend.</li>
+                  <li>Assistant Juridique IA : agents OpenAI + serveur MCP de scraping JurisMaroc, réponses sourcées, SSO Keycloak.</li>
+                  <li>Data Lake : DAGs Airflow d'open data financier (BKAM, AMMC, HCP, Bourse) et de scraping presse, indexation Elastic.</li>
+                  <li>Event Repository : microservices Java 17 / Spring Kafka (spreads_plus, ALM, market data OPCVM).</li>
+                  <li>GitOps : déploiement de mes applications en recette (Kubernetes, Kustomize, ArgoCD, Harbor, Jenkins).</li>
                 </ul>
                 <div class="skill-tags">
                   <span class="cv-tag">LLM</span>
                   <span class="cv-tag">RAG</span>
-                  <span class="cv-tag">MLOps</span>
-                  <span class="cv-tag">Claude</span>
-                  <span class="cv-tag">n8n</span>
+                  <span class="cv-tag">OpenAI Agents</span>
+                  <span class="cv-tag">Qwen3</span>
+                  <span class="cv-tag">FastAPI</span>
+                  <span class="cv-tag">React</span>
+                  <span class="cv-tag">Java / Kafka</span>
                   <span class="cv-tag">Airflow</span>
-                  <span class="cv-tag">OCR</span>
+                  <span class="cv-tag">Kubernetes</span>
                   <span class="cv-tag">FinTech</span>
                 </div>
               </div>
@@ -507,8 +566,16 @@
                 <span class="cv-tag">RAG</span>
                 <span class="cv-tag">MLOps</span>
                 <span class="cv-tag">AI Agent Workflows</span>
-                <span class="cv-tag">OpenAI Agents</span>
+                <span class="cv-tag">OpenAI Agents SDK</span>
                 <span class="cv-tag">Agent Builder</span>
+                <span class="cv-tag">MCP</span>
+                <span class="cv-tag">Ollama</span>
+                <span class="cv-tag">Qwen3 / Qwen3-VL</span>
+                <span class="cv-tag">Mistral</span>
+                <span class="cv-tag">LangChain</span>
+                <span class="cv-tag">Docling</span>
+                <span class="cv-tag">Tesseract</span>
+                <span class="cv-tag">Anonymisation</span>
                 <span class="cv-tag">n8n</span>
                 <span class="cv-tag">Claude</span>
                 <span class="cv-tag">OCR</span>
@@ -535,6 +602,11 @@
                 <span class="cv-tag">MapReduce</span>
                 <span class="cv-tag">Spark</span>
                 <span class="cv-tag">Kafka</span>
+                <span class="cv-tag">Avro / Schema Registry</span>
+                <span class="cv-tag">Airflow</span>
+                <span class="cv-tag">Presto / Hive</span>
+                <span class="cv-tag">Elastic</span>
+                <span class="cv-tag">Selenium</span>
               </div>
             </div>
 
@@ -549,9 +621,13 @@
                 <span class="cv-tag">n8n</span>
                 <span class="cv-tag">AI Agent Builder</span>
                 <span class="cv-tag">ArgoCD</span>
+                <span class="cv-tag">Kustomize</span>
+                <span class="cv-tag">Helm</span>
                 <span class="cv-tag">Jenkins</span>
                 <span class="cv-tag">Harbor</span>
+                <span class="cv-tag">GitLab</span>
                 <span class="cv-tag">Keycloak</span>
+                <span class="cv-tag">S3 / MinIO</span>
               </div>
             </div>
 
@@ -560,6 +636,8 @@
               <div class="skill-tags">
                 <span class="cv-tag">MySQL</span>
                 <span class="cv-tag">PostgreSQL</span>
+                <span class="cv-tag">pgvector</span>
+                <span class="cv-tag">Oracle</span>
                 <span class="cv-tag">SQL Server</span>
                 <span class="cv-tag">Redis</span>
                 <span class="cv-tag">MongoDB</span>
@@ -572,11 +650,20 @@
               <h5 class="h5">Programming &amp; Frameworks</h5>
               <div class="skill-tags">
                 <span class="cv-tag">Python</span>
-                <span class="cv-tag">Java</span>
+                <span class="cv-tag">Java 17</span>
+                <span class="cv-tag">TypeScript</span>
+                <span class="cv-tag">FastAPI</span>
+                <span class="cv-tag">SQLAlchemy / Alembic</span>
+                <span class="cv-tag">Spring Boot</span>
+                <span class="cv-tag">Spring Batch</span>
                 <span class="cv-tag">PHP</span>
                 <span class="cv-tag">Django</span>
                 <span class="cv-tag">Flask</span>
                 <span class="cv-tag">React</span>
+                <span class="cv-tag">Vite</span>
+                <span class="cv-tag">Next.js</span>
+                <span class="cv-tag">Tailwind</span>
+                <span class="cv-tag">Three.js</span>
                 <span class="cv-tag">JEE</span>
                 <span class="cv-tag">HTML</span>
                 <span class="cv-tag">CSS</span>
@@ -647,6 +734,7 @@
             <li class="filter-item"><button data-filter-btn>Data Engineering</button></li>
             <li class="filter-item"><button data-filter-btn>Cloud</button></li>
             <li class="filter-item"><button data-filter-btn>NLP</button></li>
+            <li class="filter-item"><button data-filter-btn>Full-Stack</button></li>
           </ul>
 
           <div class="filter-select-box">
@@ -663,6 +751,7 @@
               <li class="select-item"><button data-select-item>Data Engineering</button></li>
               <li class="select-item"><button data-select-item>Cloud</button></li>
               <li class="select-item"><button data-select-item>NLP</button></li>
+              <li class="select-item"><button data-select-item>Full-Stack</button></li>
             </ul>
           </div>
 
@@ -676,7 +765,7 @@
                   <img class="project-logo-badge" src="./assets/images/logos/cdg-capital.png" alt="">
                 </figure>
                 <h3 class="project-title">Assistant Contrat Juridique</h3>
-                <p class="project-category">CDG Capital · Next.js · FastAPI · LegalTech</p>
+                <p class="project-category">CDG Capital · FastAPI · React · Qwen3 · 832 commits</p>
               </a>
             </li>
 
@@ -688,7 +777,7 @@
                   <img class="project-logo-badge" src="./assets/images/logos/cdg-capital.png" alt="">
                 </figure>
                 <h3 class="project-title">Assistant Juridique IA</h3>
-                <p class="project-category">CDG Capital · RAG · LegalTech · FastAPI</p>
+                <p class="project-category">CDG Capital · OpenAI Agents · MCP · FastAPI</p>
               </a>
             </li>
 
@@ -699,8 +788,8 @@
                   <img class="project-diagram" src="./assets/images/project-datalake-pipeline.png?v=3" alt="Data Lake — financial indicators pipeline at CDG Capital" loading="lazy">
                   <img class="project-logo-badge" src="./assets/images/logos/cdg-capital.png" alt="">
                 </figure>
-                <h3 class="project-title">Data Lake</h3>
-                <p class="project-category">CDG Capital · Airflow · Spark · Hive · WatchTower</p>
+                <h3 class="project-title">Data Lake — presse &amp; open data</h3>
+                <p class="project-category">CDG Capital · Airflow · Selenium · Elastic</p>
               </a>
             </li>
 
@@ -712,7 +801,18 @@
                   <img class="project-logo-badge" src="./assets/images/logos/cdg-capital.png" alt="">
                 </figure>
                 <h3 class="project-title">Event Repository</h3>
-                <p class="project-category">CDG Capital · Kafka · Spring Batch · Java 17</p>
+                <p class="project-category">CDG Capital · Java 17 · Spring Boot · Kafka · Avro</p>
+              </a>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="full-stack">
+              <a href="#" data-project="sofra">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+                  <img class="project-ui" src="./assets/images/project-sofra-menu.png" alt="Sofra — menu 3D pour restaurants" loading="lazy">
+                </figure>
+                <h3 class="project-title">Sofra — Menu 3D restaurants</h3>
+                <p class="project-category">Side project · React · Three.js · Spring Boot</p>
               </a>
             </li>
 
@@ -735,8 +835,8 @@
                   <img src="./assets/images/project-cdg-mlops.jpg" alt="MLOps and agent platform at CDG Capital" loading="lazy">
                   <img class="project-logo-badge" src="./assets/images/logos/cdg-capital.png" alt="">
                 </figure>
-                <h3 class="project-title">Agents IA &amp; MLOps</h3>
-                <p class="project-category">CDG Capital</p>
+                <h3 class="project-title">GitOps &amp; MLOps</h3>
+                <p class="project-category">CDG Capital · Kubernetes · ArgoCD · Jenkins</p>
               </a>
             </li>
 
@@ -1020,6 +1120,10 @@
             <p class="project-modal-text" data-project-modal-text></p>
             <ul class="project-modal-points" data-project-modal-points></ul>
             <div class="skill-tags" data-project-modal-tags></div>
+            <div class="project-modal-commits" data-project-modal-commits hidden>
+              <p class="pmc-title"><span class="t-prompt">$</span> git log --author="youssef.ammi" --oneline</p>
+              <ul data-project-modal-commit-list></ul>
+            </div>
             <a class="project-modal-link" data-project-modal-link href="#" target="_blank" rel="noopener noreferrer" hidden>
               <ion-icon name="logo-github" data-project-modal-link-icon></ion-icon>
               <span data-project-modal-link-text>View on GitHub</span>
@@ -1078,10 +1182,12 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="./assets/js/fx-background.js" defer></script>
-  <script src="./assets/js/fx-tech-balls.js" defer></script>
-  <script src="./assets/js/fx-effects.js" defer></script>
-  <script src="./assets/js/script.js" defer></script>
+  <script src="./assets/js/fx-background.js?v=20261213j" defer></script>
+  <script src="./assets/js/fx-tech-balls.js?v=20261213j" defer></script>
+  <script src="./assets/js/fx-effects.js?v=20261213j" defer></script>
+  <script src="./assets/js/script.js?v=20261213j" defer></script>
+  <script src="./assets/js/fx-contrib.js?v=20261213j" defer></script>
+  <script src="./assets/js/fx-terminal.js?v=20261213j" defer></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 

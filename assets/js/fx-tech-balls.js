@@ -34,7 +34,9 @@
     { name: "n8n", src: "./assets/images/tech/n8n.svg" },
     { name: "JavaScript", src: "./assets/images/tech/javascript.png" },
     { name: "Hugging Face", src: "./assets/images/tech/huggingface.svg" },
-    { name: "AWS", src: "./assets/images/tech/amazonaws.svg", invert: true }
+    { name: "AWS", src: "./assets/images/tech/amazonaws.svg", invert: true },
+    { name: "Three.js", src: "./assets/images/tech/threejs.svg", invert: true },
+    { name: "Tailwind", src: "./assets/images/tech/tailwind.png" }
   ];
 
   const count = isMobile ? 8 : 16;
