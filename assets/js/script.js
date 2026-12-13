@@ -313,12 +313,12 @@ const PROJECTS = {
   "cdg-ai-contrats": {
     title: "Assistant Contrat Juridique",
     meta: "CDG Capital · Direction Juridique · juin → déc. 2026 · 832 commits",
-    image: "./assets/images/project-contrat-dashboard.png?v=2",
+    image: "./assets/images/project-contrat-dashboard.png?v=demo1",
     gallery: [
-      "./assets/images/project-contrat-nouveau.png?v=2",
-      "./assets/images/project-contrat-decisions.png?v=2",
-      "./assets/images/project-contrat-templates.png?v=2",
-      "./assets/images/project-contrat-flux.png?v=2"
+      "./assets/images/project-contrat-nouveau.png?v=demo1",
+      "./assets/images/project-contrat-decisions.png?v=demo1",
+      "./assets/images/project-contrat-templates.png?v=demo1",
+      "./assets/images/project-contrat-flux.png?v=demo1"
     ],
     logo: "./assets/images/logos/cdg-capital.png",
     diagram: false,
