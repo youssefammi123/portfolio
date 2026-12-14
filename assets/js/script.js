@@ -400,11 +400,11 @@ const PROJECTS = {
     logo: "./assets/images/logos/cdg-capital.png",
     text: "Je livre moi-même mes applications en recette, de l'image Docker jusqu'au cluster Kubernetes, en GitOps.",
     points: [
-      "Manifestes Kubernetes / Kustomize : app FastAPI, worker, service de scraping MCP, frontend + ingress et CA interne, PostgreSQL (pgvector) et Redis en StatefulSet, NetworkPolicy, ExternalSecrets.",
-      "Images construites par Jenkins (shared library), stockées dans Harbor, synchronisées par ArgoCD ; outil interne cdgk-deploy pour enchaîner build → tag → sync.",
+      "Manifestes Kubernetes / Kustomize : app FastAPI, worker, service de scraping MCP, frontend + ingress, PostgreSQL (pgvector) et Redis en StatefulSet, NetworkPolicy, gestion des secrets.",
+      "Images construites par Jenkins, stockées dans un registre privé et synchronisées par ArgoCD ; enchaînement build → tag → sync automatisé.",
       "Orchestration Airflow et n8n, identité Keycloak, migrations Flyway / Alembic."
     ],
-    tags: ["Kubernetes", "Kustomize", "ArgoCD", "Helm", "Jenkins", "Harbor", "Docker", "Keycloak", "Airflow", "n8n"]
+    tags: ["Kubernetes", "Kustomize", "ArgoCD", "Helm", "Jenkins", "Docker", "Keycloak", "Airflow", "n8n"]
   },
   "sofra": {
     title: "Sofra — Menu 3D pour restaurants",
