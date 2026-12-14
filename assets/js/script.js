@@ -52,10 +52,20 @@
       ["contract-assistant/  legal-ai/  data-lake/", "t-dir"],
       ["event-repository/  gitops/  sofra-menu-3d/", "t-dir"]
     ] },
+    { cmd: "cat stack.txt", out: [
+      ["ai     → Python · FastAPI · LangChain · MCP · Hugging Face", ""],
+      ["data   → Kafka · Spark · Airflow · PostgreSQL", ""],
+      ["ops    → Docker · Kubernetes · Argo CD · Jenkins", ""]
+    ] },
+    { cmd: "ls ~/certs | grep -i claude", out: [
+      ["claude-101  claude-api  claude-code-in-action", "t-dir"],
+      ["model-context-protocol  agent-skills", "t-dir"]
+    ] },
     { cmd: "./start-portfolio.sh", out: [
       ["<span class=\"t-ok\">✔</span> load LLM / RAG pipelines ........ OK", "html"],
       ["<span class=\"t-ok\">✔</span> connect Kafka event bus ......... OK", "html"],
-      ["<span class=\"t-ok\">✔</span> deploy to kubernetes (argocd) ... OK", "html"]
+      ["<span class=\"t-ok\">✔</span> deploy to kubernetes (argocd) ... OK", "html"],
+      ["<span class=\"t-ok\">✔</span> light up the eclipse ........... OK", "html"]
     ] }
   ];
 
@@ -87,7 +97,7 @@
         if (done) return;
         const step = SCRIPT[i];
         await typeCmd(step.cmd, fast ? 6 : (step.cmd.length > 30 ? 16 : 34));
-        await sleep(fast ? 60 : 220);
+        await sleep(fast ? 60 : 280);
         for (let j = 0; j < step.out.length; j++) {
           if (done) return;
           const o = step.out[j];
@@ -96,9 +106,9 @@
             const l = addLine("", "t-out " + o[1]);
             l.textContent = o[0];
           }
-          await sleep(fast ? 30 : 140);
+          await sleep(fast ? 30 : 170);
         }
-        await sleep(fast ? 60 : 260);
+        await sleep(fast ? 60 : 380);
       }
 
       if (done) return;
@@ -112,7 +122,7 @@
         heroEl.hidden = false;
         heroEl.classList.add("is-show");
       }
-      await sleep(fast ? 700 : 1300);
+      await sleep(fast ? 700 : 2000);
       finishIntro();
     } catch (err) {
       finishIntro();
@@ -123,7 +133,7 @@
   else window.addEventListener("load", run);
 
   // safety: never block the site
-  window.setTimeout(finishIntro, 14000);
+  window.setTimeout(finishIntro, 22000);
 })();
 
 
@@ -772,9 +782,13 @@ const observeReveals = function () {
   });
 };
 
+// start the reveals once the intro has handed over to the site
 const bootReveals = function () {
-  const delay = document.body.classList.contains("is-loading") ? 3600 : 120;
-  window.setTimeout(observeReveals, delay);
+  const wait = window.setInterval(function () {
+    if (document.body.classList.contains("is-loading")) return;
+    window.clearInterval(wait);
+    window.setTimeout(observeReveals, 120);
+  }, 100);
 };
 
 if (document.readyState === "complete") bootReveals();
