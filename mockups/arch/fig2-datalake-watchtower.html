@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .abs { position: absolute; }
+  .zone-label { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); }
+
+  .io { display: flex; gap: 12px; padding: 12px 14px; align-items: flex-start; }
+  .io .ic-tile { width: 44px; height: 44px; border-radius: 12px; }
+  .io .ic-tile .ic { width: 24px; height: 24px; }
+  .io b { display: block; font-size: 15px; }
+  .io .sub { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  .io p { font-size: 11.5px; color: var(--ink-3); margin-top: 5px; line-height: 1.35; }
+
+  .stage { display: flex; flex-direction: column; overflow: hidden; }
+  .stage .stage-head { border-radius: 0; box-shadow: none; height: 54px; font-size: 16px; }
+  .stage .tools { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 16px 6px; }
+  .stage .why { text-align: center; font-size: 13px; color: var(--ink-2); padding: 0 18px 16px; border-bottom: 1px dashed var(--accent-line); }
+  .stage .items { padding: 18px 20px; flex: 1; align-content: space-evenly; }
+
+  /* dashboard mock */
+  .dash {
+    --d-bg: #12152a; --d-panel: #1a1e3a; --d-line: #2a2f55; --d-ink: #eceefb; --d-mute: #9a9fc6; --d-acc: #8c7bff;
+    background: var(--d-bg); border-radius: 16px; overflow: hidden; color: var(--d-ink);
+    box-shadow: 0 30px 60px -24px rgba(18, 21, 42, 0.55), 0 0 0 1px #262a4d;
+    display: grid; grid-template-columns: 168px 1fr; grid-template-rows: 54px 1fr;
+  }
+  .dash .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 18px; border-bottom: 1px solid var(--d-line); }
+  .dash .top .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--d-acc); display: grid; place-items: center; }
+  .dash .top .logo .ic { width: 18px; height: 18px; color: #fff; }
+  .dash .top b { font-size: 16px; }
+  .dash .top span { font-size: 12px; color: var(--d-mute); }
+  .dash .top .right { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+  .dash .top .right .ic { width: 19px; height: 19px; color: var(--d-mute); }
+  .badge { position: relative; }
+  .badge::after { content: "3"; position: absolute; top: -6px; right: -7px; width: 14px; height: 14px; border-radius: 50%; background: #e5484d; color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: #2d3260; display: grid; place-items: center; }
+  .dash nav { border-right: 1px solid var(--d-line); padding: 12px 10px; display: grid; gap: 3px; align-content: start; }
+  .dash nav div { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; color: var(--d-mute); }
+  .dash nav div.on { background: #262b55; color: var(--d-ink); }
+  .dash nav .ic { width: 16px; height: 16px; color: inherit; }
+  .dash main { padding: 14px; display: grid; grid-template-rows: 80px 1fr; gap: 12px; min-height: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi { background: var(--d-panel); border: 1px solid var(--d-line); border-radius: 11px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .kpi small { font-size: 11.5px; color: var(--d-mute); display: block; }
+  .kpi strong { font-size: 25px; font-weight: 700; line-height: 1.2; display: block; }
+  .kpi em { font-style: normal; font-size: 11px; color: var(--d-mute); }
+  .kpi .ic { width: 30px; height: 30px; }
+  .panels { display: grid; grid-template-columns: 186px 1fr 196px; gap: 12px; min-height: 0; }
+  .panel { background: var(--d-panel); border: 1px solid var(--d-line); border-radius: 11px; padding: 12px 14px; min-height: 0; }
+  .panel h4 { font-size: 12.5px; font-weight: 600; margin-bottom: 8px; }
+  .donut { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 10.5px; color: var(--d-mute); width: 100%; }
+  .lg i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.8px; }
+  th { text-align: left; color: var(--d-mute); font-weight: 500; padding: 4px 4px 6px; border-bottom: 1px solid var(--d-line); }
+  td { padding: 6.5px 4px; border-bottom: 1px solid #222748; font-family: var(--mono); font-size: 10.3px; }
+  .pill { font-family: var(--font); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+  .pill.ok { background: rgba(46, 196, 110, 0.16); color: #4bd388; }
+  .pill.ko { background: rgba(229, 72, 77, 0.18); color: #ff6b70; }
+
+  .pool { padding: 16px; }
+  .pool .zone-label { display: block; text-align: center; margin-bottom: 12px; }
+  .person { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+  .person .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+  .person .av .ic { width: 20px; height: 20px; color: #fff; }
+  .person b { display: block; font-size: 14px; }
+  .person span { font-size: 11.5px; color: var(--ink-3); }
+
+  .keys { padding: 16px 16px; display: grid; gap: 13px; font-size: 12.5px; color: var(--ink-2); }
+  .keys div { display: flex; align-items: center; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <header class="fig-head">
+    <div class="fig-title">
+      <span class="fig-tag">FIG. 02</span>
+      <h1>Contrôle qualité <span>— règles, correction et visualisation des données</span></h1>
+    </div>
+    <div class="fig-meta">Data Lake · supervision WatchTower</div>
+  </header>
+
+  <!-- input -->
+  <div class="abs zone-label" style="left:44px;top:132px">INPUT</div>
+  <div class="abs card io" id="in1" style="left:44px;top:166px;width:214px">
+    <span class="ic-tile" style="background:#e8effd;color:#2b5fce"><i data-i="database"></i></span>
+    <div><b>OPS_DB</b><span class="sub">PostgreSQL</span><p>Données opérationnelles</p></div>
+  </div>
+  <div class="abs card io" id="in2" style="left:44px;top:340px;width:214px">
+    <span class="ic-tile" style="background:#e9f5e7;color:#3f8f3a"><i data-i="bucket"></i></span>
+    <div><b>S3</b><span class="sub">Object storage</span><p>Fichiers bruts<br>(logs, CSV, Parquet…)</p></div>
+  </div>
+
+  <!-- stages -->
+  <div class="abs card stage" id="s1" style="left:304px;top:132px;width:322px;height:452px">
+    <div class="stage-head"><span class="num">1</span>Règles de calcul</div>
+    <div class="tools"><span data-t="spark" data-label="Spark"></span><span class="plus">+</span><span class="tech"><span class="tile" style="background:var(--accent-soft);border:0"><i data-i="plug" style="width:16px;height:16px"></i></span>API</span></div>
+    <div class="why">Qualité des données sur les titres de cellules</div>
+    <ul class="items">
+      <li><span class="ic-tile"><i data-i="table"></i></span>Règles de qualité définies sur les titres de cellules</li>
+      <li><span class="ic-tile"><i data-i="check"></i></span>Validation des métadonnées, formats, valeurs et cohérence</li>
+      <li><span class="ic-tile"><i data-i="bars"></i></span>Scores et métriques de qualité</li>
+      <li><span class="ic-tile"><i data-i="doc"></i></span>Résultats enregistrés pour le suivi et le reporting</li>
+    </ul>
+  </div>
+  <div class="abs card stage" id="s2" style="left:664px;top:132px;width:322px;height:452px">
+    <div class="stage-head"><span class="num">2</span>WatchTower</div>
+    <div class="tools"><span data-t="vue"></span><span class="plus">+</span><span data-t="fastapi"></span></div>
+    <div class="why">Déclenchement Airflow et correction</div>
+    <ul class="items">
+      <li><span class="ic-tile"><i data-i="play"></i></span>Déclenchement des DAGs Airflow, manuel ou planifié</li>
+      <li><span class="ic-tile"><i data-i="wrench"></i></span>Correction des données : édition, enrichissement, recalcul</li>
+      <li><span class="ic-tile"><i data-i="list"></i></span>Suivi des runs Airflow : statuts, logs, délais</li>
+      <li><span class="ic-tile"><i data-i="bell"></i></span>Alertes &amp; notifications</li>
+    </ul>
+  </div>
+  <div class="abs card stage" id="s3" style="left:1024px;top:132px;width:300px;height:452px">
+    <div class="stage-head"><span class="num">3</span>Hive &amp; Superset</div>
+    <div class="tools"><span data-t="presto"></span><span class="plus">+</span><span data-t="spark" data-label="Spark"></span></div>
+    <div class="why">Reporting et analyse</div>
+    <ul class="items">
+      <li><span class="ic-tile"><i data-i="database"></i></span>Données consolidées dans Hive (Data Lake)</li>
+      <li><span class="ic-tile"><i data-i="search"></i></span>Requêtes via Presto (moteur Spark)</li>
+      <li><span class="ic-tile"><i data-i="trend"></i></span>Visualisation via Apache Superset</li>
+      <li><span class="ic-tile"><i data-i="pie"></i></span>Dashboards et rapports interactifs</li>
+    </ul>
+  </div>
+
+  <!-- output -->
+  <div class="abs zone-label" style="left:1352px;top:132px">OUTPUT</div>
+  <div class="abs card io" id="o1" style="left:1352px;top:166px;width:204px">
+    <span class="ic-tile" style="background:#e8effd;color:#2b5fce"><i data-i="database"></i></span>
+    <div><b>OPS_DB</b><span class="sub">PostgreSQL</span><p>Données traitées</p></div>
+  </div>
+  <div class="abs card io" id="o2" style="left:1352px;top:282px;width:204px">
+    <span class="ic-tile" style="background:#e9f5e7;color:#3f8f3a"><i data-i="bucket"></i></span>
+    <div><b>S3</b><span class="sub">Object storage</span><p>Parquet / CSV transformés</p></div>
+  </div>
+  <div class="abs card io" id="o3" style="left:1352px;top:398px;width:204px">
+    <span class="ic-tile" style="background:#fdf5dc;color:#b88600"><i data-i="layers"></i></span>
+    <div><b>Data Lake</b><span class="sub">Apache Hive</span><p>Tables pour l'analytics</p></div>
+  </div>
+  <div class="abs card io" id="o4" style="left:1352px;top:514px;width:204px">
+    <span class="ic-tile"><i data-i="globe"></i></span>
+    <div><b>Portail web</b><span class="sub">WatchTower</span><p>Accès des équipes</p></div>
+  </div>
+
+  <!-- key -->
+  <div class="abs card keys" style="left:44px;top:700px;width:214px">
+    <div><span class="lg-box"></span>Étape du processus</div>
+    <div><span class="lg-line"></span>Flux de données</div>
+    <div><span class="lg-line dash"></span>Pilotage &amp; accès</div>
+    <div><span data-t="vue" data-nolabel></span><span data-t="fastapi" data-nolabel></span><span data-t="presto" data-nolabel></span><span data-t="superset" data-nolabel></span></div>
+  </div>
+
+  <!-- dashboard -->
+  <div class="abs dash" id="dash" style="left:304px;top:640px;width:880px;height:392px">
+    <div class="top">
+      <span class="logo"><i data-i="castle"></i></span>
+      <b>WatchTower</b><span>Supervision de la qualité des données</span>
+      <div class="right"><span class="badge"><i data-i="bell"></i></span><span class="avatar"><i data-i="user" style="width:16px;height:16px;color:#c9ccef"></i></span></div>
+    </div>
+    <nav>
+      <div class="on"><i data-i="home"></i>Dashboard</div>
+      <div><i data-i="dag"></i>DAGs</div>
+      <div><i data-i="play"></i>Runs</div>
+      <div><i data-i="shield"></i>Data quality</div>
+      <div><i data-i="edit"></i>Corrections</div>
+      <div><i data-i="bell"></i>Alertes</div>
+      <div><i data-i="logs"></i>Logs</div>
+      <div><i data-i="settings"></i>Paramètres</div>
+    </nav>
+    <main>
+      <div class="kpis">
+        <div class="kpi"><div><small>DAGs</small><strong>24</strong><em>total</em></div><i data-i="dag" style="color:#8c7bff"></i></div>
+        <div class="kpi"><div><small>Runs (24 h)</small><strong>18</strong><em>succès</em></div><i data-i="check" style="color:#4bd388"></i></div>
+        <div class="kpi"><div><small>Runs en échec</small><strong>2</strong><em>24 h</em></div><i data-i="x" style="color:#ff6b70"></i></div>
+        <div class="kpi"><div><small>Score qualité</small><strong>98,6 %</strong><em>global</em></div>
+          <svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#2a2f55" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="#4bd388" stroke-width="5" stroke-dasharray="86.7 88" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="panels">
+        <div class="panel donut">
+          <h4 style="align-self:flex-start">Statut des DAGs</h4>
+          <svg width="118" height="118" viewBox="0 0 120 120">
+            <g transform="rotate(-90 60 60)" fill="none" stroke-width="16">
+              <circle cx="60" cy="60" r="46" stroke="#2a2f55"/>
+              <circle cx="60" cy="60" r="46" stroke="#3fc57c" stroke-dasharray="216.8 289" />
+              <circle cx="60" cy="60" r="46" stroke="#ff6b70" stroke-dasharray="24.1 289" stroke-dashoffset="-216.8"/>
+              <circle cx="60" cy="60" r="46" stroke="#f2b33d" stroke-dasharray="48.2 289" stroke-dashoffset="-240.9"/>
+            </g>
+            <text x="60" y="60" text-anchor="middle" fill="#eceefb" font-size="24" font-weight="700" font-family="Segoe UI">24</text>
+            <text x="60" y="77" text-anchor="middle" fill="#9a9fc6" font-size="11" font-family="Segoe UI">total</text>
+          </svg>
+          <div class="lg"><span><i style="background:#3fc57c"></i>18 succès</span><span><i style="background:#ff6b70"></i>2 échecs</span><span><i style="background:#f2b33d"></i>4 en cours</span><span><i style="background:#2a2f55"></i>0 ignoré</span></div>
+        </div>
+        <div class="panel">
+          <h4>Derniers runs</h4>
+          <table>
+            <tr><th>DAG</th><th>Statut</th><th>Début</th><th>Durée</th></tr>
+            <tr><td>dq_cells_titles</td><td><span class="pill ok">Success</span></td><td>10:45</td><td>03:21</td></tr>
+            <tr><td>load_dim_reports</td><td><span class="pill ok">Success</span></td><td>10:30</td><td>02:11</td></tr>
+            <tr><td>load_fact_indicators</td><td><span class="pill ko">Failed</span></td><td>10:15</td><td>05:47</td></tr>
+            <tr><td>enrich_data</td><td><span class="pill ok">Success</span></td><td>10:05</td><td>01:58</td></tr>
+            <tr><td>dq_rules_checks</td><td><span class="pill ok">Success</span></td><td>09:50</td><td>02:35</td></tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h4>Tendance du score qualité</h4>
+          <svg width="168" height="150" viewBox="0 0 168 150">
+            <g font-family="Segoe UI" font-size="9" fill="#9a9fc6">
+              <text x="0" y="14">100</text><text x="6" y="52">95</text><text x="6" y="90">90</text><text x="6" y="128">85</text>
+            </g>
+            <g stroke="#262b4f"><path d="M24 10h144M24 48h144M24 86h144M24 124h144"/></g>
+            <path d="M28 66 L50 36 L72 47 L94 42 L116 30 L138 28 L160 24 L160 124 L28 124 Z" fill="rgba(140,123,255,0.16)"/>
+            <polyline points="28,66 50,36 72,47 94,42 116,30 138,28 160,24" fill="none" stroke="#8c7bff" stroke-width="2.2" stroke-linejoin="round"/>
+            <g fill="#8c7bff"><circle cx="28" cy="66" r="3"/><circle cx="50" cy="36" r="3"/><circle cx="72" cy="47" r="3"/><circle cx="94" cy="42" r="3"/><circle cx="116" cy="30" r="3"/><circle cx="138" cy="28" r="3"/><circle cx="160" cy="24" r="3.6"/></g>
+            <g font-family="Segoe UI" font-size="8.5" fill="#9a9fc6" text-anchor="middle"><text x="28" y="142">L</text><text x="50" y="142">M</text><text x="72" y="142">M</text><text x="94" y="142">J</text><text x="116" y="142">V</text><text x="138" y="142">S</text><text x="160" y="142">D</text></g>
+          </svg>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- users -->
+  <div class="abs card pool" id="pool" style="left:1236px;top:704px;width:210px">
+    <span class="zone-label">UTILISATEURS</span>
+    <div class="person"><span class="av" style="background:#3a63d8"><i data-i="code"></i></span><div><b>DEV</b><span>Développeurs</span></div></div>
+    <div class="person"><span class="av" style="background:#1f9d55"><i data-i="bars"></i></span><div><b>BA</b><span>Business analysts</span></div></div>
+    <div class="person" style="margin-bottom:0"><span class="av" style="background:#e07a1f"><i data-i="user"></i></span><div><b>PO</b><span>Product owners</span></div></div>
+  </div>
+</div>
+<script src="base.js"></script>
+<script>
+  window.wire = function () {
+    link("in1", "r", "s1", "l", { f2: 0.2 });
+    link("in2", "r", "s1", "l", { f2: 0.52 });
+    link("s1", "r", "s2", "l", { f1: 0.3, f2: 0.3 });
+    link("s2", "r", "s3", "l", { f1: 0.3, f2: 0.3 });
+    ["o1", "o2", "o3", "o4"].forEach(function (o) { link("s3", "r", o, "l", { f1: 0.3, mx: 1338 }); });
+    link("s2", "b", "dash", "t", { dash: true, f2: 0.592, label: "Pilotage" });
+    link("o4", "b", "pool", "r", { dash: true, f1: 0.75 });
+    link("dash", "r", "pool", "l", { dash: true, both: true, f1: 0.5, gap: 4 });
+  };
+</script>
+</body>
+</html>

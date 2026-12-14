@@ -1,0 +1,317 @@
+/* Shared design system for the architecture figures (rendered to PNG by render.py). */
+:root {
+  --ink: #17142b;
+  --ink-2: #4a4763;
+  --ink-3: #7c7993;
+  --line: #e3e1ee;
+  --line-2: #cfcbe2;
+  --bg: #f6f5fb;
+  --card: #ffffff;
+  --accent: #4b33c4;
+  --accent-ink: #2b1d7a;
+  --accent-soft: #efecfd;
+  --accent-line: #c9c0f5;
+  --ok: #1f9d55;
+  --warn: #e0a100;
+  --bad: #d64545;
+  --radius: 14px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+}
+
+.theme-green {
+  --accent: #0b6b52;
+  --accent-ink: #074a39;
+  --accent-soft: #e7f4ef;
+  --accent-line: #a9d8c6;
+  --blue: #1f5fd6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1600px;
+  height: 1067px;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(23, 20, 43, 0.06) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: relative;
+  width: 1600px;
+  height: 1067px;
+  padding: 38px 44px 34px;
+}
+
+/* ---------- header ---------- */
+
+.fig-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.fig-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fig-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+h1 span { color: var(--ink-3); font-weight: 500; }
+
+.fig-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+/* ---------- surfaces ---------- */
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(23, 20, 43, 0.04), 0 10px 28px -12px rgba(23, 20, 43, 0.16);
+}
+
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-ink) 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.005em;
+  box-shadow: 0 8px 20px -10px var(--accent);
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.muted { color: var(--ink-2); }
+.small { font-size: 12px; line-height: 1.45; }
+.mono { font-family: var(--mono); }
+
+/* ---------- icons ---------- */
+
+.ic {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.ic svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ic-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ic-tile .ic { width: 20px; height: 20px; color: inherit; }
+
+/* ---------- tech chips ---------- */
+
+.tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tech .tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.tech .tile img { width: 72%; height: 72%; object-fit: contain; }
+
+.tech .mono-tile {
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  border: 0;
+}
+
+.tech.lg .tile { width: 38px; height: 38px; border-radius: 10px; }
+.tech.lg .mono-tile { font-size: 15px; }
+.tech.lg { font-size: 15px; gap: 10px; }
+
+.tech.xl .tile { width: 56px; height: 56px; border-radius: 14px; }
+.tech.xl .mono-tile { font-size: 21px; }
+.tech.xl { font-size: 18px; gap: 12px; }
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px 7px 8px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(23, 20, 43, 0.04);
+}
+
+.plus { color: var(--ink-3); font-weight: 600; }
+
+/* ---------- lists ---------- */
+
+.checks { list-style: none; display: grid; gap: 10px; }
+
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.checks li .ic { width: 17px; height: 17px; margin-top: 1px; color: var(--ok); }
+
+.items { list-style: none; display: grid; gap: 14px; }
+
+.items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--ink-2);
+}
+
+.items li .ic-tile { width: 32px; height: 32px; border-radius: 9px; }
+.items li .ic-tile .ic { width: 18px; height: 18px; }
+
+/* ---------- connectors ---------- */
+
+svg.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.wire { fill: none; stroke: var(--accent); stroke-width: 2; }
+.wire.dash { stroke-dasharray: 6 5; }
+.wire.soft { stroke: var(--line-2); }
+.wire-label rect { fill: var(--bg); }
+.wire-label text {
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+
+/* ---------- legend ---------- */
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.legend > div { display: flex; align-items: center; gap: 9px; }
+.legend .tech { font-weight: 500; font-size: 12.5px; color: var(--ink-2); }
+.legend .tech .tile { width: 24px; height: 24px; }
+.lg-box { width: 22px; height: 16px; border: 1.6px solid var(--accent); border-radius: 4px; }
+.lg-line { width: 34px; height: 0; border-top: 2px solid var(--accent); position: relative; }
+.lg-line.dash { border-top-style: dashed; }
+.lg-line::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -6px;
+  border: 5px solid transparent;
+  border-left: 7px solid var(--accent);
+}

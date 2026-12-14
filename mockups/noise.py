@@ -14,10 +14,6 @@ BOXES = {
  "project-contrat-nouveau.png": [SIDEBAR],
  "project-contrat-templates.png": [SIDEBAR],
  "project-contrat-decisions.png": [],
- "project-datalake-pipeline.png": [(1350, 10, 1515, 108)],
- "project-datalake-watchtower.png": [(340, 540, 650, 590)],
- "project-event-repo.png": [(8, 8, 305, 64)],
- "project-event-cicd.png": [(8, 4, 180, 82)],
 }
 GRAIN = 9  # std-dev of the light grain (0-255 scale)
 for name, boxes in BOXES.items():
