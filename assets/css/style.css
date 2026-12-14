@@ -263,7 +263,6 @@ body.is-loading .site-main {
   opacity: 0;
   background: radial-gradient(circle, hsl(45, 90%, 55% / 0.14), transparent 70%);
   transition: opacity 0.35s ease;
-  mix-blend-mode: screen;
   will-change: transform;
 }
 

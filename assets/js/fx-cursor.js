@@ -65,9 +65,13 @@
     ring.classList.add("is-click");
   }, { passive: true });
 
-  const tick = function () {
-    rx += (x - rx) * 0.2;
-    ry += (y - ry) * 0.2;
+  let last = 0;
+  const tick = function (now) {
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0.016;
+    last = now;
+    const k = 1 - Math.exp(-dt * 38);
+    rx += (x - rx) * k;
+    ry += (y - ry) * k;
     dot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
     ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
     requestAnimationFrame(tick);

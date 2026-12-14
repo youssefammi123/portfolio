@@ -28,10 +28,15 @@
     spot.classList.remove("is-on");
   });
 
-  const tickSpot = function () {
-    sx += (tx - sx) * 0.12;
-    sy += (ty - sy) * 0.12;
-    spot.style.transform = "translate(" + (sx - 140) + "px," + (sy - 140) + "px)";
+  // time-based easing: the glow keeps up with the pointer even when frames drop
+  let lastSpot = 0;
+  const tickSpot = function (now) {
+    const dt = lastSpot ? Math.min(0.1, (now - lastSpot) / 1000) : 0.016;
+    lastSpot = now;
+    const k = 1 - Math.exp(-dt * 30);
+    sx += (tx - sx) * k;
+    sy += (ty - sy) * k;
+    spot.style.transform = "translate3d(" + (sx - 140) + "px," + (sy - 140) + "px,0)";
     requestAnimationFrame(tickSpot);
   };
   requestAnimationFrame(tickSpot);
