@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  /* Certificate cover for the portfolio, matching cert-claude-api.jpg: dark ground, warm orange accent. */
+  html,body{margin:0;width:1280px;height:853px;background:#0d0c0b;overflow:hidden}
+  body{font-family:"Segoe UI",system-ui,sans-serif;color:#efe6da;position:relative}
+  .frame{position:absolute;inset:34px;border:1.5px solid #4a3a2c;border-radius:14px}
+  .glow{position:absolute;right:-120px;top:120px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,.20),rgba(217,119,87,0) 62%)}
+  .left{position:absolute;left:150px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .org{letter-spacing:.32em;font-size:22px;color:#d6a27c;font-weight:600}
+  .rule{width:210px;height:1px;background:#6b4a35;margin:22px 0 28px}
+  h1{margin:0;font-family:"Bahnschrift","Segoe UI",sans-serif;font-weight:700;font-size:var(--fs,86px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase;color:#f3ebdf}
+  h1 em{font-style:normal;color:#e0805a}
+  .sub{font-family:Georgia,serif;font-size:40px;color:#d6a27c;margin-top:24px}
+  .lead{font-size:21px;color:#a89a8b;margin-top:22px;line-height:1.45;max-width:440px}
+  .foot{margin-top:44px;padding-top:22px;border-top:1px solid #3d3026;width:430px;letter-spacing:.2em;font-size:15px;color:#c08a66}
+  svg{position:absolute;right:150px;top:236px;width:380px;height:380px}
+</style></head>
+<body>
+<div class="glow"></div><div class="frame"></div>
+<div class="left">
+  <div class="org">ANTHROPIC</div><div class="rule"></div>
+  <h1 id="t"></h1><div class="sub" id="s"></div><div class="lead" id="l"></div>
+  <div class="foot">CERTIFICATE OF COMPLETION</div>
+</div>
+<svg viewBox="0 0 380 380" id="art" fill="none" stroke="#e0805a" stroke-width="2.4" stroke-linecap="round"></svg>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById("t").innerHTML = q.get("t");
+  document.getElementById("s").textContent = q.get("s");
+  document.getElementById("l").textContent = q.get("l");
+  if (q.get("fs")) document.documentElement.style.setProperty("--fs", q.get("fs") + "px");
+  const ART = {
+    // terminal window with prompt: Claude Code
+    code: '<rect x="40" y="70" width="300" height="230" rx="18"/><path d="M40 112h300"/><circle cx="68" cy="91" r="6"/><circle cx="90" cy="91" r="6"/><circle cx="112" cy="91" r="6"/><path d="M84 168l36 30-36 30"/><path d="M146 232h86"/><circle cx="190" cy="190" r="150" stroke-opacity=".18"/>',
+    // hub with connected servers: MCP
+    mcp: '<circle cx="190" cy="190" r="46"/><circle cx="190" cy="190" r="14" fill="#e0805a"/><rect x="40" y="56" width="74" height="52" rx="10"/><rect x="266" y="56" width="74" height="52" rx="10"/><rect x="40" y="272" width="74" height="52" rx="10"/><rect x="266" y="272" width="74" height="52" rx="10"/><path d="M114 98l42 56M266 98l-42 56M114 282l42-56M266 282l-42-56"/><circle cx="190" cy="190" r="150" stroke-opacity=".18"/>',
+    // stacked skill cards with a check: agent skills
+    skills: '<rect x="96" y="60" width="200" height="130" rx="14" stroke-opacity=".45"/><rect x="76" y="110" width="200" height="130" rx="14" stroke-opacity=".7"/><rect x="56" y="160" width="200" height="130" rx="14"/><path d="M92 214h96M92 246h64"/><circle cx="290" cy="270" r="44"/><path d="M270 270l14 14 26-28"/><circle cx="190" cy="190" r="150" stroke-opacity=".18"/>'
+  };
+  document.getElementById("art").innerHTML = ART[q.get("a")];
+</script>
+</body></html>
