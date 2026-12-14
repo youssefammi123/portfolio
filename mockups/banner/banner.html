@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Banner</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0a0f; overflow: hidden; }
+  canvas { position: fixed; inset: 0; }
+  .copy {
+    position: fixed; left: 26%; top: 50%; transform: translateY(-58%);
+    font-family: Poppins, sans-serif; color: #f3ead9;
+  }
+  .copy h1 { margin: 0; font-weight: 300; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em; }
+  .copy h1 b { font-weight: 600; color: #ffc154; }
+  .copy p {
+    margin: 14px 0 0; font: 400 13px/1.4 'JetBrains Mono', Consolas, monospace;
+    color: rgba(243, 234, 217, 0.62);
+  }
+  .url {
+    position: fixed; right: 26px; bottom: 18px;
+    font: 400 12px 'JetBrains Mono', Consolas, monospace; color: rgba(255, 193, 84, 0.75);
+  }
+  body.bare .copy, body.bare .url { display: none; }
+</style>
+</head>
+<body>
+<canvas data-fx-bg></canvas>
+<div class="copy">
+  <h1>Des modèles d'IA qui<br><b>passent en production.</b></h1>
+  <p>LLM · RAG · agents · MLOps</p>
+</div>
+<div class="url">youssefammi123.github.io/portfolio</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.has('bare')) document.body.classList.add('bare');
+  window.FX_BG = q.has('bare')
+    ? { still: true, time: +(q.get('t') || 40), dpr: 2 }
+    : { still: true, time: 40, dpr: 2, sunX: 0.83, horizon: 0.7, sunR: 0.34, tessX: 0.13, tessY: 0.27, tessS: 0.13 };
+</script>
+<script src="../../assets/js/fx-background.js"></script>
+</body>
+</html>
