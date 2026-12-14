@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #4f46e5; --brand-2: #312e81; --brand-ink: #3730a3; --brand-soft: #eef0ff; --brand-line: #c7cbfb; --top: #151a3a;
+    --bd-1: #10153a; --bd-2: #05071a; --glow-1: rgba(99, 102, 241, 0.42); --glow-2: rgba(56, 189, 248, 0.22);
+    --bg: #f6f7fb; --line: #e4e6f0;
+  }
+  .side.rail { background: linear-gradient(180deg, #1e1b4b, #14123a); }
+  .chat { display: flex; flex-direction: column; gap: 14px; padding: 22px 26px 0; }
+  .chat-wrap { display: grid; grid-template-columns: 1fr 340px; height: 100%; }
+  .src { border-left: 1px solid var(--line); background: #fbfbfe; display: flex; flex-direction: column; }
+  .tabs { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .tab { font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 8px; color: var(--ink-3); }
+  .tab.on { background: var(--brand-soft); color: var(--brand-ink); }
+  .chunks { display: grid; gap: 10px; padding: 14px; }
+  .scan { display: grid; grid-template-columns: 86px 1fr; gap: 12px; align-items: center; }
+  .scan svg { width: 86px; height: 110px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+  .meta { display: flex; gap: 14px; font-size: 11.5px; color: var(--ink-3); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .meta b { color: var(--ok); }
+  .ask { margin: auto 26px 22px; height: 48px; border-radius: 14px; border: 1px solid var(--line); background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px; color: var(--ink-3); font-size: 13px; box-shadow: 0 6px 18px -10px rgba(30, 27, 75, .25); }
+  .ask .send { margin-left: auto; width: 34px; height: 34px; border-radius: 10px; background: var(--brand); display: grid; place-items: center; color: #fff; }
+  .ask .send .ic { width: 16px; height: 16px; color: #fff; }
+  .a ul { margin: 8px 0 0 18px; }
+  .a li { margin: 3px 0; }
+  .who { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .who .av { width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #22d3ee); display: grid; place-items: center; }
+  .who .av .ic { width: 14px; height: 14px; color: #fff; }
+  .float.dark .trace .t::before { background: #2a3040; }
+  .float.dark .trace b { color: #eef0ff; }
+  .float.dark .trace .n { background: rgba(52, 211, 153, .16); color: #34d399; }
+  .float.dark .trace .n.run { background: rgba(129, 140, 248, .2); color: #a5b4fc; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #f1f2f8; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:56px;top:52px;width:1148px;height:792px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>copilot.research.app/conversations/412</div></div>
+    <div class="app">
+      <aside class="side rail">
+        <span class="logo">Co</span>
+        <span class="r on"><span data-i="sparkles"></span></span>
+        <span class="r"><span data-i="doc"></span></span>
+        <span class="r"><span data-i="layers"></span></span>
+        <span class="r"><span data-i="dag"></span></span>
+        <span class="r"><span data-i="shield"></span></span>
+        <span class="r" style="margin-top:auto"><span data-i="settings"></span></span>
+      </aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Copilot / <b>Analyse marché obligataire</b></div><div class="right"><span class="badge ok" style="background:rgba(52,211,153,.15);color:#34d399">Accès : rôle analyste</span><span class="btn"><span data-i="sparkles"></span>Nouvelle analyse</span></div></div>
+        <div class="chat-wrap">
+          <div style="display:flex;flex-direction:column;min-height:0">
+            <div class="chat">
+              <div class="q">Comment a évolué l'encours des fonds obligataires au T3, et quels risques le rapport trimestriel met-il en avant&nbsp;?</div>
+              <div class="a">
+                <div class="who"><span class="av"><span data-i="sparkles"></span></span>Copilot <span class="tag">3 sources</span><span class="tag">OCR</span></div>
+                L'encours des fonds obligataires progresse de <b>4,2 %</b> sur le trimestre, porté par les fonds court terme <span class="cite">1</span>. Le rapport signale trois points de vigilance&nbsp;:
+                <ul>
+                  <li>une <b>sensibilité accrue</b> aux taux sur la partie longue de la courbe <span class="cite">1</span>&nbsp;;</li>
+                  <li>une concentration des souscriptions sur quelques émetteurs <span class="cite">2</span>&nbsp;;</li>
+                  <li>un nouveau seuil de liquidité applicable dès janvier <span class="cite">3</span>.</li>
+                </ul>
+                <div class="meta"><span>Fiabilité <b>élevée</b></span><span>Citations vérifiées 3/3</span><span>2,4 s</span></div>
+              </div>
+              <div class="q" style="opacity:.9">Compare avec le T2 et résume en 3 lignes pour le comité.</div>
+              <div class="a" style="padding:12px 16px"><div class="who"><span class="av"><span data-i="sparkles"></span></span>Copilot</div><span class="muted">Recherche dans 2 rapports trimestriels…</span></div>
+            </div>
+            <div class="ask"><span data-i="doc"></span>Posez une question sur vos documents…<span class="send"><span data-i="stream"></span></span></div>
+          </div>
+          <aside class="src">
+            <div class="tabs"><span class="tab on">Sources (5)</span><span class="tab">Passages</span><span class="tab">Historique</span></div>
+            <div class="chunks">
+              <div class="chunk"><div class="top"><span class="cite">1</span>Rapport trimestriel T3.pdf<span class="score">0,91</span></div>« … l'encours progresse de 4,2 % sur la période, porté par les fonds <span class="hl">court terme</span>… » <span class="muted">p. 12</span></div>
+              <div class="chunk"><div class="top"><span class="cite">2</span>Note de conjoncture.pdf<span class="score">0,87</span></div>« … une part importante des souscriptions se concentre sur un nombre limité d'émetteurs… » <span class="muted">p. 4</span></div>
+              <div class="chunk"><div class="top"><span class="cite">3</span>Bulletin réglementaire (scan)<span class="score">0,82</span></div>
+                <div class="scan">
+                  <svg viewBox="0 0 86 110"><rect width="86" height="110" fill="#f4f1ea"/><g fill="#9a958a"><rect x="10" y="12" width="44" height="5" rx="1"/><rect x="10" y="26" width="66" height="2.5"/><rect x="10" y="32" width="62" height="2.5"/><rect x="10" y="38" width="66" height="2.5"/><rect x="10" y="44" width="50" height="2.5"/><rect x="10" y="56" width="66" height="2.5"/><rect x="10" y="62" width="64" height="2.5"/><rect x="10" y="68" width="40" height="2.5"/><rect x="10" y="80" width="66" height="2.5"/><rect x="10" y="86" width="58" height="2.5"/></g><rect x="7" y="53" width="72" height="19" rx="2" fill="none" stroke="#6366f1" stroke-width="1.6"/><rect x="7" y="53" width="72" height="19" rx="2" fill="rgba(99,102,241,.12)"/></svg>
+                  <div>Texte extrait par OCR&nbsp;: « … un <span class="hl">seuil minimal de liquidité</span> s'applique à compter du 1<sup>er</sup> janvier… » <div class="muted" style="margin-top:4px">p. 2 · confiance OCR 96 %</div></div>
+                </div>
+              </div>
+              <div class="chunk" style="opacity:.75"><div class="top"><span class="cite" style="background:#f1f2f8;color:var(--ink-3)">4</span>Rapport trimestriel T2.pdf<span class="score" style="background:#f1f2f8;color:var(--ink-3)">0,74</span></div>« … la collecte nette reste positive malgré la remontée des taux… »</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float dark" style="left:1186px;top:150px;width:360px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(129,140,248,.18);color:#a5b4fc"><span data-i="dag"></span></span>Trace de l'agent</h4>
+    <div class="trace" style="margin-top:12px">
+      <div class="t"><span class="n"><span data-i="check"></span></span><div><b>Réécriture de la requête</b><small>2 sous-questions</small></div><span class="ms">120 ms</span></div>
+      <div class="t"><span class="n"><span data-i="check"></span></span><div><b>Recherche hybride</b><small>BM25 + vecteurs · 24 passages</small></div><span class="ms">310 ms</span></div>
+      <div class="t"><span class="n"><span data-i="check"></span></span><div><b>Reranking</b><small>top 5 conservés</small></div><span class="ms">180 ms</span></div>
+      <div class="t"><span class="n"><span data-i="check"></span></span><div><b>OCR du document scanné</b><small>1 page · FR</small></div><span class="ms">640 ms</span></div>
+      <div class="t"><span class="n run"><span data-i="sparkles"></span></span><div><b>Génération + vérification</b><small>chaque phrase liée à une source</small></div><span class="ms">1,1 s</span></div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1200px;top:590px;width:340px">
+    <h4><span class="ic-tile"><span data-i="layers"></span></span>Base documentaire</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;text-align:center">
+      <div><b style="font:700 22px var(--display)">1 284</b><div class="muted" style="font-size:11px">documents</div></div>
+      <div><b style="font:700 22px var(--display)">96 k</b><div class="muted" style="font-size:11px">passages</div></div>
+      <div><b style="font:700 22px var(--display)">312</b><div class="muted" style="font-size:11px">scans OCR</div></div>
+    </div>
+    <div style="margin-top:14px;display:grid;gap:8px;font-size:12px">
+      <div class="row sb"><span>Indexation du jour</span><span class="badge ok">à jour</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <div class="row sb muted"><span>Journal d'audit activé</span><span>accès par rôle</span></div>
+    </div>
+  </div>
+  <div class="stackbar" data-stack="python n8n ollama openai langchain fastapi postgres tesseract docker" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+</body>
+</html>

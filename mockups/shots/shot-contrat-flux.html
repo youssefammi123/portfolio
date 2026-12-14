@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="contrat.css">
+<style>
+  .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 16px; }
+  .col { background: #eef2ef; border-radius: 12px; padding: 10px; min-height: 560px; }
+  .col-h { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; padding: 4px 4px 10px; }
+  .col-h .n { margin-left: auto; font-size: 11px; color: var(--ink-3); background: #fff; border-radius: 99px; padding: 1px 8px; }
+  .col-h i { width: 8px; height: 8px; border-radius: 50%; }
+  .k { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-bottom: 9px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .k .ref { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
+  .k b { display: block; font-size: 12.5px; margin: 3px 0 2px; }
+  .k span.who { font-size: 11.5px; color: var(--ink-3); }
+  .k .ft { display: flex; align-items: center; gap: 6px; margin-top: 9px; }
+  .k .ft .avs { display: flex; }
+  .k .ft .avs i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px; font-size: 9px; font-weight: 700; color: #fff; display: grid; place-items: center; font-style: normal; }
+  .k .ft .avs i:first-child { margin-left: 0; }
+  .k .ft .badge { margin-left: auto; }
+  .k.drag { transform: rotate(-2deg); box-shadow: 0 16px 30px -12px rgba(0,0,0,.35); border-color: var(--brand); }
+  .tl { display: grid; gap: 0; margin-top: 12px; }
+  .tl div { display: grid; grid-template-columns: 16px 1fr; gap: 10px; font-size: 12.5px; padding-bottom: 12px; position: relative; }
+  .tl div::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 0; width: 2px; background: #e3e8e4; }
+  .tl div:last-child::before { display: none; }
+  .tl .dot { margin-top: 4px; }
+  .tl small { display: block; color: var(--ink-3); font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:64px;top:54px;width:1236px;height:780px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>assistant-contrat.app/flux</div></div>
+    <div class="app">
+      <aside class="side" data-side="5"></aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Contrats / <b>Flux &amp; statuts</b></div><div class="right"><div class="search"><span data-i="search"></span>Filtrer par prestataire…</div></div></div>
+        <div class="content">
+          <h2 class="page" style="all:unset;font-family:var(--display);font-size:21px;font-weight:700">Flux des contrats</h2>
+          <p class="lead">Du brouillon à la signature : le juriste valide chaque étape.</p>
+          <div class="board">
+            <div class="col"><div class="col-h"><i style="background:#9aa69f"></i>Brouillon<span class="n">3</span></div>
+              <div class="k"><span class="ref">CTR-2026-026</span><b>Bail commercial</b><span class="who">Résidence Oasis</span><div class="ft"><div class="avs"><i style="background:#4e8a1c">SB</i></div><span class="badge mute nodot">Faits 6/14</span></div></div>
+              <div class="k"><span class="ref">CTR-2026-025</span><b>Accord de confidentialité</b><span class="who">Vega Analytics</span><div class="ft"><div class="avs"><i style="background:#2f6fdb">YM</i></div><span class="badge mute nodot">Faits 9/9</span></div></div>
+            </div>
+            <div class="col"><div class="col-h"><i style="background:var(--info)"></i>Génération IA<span class="n">2</span></div>
+              <div class="k"><span class="ref">CTR-2026-022</span><b>Maintenance applicative</b><span class="who">Sigma IT</span><div class="bar" style="margin-top:9px"><i style="width:64%;background:var(--info)"></i></div><div class="ft"><span style="font-size:11px;color:var(--ink-3)">Article 9 / 14</span><span class="badge info nodot">En cours</span></div></div>
+            </div>
+            <div class="col"><div class="col-h"><i style="background:var(--warn)"></i>Revue juridique<span class="n">4</span></div>
+              <div class="k drag"><span class="ref">CTR-2026-024</span><b>Prestation de services</b><span class="who">Atlas Conseil</span><div class="ft"><div class="avs"><i style="background:#4e8a1c">SB</i><i style="background:#c56a14">NA</i></div><span class="badge warn nodot">2 points</span></div></div>
+              <div class="k"><span class="ref">CTR-2026-019</span><b>Contrat cadre</b><span class="who">Helios Group</span><div class="ft"><div class="avs"><i style="background:#2f6fdb">YM</i></div><span class="badge ok nodot">88 %</span></div></div>
+              <div class="k"><span class="ref">CTR-2026-021</span><b>Licence logicielle</b><span class="who">Orion Software</span><div class="ft"><div class="avs"><i style="background:#4e8a1c">SB</i></div><span class="badge bad nodot">À corriger</span></div></div>
+            </div>
+            <div class="col"><div class="col-h"><i style="background:#8b5cf6"></i>Négociation<span class="n">2</span></div>
+              <div class="k"><span class="ref">CTR-2026-017</span><b>Sous-traitance</b><span class="who">Nova Services · v2 reçue</span><div class="ft"><div class="avs"><i style="background:#c56a14">NA</i></div><span class="badge info nodot">+3 / −1</span></div></div>
+              <div class="k"><span class="ref">CTR-2026-016</span><b>Prestation de services</b><span class="who">Cedra Consulting</span><div class="ft"><div class="avs"><i style="background:#4e8a1c">SB</i></div><span class="badge mute nodot">v3</span></div></div>
+            </div>
+            <div class="col"><div class="col-h"><i style="background:var(--ok)"></i>Signé<span class="n">18</span></div>
+              <div class="k"><span class="ref">CTR-2026-023</span><b>Accord de confidentialité</b><span class="who">Nord Data</span><div class="ft"><span class="badge ok nodot">Signé · 97 %</span></div></div>
+              <div class="k"><span class="ref">CTR-2026-020</span><b>Avenant n°2</b><span class="who">Delta Services</span><div class="ft"><span class="badge ok nodot">Signé · 95 %</span></div></div>
+              <div class="k"><span class="ref">CTR-2026-018</span><b>Contrat cadre</b><span class="who">Kappa Systems</span><div class="ft"><span class="badge ok nodot">Signé · 93 %</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1226px;top:200px;width:314px">
+    <h4><span class="ic-tile"><span data-i="layers"></span></span>Version prestataire reçue</h4>
+    <p class="mut" style="margin-top:6px">Sous-traitance · Nova Services · v2</p>
+    <div style="display:flex;gap:8px;margin-top:12px"><span class="badge ok nodot">+3 ajouts</span><span class="badge bad nodot">−1 retrait</span><span class="badge warn nodot">2 modifiés</span></div>
+    <div class="tl">
+      <div><span class="dot ok"></span><span><b>Art. 5</b> durée d'engagement ajoutée<small>compatible avec le modèle</small></span></div>
+      <div><span class="dot warn"></span><span><b>Art. 9</b> plafond de responsabilité modifié<small>écart avec la politique interne</small></span></div>
+      <div><span class="dot bad"></span><span><b>Art. 12</b> clause d'audit retirée<small>à refuser</small></span></div>
+    </div>
+    <span class="btn" style="width:100%;justify-content:center;margin-top:4px">Comparer les versions</span>
+  </div>
+  <div class="stackbar" data-stack="react typescript tailwind fastapi postgres redis qwen docx keycloak argocd" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script src="contrat.js"></script>
+</body>
+</html>

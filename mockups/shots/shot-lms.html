@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #059669; --brand-2: #047857; --brand-ink: #047857; --brand-soft: #e3f6ee; --brand-line: #b4e4cf; --top: #0d2a22;
+    --bd-1: #0a2a22; --bd-2: #03100c; --glow-1: rgba(16, 185, 129, 0.38); --glow-2: rgba(20, 184, 166, 0.3);
+    --bg: #f4f9f7; --line: #dfece6;
+  }
+  .side { background: linear-gradient(180deg, #0f3a2e, #0a261f); }
+  .side .nav.on { background: rgba(52, 211, 153, .2); }
+  .lay { display: grid; grid-template-columns: 318px 1fr; gap: 14px; margin-top: 14px; }
+  .fld { margin-bottom: 9px; }
+  .fld label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin-bottom: 6px; }
+  .inp { height: 36px; border: 1px solid var(--line); border-radius: 9px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 12.5px; background: #fff; }
+  .sl { position: relative; height: 6px; border-radius: 3px; background: #e3ece8; margin: 10px 2px 4px; }
+  .sl i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px; background: var(--brand); }
+  .sl b { position: absolute; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--brand); margin-left: -8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags .chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .seg { display: flex; padding: 3px; border-radius: 10px; background: #e7f0ec; }
+  .seg span { flex: 1; text-align: center; padding: 7px 0; font-size: 12px; font-weight: 600; color: var(--ink-3); border-radius: 8px; }
+  .seg span.on { background: #fff; color: var(--brand-ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .rc { display: grid; grid-template-columns: 46px 1fr 130px; gap: 14px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #eef4f1; }
+  .rc:last-child { border-bottom: 0; }
+  .rc .lg { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: #fff; font: 800 15px var(--display); }
+  .rc b { font-size: 14px; }
+  .rc .d { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+  .rc .tags { margin-top: 8px; }
+  .rc .tags .chip { height: 22px; font-size: 11px; }
+  .rc .m { text-align: right; }
+  .rc .m strong { font: 700 20px var(--display); color: var(--brand-ink); }
+  .rc .m .bar { margin-top: 6px; }
+  .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 14px 16px; }
+  .md { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 12.5px; }
+  .md.on { border-color: var(--brand); background: var(--brand-soft); }
+  .md small { display: block; color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+  .md .badge { margin-left: auto; }
+  .lg2 { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: #fff; font: 800 11px var(--display); flex-shrink: 0; }
+  .rc.best { background: linear-gradient(90deg, rgba(5,150,105,.07), transparent); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:56px;top:52px;width:1150px;height:792px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>localhost:8000/recommandation/</div></div>
+    <div class="app">
+      <aside class="side" style="width:196px">
+        <div class="brand"><span class="mark"><span data-i="sparkles" style="color:#fff;width:19px;height:19px"></span></span><div><b>LMS Advisor</b><span>Aide au choix</span></div></div>
+        <div class="sec">PLATEFORME</div>
+        <div class="nav on"><span data-i="sparkles"></span>Recommandation</div>
+        <div class="nav"><span data-i="list"></span>Catalogue LMS</div>
+        <div class="nav"><span data-i="cpu"></span>Modèles</div>
+        <div class="nav"><span data-i="trend"></span>Entraînement</div>
+        <div class="nav"><span data-i="settings"></span>Administration</div>
+      </aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Recommandation / <b>Nouveau besoin</b></div><div class="right"><div class="search"><span data-i="search"></span>Rechercher un LMS…</div><span class="btn"><span data-i="sparkles"></span>Recommander</span></div></div>
+        <div class="content" style="padding:18px 22px">
+          <div><h2 class="page">Quel LMS pour votre établissement&nbsp;?</h2><p class="lead">Décrivez vos besoins · le modèle classe les plateformes selon leur adéquation</p></div>
+          <div class="lay">
+            <div class="panel">
+              <div class="ph"><span>Vos besoins</span><small>8 critères</small></div>
+              <div class="pb">
+                <div class="fld"><label>Type d'organisation</label><div class="inp">Université · 12 000 apprenants<span class="muted">▾</span></div></div>
+                <div class="fld"><label>Budget annuel</label><div class="sl"><i style="width:42%"></i><b style="left:42%"></b></div><div class="row sb muted" style="font-size:11px"><span>faible</span><span>élevé</span></div></div>
+                <div class="fld"><label>Fonctionnalités prioritaires</label>
+                  <div class="tags"><span class="chip on">Classes virtuelles</span><span class="chip on">Quiz</span><span class="chip">Gamification</span><span class="chip on">Mobile</span><span class="chip">SCORM</span><span class="chip on">Analytics</span></div>
+                </div>
+                <div class="fld"><label>Hébergement</label><div class="seg"><span>Cloud</span><span class="on">Sur site</span><span>Indifférent</span></div></div>
+                <div class="fld" style="margin-bottom:0"><label>Modèle de classification</label><div class="seg"><span class="on">KNN</span><span>SVM</span><span>Arbre</span></div></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="ph"><span>Plateformes recommandées</span><small>KNN · k = 5 · distance cosinus</small></div>
+              <div class="rc best">
+                <span class="lg" style="background:linear-gradient(135deg,#f97316,#ea580c)">Ca</span>
+                <div><b>Campus Open</b> <span class="badge ok" style="margin-left:6px">Meilleur choix</span><div class="d">Open source · auto-hébergeable · large communauté</div><div class="tags"><span class="chip">Classes virtuelles</span><span class="chip">Quiz</span><span class="chip">Analytics</span></div></div>
+                <div class="m"><strong>92 %</strong><div class="bar"><i style="width:92%"></i></div></div>
+              </div>
+              <div class="rc">
+                <span class="lg" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">Ed</span>
+                <div><b>EduSphere</b><div class="d">SaaS · application mobile native · tableaux de bord</div><div class="tags"><span class="chip">Mobile</span><span class="chip">Analytics</span></div></div>
+                <div class="m"><strong>84 %</strong><div class="bar"><i style="width:84%"></i></div></div>
+              </div>
+              <div class="rc">
+                <span class="lg" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">Lu</span>
+                <div><b>Lumen Learn</b><div class="d">Hybride · SCORM · intégration SSO</div><div class="tags"><span class="chip">Quiz</span><span class="chip">SCORM</span></div></div>
+                <div class="m"><strong>71 %</strong><div class="bar"><i style="width:71%"></i></div></div>
+              </div>
+              <div class="rc">
+                <span class="lg" style="background:linear-gradient(135deg,#14b8a6,#0f766e)">Ak</span>
+                <div><b>Akademia</b><div class="d">Cloud · gamification · petites structures</div><div class="tags"><span class="chip">Gamification</span></div></div>
+                <div class="m"><strong>58 %</strong><div class="bar"><i style="width:58%;background:#94a3b8"></i></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            <div class="ph"><span>Modèles entraînés</span><small>scikit-learn · validation croisée 5 plis · 640 profils annotés</small></div>
+            <div class="mods">
+              <div class="md on"><span class="lg2" style="background:#059669">KNN</span><div><b>k-plus proches voisins</b><small>k = 5 · cosinus · features normalisées</small></div><span class="badge ok">Actif</span></div>
+              <div class="md"><span class="lg2" style="background:#f97316">SVM</span><div><b>Machine à vecteurs de support</b><small>noyau RBF · C = 10 · γ auto</small></div><span class="badge mute">Prêt</span></div>
+              <div class="md"><span class="lg2" style="background:#8b5cf6">DT</span><div><b>Arbre de décision</b><small>profondeur 6 · critère Gini</small></div><span class="badge mute">Prêt</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float dark" style="left:1180px;top:140px;width:364px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(255,143,0,.18);color:#fdba74"><span data-i="trend"></span></span>TensorBoard · scalars</h4>
+    <div class="row" style="gap:6px;margin-top:10px;font-size:11px;color:#9fb3aa"><span class="badge nodot" style="background:rgba(255,255,255,.06);color:#d1e7dd">run: knn_k5</span><span class="badge nodot" style="background:rgba(255,255,255,.06);color:#d1e7dd">run: svm_rbf</span><span class="badge nodot" style="background:rgba(255,255,255,.06);color:#d1e7dd">run: tree_d6</span></div>
+    <svg class="chart" viewBox="0 0 320 130" style="width:100%;margin-top:12px">
+      <g stroke="rgba(255,255,255,.07)"><line x1="0" y1="20" x2="320" y2="20"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="100" x2="320" y2="100"/></g>
+      <path d="M0 112 C40 80 80 60 130 48 C180 40 240 36 320 34" fill="none" stroke="#34d399" stroke-width="2.5"/>
+      <path d="M0 116 C40 92 80 72 130 62 C180 54 240 50 320 48" fill="none" stroke="#fb923c" stroke-width="2.2"/>
+      <path d="M0 110 C40 86 80 74 130 70 C180 68 240 70 320 72" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+      <text x="0" y="126" style="fill:#7d8f87">étape</text>
+    </svg>
+    <div class="legend-row" style="margin-top:6px;color:#b9cbc3"><span><i style="background:#34d399"></i>KNN</span><span><i style="background:#fb923c"></i>SVM</span><span><i style="background:#a78bfa"></i>Arbre</span><span>· accuracy (val)</span></div>
+  </div>
+
+  <div class="float" style="left:1196px;top:462px;width:340px">
+    <h4><span class="ic-tile"><span data-i="table"></span></span>Pourquoi Campus Open&nbsp;?</h4>
+    <div style="display:grid;gap:10px;margin-top:14px;font-size:12.5px">
+      <div><div class="row sb"><span>Hébergement sur site</span><b>++</b></div><div class="bar" style="margin-top:5px"><i style="width:90%"></i></div></div>
+      <div><div class="row sb"><span>Classes virtuelles</span><b>++</b></div><div class="bar" style="margin-top:5px"><i style="width:82%"></i></div></div>
+      <div><div class="row sb"><span>Budget</span><b>+</b></div><div class="bar" style="margin-top:5px"><i style="width:64%"></i></div></div>
+      <div><div class="row sb"><span>Application mobile</span><b>−</b></div><div class="bar" style="margin-top:5px"><i style="width:30%;background:#f59e0b"></i></div></div>
+    </div>
+  </div>
+
+  <div class="stackbar" data-stack="python django sklearn tensorflow tensorboard pandas" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+</body>
+</html>

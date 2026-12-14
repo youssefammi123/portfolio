@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #f97316; --brand-2: #c2410c; --brand-ink: #fdba74; --brand-soft: rgba(249,115,22,.14); --brand-line: rgba(249,115,22,.35); --top: #0b1016;
+    --bd-1: #0d1a22; --bd-2: #04080c; --glow-1: rgba(249, 115, 22, 0.28); --glow-2: rgba(20, 184, 166, 0.3);
+    --teal: #2dd4bf;
+  }
+  .win.dk .side { background: #0b1016; border-right: 1px solid #1c2530; }
+  .side.rail .logo { background: linear-gradient(135deg, #f97316, #14b8a6); }
+  .stg { flex: 1; padding: 14px 16px; border-radius: 12px; background: #141b24; border: 1px solid #222c38; }
+  .stg h6 { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; color: #e8edf3; }
+  .stg .sub { font-size: 11.5px; color: #7d8a99; margin-top: 8px; font-family: var(--mono); }
+  .stg .st { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 12px; font-weight: 600; color: #34d399; }
+  .stg .st .ic { width: 15px; height: 15px; color: inherit; }
+  .stg.run { border-color: rgba(249,115,22,.55); box-shadow: 0 0 0 3px rgba(249,115,22,.1); }
+  .stg.run .st { color: #fdba74; }
+  .arw { width: 26px; display: grid; place-items: center; color: #3c4a5a; flex-shrink: 0; }
+  .arw svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .tree { position: relative; display: grid; grid-template-columns: 200px 172px 1fr; column-gap: 40px; padding: 26px 20px; }
+  .col { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .node { display: flex; align-items: center; gap: 10px; padding: 12px 12px; border-radius: 10px; background: #18212c; border: 1px solid #253141; font-size: 12.5px; color: #dbe3ec; }
+  .node .k { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; font: 800 10px var(--display); color: #fff; }
+  .node small { display: block; font-size: 10.5px; color: #7d8a99; }
+  .node .pills { margin-left: auto; display: flex; gap: 5px; }
+  .p { width: 18px; height: 18px; border-radius: 6px; display: grid; place-items: center; }
+  .p .ic { width: 12px; height: 12px; }
+  .p.sy { background: rgba(52,211,153,.14); color: #34d399; }
+  .p.he { background: rgba(45,212,191,.14); color: #2dd4bf; }
+  .p.pr { background: rgba(249,115,22,.16); color: #fb923c; }
+  .node.root { border-color: rgba(45,212,191,.5); background: linear-gradient(135deg, #12302e, #18212c); }
+  .wire { stroke: #2b3747 !important; stroke-width: 1.6; }
+  .term { font-family: var(--mono); font-size: 11.5px; line-height: 1.75; color: #c9d4e0; }
+  .term .g { color: #34d399; } .term .o { color: #fb923c; } .term .m { color: #6b7887; } .term .c { color: #7dd3fc; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win dk" style="left:56px;top:52px;width:1160px;height:792px">
+    <div class="chrome dark"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>gitops.platform.local/applications/assistant-recette</div></div>
+    <div class="app">
+      <aside class="side rail">
+        <span class="logo">Go</span>
+        <span class="r on"><span data-i="layers"></span></span>
+        <span class="r"><span data-i="git"></span></span>
+        <span class="r"><span data-i="package"></span></span>
+        <span class="r"><span data-i="shield"></span></span>
+        <span class="r"><span data-i="logs"></span></span>
+        <span class="r" style="margin-top:auto"><span data-i="settings"></span></span>
+      </aside>
+      <div class="main">
+        <div class="topbar" style="border-bottom:1px solid #1c2530"><div class="crumbs">Applications / <b>assistant · recette</b></div><div class="right"><span class="badge ok" style="background:rgba(52,211,153,.14);color:#34d399">Synced</span><span class="badge" style="background:rgba(45,212,191,.14);color:#2dd4bf">Healthy</span><span class="btn"><span data-i="stream"></span>Sync</span></div></div>
+        <div class="content" style="padding:20px 22px">
+          <div class="row sb" style="margin-bottom:14px"><div><h2 class="page" style="color:#fff">Livraison continue</h2><p class="lead">commit <span class="mono" style="color:#fdba74">a3f9c21</span> · déployé il y a 6 min</p></div><span class="btn ghost"><span data-i="git"></span>main</span></div>
+
+          <div class="row" style="gap:0;align-items:stretch">
+            <div class="stg"><h6><span data-t="jenkins" data-nolabel></span>Build Jenkins</h6><div class="sub">shared library · tests ✓</div><div class="st"><span data-i="check"></span>Réussi · 3 min 12 s</div></div>
+            <div class="arw"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="stg"><h6><span data-t="harbor" data-nolabel></span>Registry Harbor</h6><div class="sub">assistant-api:1.48.0</div><div class="st"><span data-i="check"></span>Image signée · scan OK</div></div>
+            <div class="arw"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="stg"><h6><span data-t="argocd" data-nolabel></span>Argo CD</h6><div class="sub">kustomize · overlay recette</div><div class="st"><span data-i="check"></span>Synced</div></div>
+            <div class="arw"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="stg run"><h6><span data-t="kubernetes" data-nolabel></span>Kubernetes</h6><div class="sub">namespace assistant-rec</div><div class="st"><span class="spin" style="width:14px;height:14px;border:2px solid rgba(249,115,22,.3);border-top-color:#fb923c;border-radius:50%"></span>Rollout 2/3 pods</div></div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <div class="ph" style="color:#e8edf3"><span>Arbre des ressources</span><small>14 ressources · 0 dérive</small></div>
+            <div class="tree">
+              <div class="col"><div class="node root" id="n-app"><span class="k" style="background:#14b8a6"><span data-i="layers" style="color:#fff"></span></span><div>assistant-recette<small>Application</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p he"><span data-i="shield"></span></span></span></div></div>
+              <div class="col">
+                <div class="node" id="g1"><span class="k" style="background:#3b82f6">Dp</span><div>Deployments<small>4</small></div></div>
+                <div class="node" id="g2"><span class="k" style="background:#8b5cf6">Ss</span><div>StatefulSets<small>2</small></div></div>
+                <div class="node" id="g3"><span class="k" style="background:#f59e0b">Nw</span><div>Réseau<small>Ingress · Policy</small></div></div>
+                <div class="node" id="g4"><span class="k" style="background:#ec4899">Se</span><div>Secrets<small>ExternalSecret</small></div></div>
+              </div>
+              <div class="col" style="display:grid;grid-template-columns:1fr 1fr;gap:12px 12px">
+                <div class="node" id="r1"><div>api<small>FastAPI · 3/3</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p pr"><span data-i="stream"></span></span></span></div>
+                <div class="node" id="r2"><div>worker<small>génération · 2/2</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p he"><span data-i="shield"></span></span></span></div>
+                <div class="node" id="r3"><div>frontend<small>React · 2/2</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p he"><span data-i="shield"></span></span></span></div>
+                <div class="node" id="r4"><div>mcp-scraper<small>Crawl4AI · 1/1</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p he"><span data-i="shield"></span></span></span></div>
+                <div class="node" id="r5"><div>postgres<small>pgvector · 1/1</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p he"><span data-i="shield"></span></span></span></div>
+                <div class="node" id="r6"><div>redis<small>cache · 1/1</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p he"><span data-i="shield"></span></span></span></div>
+                <div class="node" id="r7"><div>ingress<small>TLS · CA interne</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p he"><span data-i="shield"></span></span></span></div>
+                <div class="node" id="r8"><div>network-policy<small>deny-all + règles</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span></span></div>
+                <div class="node" id="r9" style="grid-column:1 / -1"><div>app-secrets<small>ExternalSecret · synchronisé depuis le coffre</small></div><span class="pills"><span class="p sy"><span data-i="check"></span></span><span class="p he"><span data-i="shield"></span></span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float dark" style="left:1190px;top:196px;width:356px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(45,212,191,.16);color:#2dd4bf"><span data-i="code"></span></span>kubectl · assistant-rec</h4>
+    <div class="term" style="margin-top:10px">
+      <div><span class="c">$</span> kubectl get pods</div>
+      <div class="m">NAME                 READY  STATUS</div>
+      <div>api-7d9f8-kx2lp     1/1    <span class="g">Running</span></div>
+      <div>api-7d9f8-q8wzn     1/1    <span class="g">Running</span></div>
+      <div>api-7d9f8-zr4tb     0/1    <span class="o">ContainerCreating</span></div>
+      <div>worker-5c6b-7hj2d   1/1    <span class="g">Running</span></div>
+      <div>postgres-0          1/1    <span class="g">Running</span></div>
+      <div>redis-0             1/1    <span class="g">Running</span></div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1222px;top:560px;width:324px">
+    <h4><span class="ic-tile" style="background:#fff1e6;color:#ea580c"><span data-i="dag"></span></span>Historique des déploiements</h4>
+    <div style="display:grid;gap:10px;margin-top:14px;font-size:12.5px">
+      <div class="row sb"><span class="mono">1.48.0</span><span class="muted">il y a 6 min</span><span class="badge warn">Rollout</span></div>
+      <div class="row sb"><span class="mono">1.47.2</span><span class="muted">hier, 17:42</span><span class="badge ok">Healthy</span></div>
+      <div class="row sb"><span class="mono">1.47.1</span><span class="muted">hier, 11:05</span><span class="badge ok">Healthy</span></div>
+      <div class="row sb"><span class="mono">1.47.0</span><span class="muted">12 déc.</span><span class="badge mute">Remplacé</span></div>
+    </div>
+  </div>
+  <div class="stackbar" data-stack="kubernetes kustomize argocd helm jenkins harbor docker keycloak airflow n8n" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script>
+  window.wire = function () {
+    ["g1","g2","g3","g4"].forEach(function (g) { link("n-app", "r", g, "l", { soft: true, gap: 2 }); });
+    link("g1", "r", "r1", "l", { soft: true, gap: 2 }); link("g1", "r", "r3", "l", { soft: true, gap: 2 });
+    link("g2", "r", "r5", "l", { soft: true, gap: 2 });
+    link("g3", "r", "r7", "l", { soft: true, gap: 2 });
+    link("g4", "r", "r9", "l", { soft: true, gap: 2 });
+  };
+</script>
+</body>
+</html>

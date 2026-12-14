@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #2f6db3; --brand-2: #1d4f8a; --brand-ink: #1d4f8a; --brand-soft: #e8f0fa; --brand-line: #c2d6ee; --top: #16212e;
+    --bd-1: #132232; --bd-2: #070d14; --glow-1: rgba(96, 165, 250, 0.32); --glow-2: rgba(148, 163, 184, 0.22);
+    --bg: #eef2f6; --line: #dde4ec;
+  }
+  .titlebar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #1a2533; color: #c9d5e3; font-size: 12.5px; font-weight: 600; }
+  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .titlebar i:nth-child(1) { background: #ff5f57; } .titlebar i:nth-child(2) { background: #febc2e; } .titlebar i:nth-child(3) { background: #28c840; }
+  .titlebar span { margin: 0 auto; transform: translateX(-30px); }
+  .files { width: 214px; background: #f7f9fb; border-right: 1px solid var(--line); padding: 14px 10px; font-size: 12.5px; }
+  .files .h { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--ink-3); margin: 6px 8px 8px; }
+  .f { display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 8px; color: var(--ink-2); }
+  .f .ic { width: 16px; height: 16px; color: #d1452f; }
+  .f.on { background: var(--brand-soft); color: var(--brand-ink); font-weight: 600; }
+  .f small { margin-left: auto; color: var(--ink-3); font-size: 11px; }
+  .viewer { flex: 1; background: #d9e0e8; display: flex; flex-direction: column; align-items: center; padding: 16px 0 0; min-width: 0; }
+  .vtool { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--ink-2); margin-bottom: 12px; }
+  .vtool .pill { background: #fff; border-radius: 8px; padding: 5px 10px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .page { width: 440px; flex: 1; background: #fff; box-shadow: 0 10px 30px -12px rgba(16, 32, 56, .35); padding: 34px 40px; font-family: "Cambria", Georgia, serif; color: #26313d; font-size: 12.5px; line-height: 1.62; }
+  .page .chap { font-family: var(--font); font-size: 10.5px; letter-spacing: .08em; color: #7a8796; font-weight: 700; }
+  .page h3 { font-family: var(--font); font-size: 17px; margin: 6px 0 12px; color: #12202f; }
+  .page h4 { font-family: var(--font); font-size: 13px; margin: 14px 0 6px; }
+  .page p { margin-bottom: 8px; }
+  .page .hlb { background: rgba(255, 214, 92, .5); box-shadow: -4px 0 0 rgba(255, 196, 40, .9); padding: 2px 4px; border-radius: 2px; }
+  .fig { display: flex; gap: 16px; align-items: center; border: 1px solid #e3e8ee; border-radius: 6px; padding: 10px; margin: 10px 0; font-family: var(--font); font-size: 11px; color: #6b7886; }
+  .qa { width: 336px; border-left: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; }
+  .qa .body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .pcite { display: inline-flex; align-items: center; height: 19px; padding: 0 7px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-ink); font-size: 10.5px; font-weight: 800; }
+  .ask { margin: 0 16px 34px; height: 44px; border-radius: 12px; border: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--ink-3); font-size: 12.5px; }
+  .ptab { width: 100%; border-collapse: collapse; font-family: var(--font); font-size: 11px; margin-top: 12px; }
+  .ptab th, .ptab td { border: 1px solid #dfe5ec; padding: 5px 8px; text-align: left; }
+  .ptab th { background: #f2f5f8; font-weight: 700; }
+  .step-l { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 12.5px; align-items: center; }
+  .step-l .bar { grid-column: 1 / -1; height: 6px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:56px;top:56px;width:1144px;height:786px">
+    <div class="titlebar"><i></i><i></i><i></i><span>AeroDoc — assistant documentation technique</span></div>
+    <div class="app">
+      <aside class="files">
+        <div class="h">CORPUS INDEXÉ</div>
+        <div class="f on"><span data-i="file"></span>Manuel maintenance — Vol. 2<small>412 p.</small></div>
+        <div class="f"><span data-i="file"></span>Procédures d'inspection<small>188 p.</small></div>
+        <div class="f"><span data-i="file"></span>Bulletins techniques 2024<small>96 p.</small></div>
+        <div class="f"><span data-i="file"></span>Rapports d'essais<small>310 p.</small></div>
+        <div class="f"><span data-i="table" style="color:#1f8a4c"></span>Relevés capteurs.xlsx<small>34 k</small></div>
+        <div class="h" style="margin-top:18px">QUESTIONS RÉCENTES</div>
+        <div class="f"><span data-i="search" style="color:var(--ink-3)"></span>Couple de serrage étape 4</div>
+        <div class="f"><span data-i="search" style="color:var(--ink-3)"></span>Tolérances d'usure</div>
+        <div class="f"><span data-i="search" style="color:var(--ink-3)"></span>Intervalle d'inspection</div>
+      </aside>
+      <section class="viewer">
+        <div class="vtool"><span class="pill">Manuel maintenance — Vol. 2</span><span class="pill">p. 42 / 412</span><span class="pill">110 %</span></div>
+        <div class="page">
+          <div class="chap">CHAPITRE 5 · INSPECTION</div>
+          <h3>5.3 Contrôle visuel des aubes de soufflante</h3>
+          <p>Effectuer le contrôle après chaque intervalle défini au tableau 5-1, moteur à l'arrêt et refroidi. Utiliser l'éclairage d'inspection et le gabarit de référence.</p>
+          <div class="fig">
+            <svg width="120" height="78" viewBox="0 0 120 78"><circle cx="60" cy="39" r="34" fill="none" stroke="#9fb0c3" stroke-width="1.5"/><circle cx="60" cy="39" r="9" fill="#dfe6ee" stroke="#9fb0c3"/><g stroke="#5b7086" stroke-width="2" fill="none"><path d="M60 30 C66 18 72 10 80 8"/><path d="M68 36 C80 32 88 26 94 18"/><path d="M68 44 C80 48 88 56 92 64"/><path d="M60 48 C56 60 50 68 42 72"/><path d="M52 42 C40 46 32 52 26 60"/><path d="M52 34 C40 30 32 22 28 14"/></g><circle cx="88" cy="22" r="8" fill="none" stroke="#e0a100" stroke-width="2"/></svg>
+            <div>Figure 5-4 — Zones d'inspection du bord d'attaque.<br>Repère A : zone critique.</div>
+          </div>
+          <h4>5.3.2 Critères de rejet</h4>
+          <p><span class="hlb">Toute entaille supérieure à la limite du tableau 5-3 dans la zone A impose le remplacement de l'aube</span>, quelle que soit sa position sur le disque.</p>
+          <p>Les défauts situés hors zone A peuvent être réparés par polissage selon la procédure 5.4, puis contrôlés à nouveau.</p>
+          <table class="ptab"><tr><th>Tableau 5-3</th><th>Zone A</th><th>Zone B</th><th>Zone C</th></tr><tr><td>Entaille max.</td><td>L1</td><td>L2</td><td>L3</td></tr><tr><td>Action</td><td>Remplacer</td><td>Polir</td><td>Surveiller</td></tr></table>
+        </div>
+      </section>
+      <aside class="qa">
+        <div class="ph"><span class="row"><span data-i="sparkles" style="color:var(--brand)"></span>Assistant</span><small>LLM fine-tuné + RAG</small></div>
+        <div class="body">
+          <div class="q" style="max-width:92%">Quels critères imposent le remplacement d'une aube après le contrôle visuel&nbsp;?</div>
+          <div class="a" style="font-size:12.8px">Le remplacement est obligatoire si une entaille dépasse la limite du tableau 5-3 <b>dans la zone A</b> (bord d'attaque) <span class="pcite">p. 42</span>.<br><br>Hors zone A, une réparation par polissage est possible, suivie d'un nouveau contrôle <span class="pcite">p. 42</span> <span class="pcite">p. 44</span>.
+            <div class="row" style="gap:8px;margin-top:12px;font-size:11.5px;color:var(--ink-3)"><span class="badge ok">Sources vérifiées</span>2 passages · 1,8 s</div>
+          </div>
+          <div class="chunk"><div class="top"><span data-i="file" style="color:#d1452f"></span>Tableau 5-3 — limites<span class="score">0,93</span></div>Profondeur maximale admissible par zone…</div>
+          <div class="chunk"><div class="top"><span data-i="file" style="color:#d1452f"></span>Procédure 5.4 — polissage<span class="score">0,86</span></div>Réparation des défauts hors zone A, p. 44…</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:auto"><span class="chip">Outillage requis&nbsp;?</span><span class="chip">Intervalle tableau 5-1</span><span class="chip">Résumer le chapitre 5</span></div>
+        </div>
+        <div class="ask"><span data-i="search"></span>Poser une question sur le corpus…</div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="float" style="left:1186px;top:118px;width:358px">
+    <h4><span class="ic-tile"><span data-i="layers"></span></span>Préparation des données</h4>
+    <div style="display:grid;gap:13px;margin-top:16px">
+      <div class="step-l"><span>Extraction texte &amp; tableaux</span><b>1 006 p.</b><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="step-l"><span>Normalisation des unités</span><b>34 k lignes</b><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="step-l"><span>Dédoublonnage &amp; nettoyage</span><b>en cours</b><div class="bar"><i style="width:72%;background:#e0a100"></i></div></div>
+      <div class="step-l"><span>Découpage &amp; embeddings</span><b class="muted">en attente</b><div class="bar"><i style="width:0"></i></div></div>
+    </div>
+  </div>
+
+  <div class="float dark" style="left:1214px;top:520px;width:330px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(96,165,250,.18);color:#93c5fd"><span data-i="sparkles"></span></span>Aide à la décision</h4>
+    <div style="font-size:12.5px;color:#b6c3d2;line-height:1.55;margin-top:12px">Inspection n° 128 · 3 défauts relevés</div>
+    <div style="display:grid;gap:8px;margin-top:12px;font-size:12.5px">
+      <div class="row sb"><span>Défaut 1 · zone A</span><span class="badge bad" style="background:rgba(239,68,68,.16)">Remplacer</span></div>
+      <div class="row sb"><span>Défaut 2 · zone B</span><span class="badge warn" style="background:rgba(234,179,8,.16)">Polissage</span></div>
+      <div class="row sb"><span>Défaut 3 · zone C</span><span class="badge ok" style="background:rgba(52,211,153,.14)">Conforme</span></div>
+    </div>
+    <div style="font-size:11px;color:#7d8a99;margin-top:12px">Validation finale par l'ingénieur · justification citée</div>
+  </div>
+  <div class="stackbar" data-stack="python pandas huggingface react typescript electron" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+</body>
+</html>

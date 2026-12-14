@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #0a6ed1; --brand-2: #0b4f9c; --brand-ink: #0b4f9c; --brand-soft: #e6f1fc; --brand-line: #bcd8f5; --top: #0f1f33;
+    --bd-1: #0a2340; --bd-2: #030b16; --glow-1: rgba(14, 165, 233, 0.4); --glow-2: rgba(99, 102, 241, 0.22);
+    --bg: #f4f7fb; --line: #e0e7f0;
+  }
+  .side.rail { background: linear-gradient(180deg, #0b2a4d, #081d36); }
+  .canvasx { position: relative; height: 330px; background: radial-gradient(circle at 1px 1px, rgba(15, 40, 80, .09) 1px, transparent 0) 0 0 / 18px 18px, #fafcff; border: 1px solid var(--line); border-radius: 12px; }
+  .nd { position: absolute; width: 184px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 6px 16px -10px rgba(10, 40, 80, .3); font-size: 12px; }
+  .nd .hd { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 13px; }
+  .nd .sub { color: var(--ink-3); font-size: 11.5px; margin-top: 6px; line-height: 1.4; }
+  .nd .st { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--ok); }
+  .nd .st .ic { width: 14px; height: 14px; color: inherit; }
+  .medal { display: grid; gap: 5px; margin-top: 8px; }
+  .medal span { display: flex; align-items: center; gap: 8px; font-size: 11.5px; padding: 5px 8px; border-radius: 7px; font-weight: 600; }
+  .medal i { width: 10px; height: 10px; border-radius: 3px; }
+  .runs td:first-child { font-family: var(--mono); font-size: 11.5px; color: var(--ink); }
+  .wire { stroke: #7fb2e8; }
+  .code { font-family: var(--mono); font-size: 11.5px; line-height: 1.75; color: #cfd8e3; }
+  .code .k { color: #c792ea; } .code .s { color: #c3e88d; } .code .f { color: #82aaff; } .code .c { color: #6b7a8c; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:56px;top:54px;width:1132px;height:788px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>portal.cloud.local/analytics/pipelines/sales-lakehouse</div></div>
+    <div class="app">
+      <aside class="side rail">
+        <span class="logo" style="background:linear-gradient(135deg,#0ea5e9,#0a6ed1)">Az</span>
+        <span class="r"><span data-i="home"></span></span>
+        <span class="r on"><span data-i="dag"></span></span>
+        <span class="r"><span data-i="database"></span></span>
+        <span class="r"><span data-i="bars"></span></span>
+        <span class="r" style="margin-top:auto"><span data-i="settings"></span></span>
+      </aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Data Factory / Pipelines / <b>sales-lakehouse</b></div><div class="right"><span class="btn ghost" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#cfe3f8"><span data-i="play"></span>Déclencher</span><span class="btn"><span data-i="check"></span>Publier</span></div></div>
+        <div class="content" style="padding:18px 22px">
+          <div class="row sb" style="margin-bottom:12px"><div><h2 class="page">Pipeline lakehouse — ventes</h2><p class="lead">Ingestion quotidienne · 02:00 · dernière exécution réussie il y a 3 h</p></div><div class="row"><span class="badge ok">Succeeded</span><span class="chip">6 activités</span></div></div>
+          <div class="canvasx">
+            <div class="nd" id="z1" style="left:16px;top:30px"><div class="hd"><span class="mtile" style="background:#64748b"><span data-i="database" style="color:#fff;width:14px;height:14px"></span></span>Sources</div><div class="sub">API ventes · CSV magasins · SQL ERP</div></div>
+            <div class="nd" id="z2" style="left:16px;top:190px"><div class="hd"><span class="mtile" style="background:#0a6ed1">ADF</span>Data Factory</div><div class="sub">Copy data · 3 sources</div><div class="st"><span data-i="check"></span>4 min 12 s</div></div>
+            <div class="nd" id="z3" style="left:262px;top:66px;height:226px"><div class="hd"><span class="mtile" style="background:#0ea5e9">DL</span>Data Lake</div><div class="sub">Architecture médaillon</div>
+              <div class="medal">
+                <span style="background:#f7efe6;color:#8a5a2b"><i style="background:#c08a54"></i>Bronze · brut</span>
+                <span style="background:#eef1f5;color:#56657a"><i style="background:#9aa6b6"></i>Silver · nettoyé</span>
+                <span style="background:#fdf6dc;color:#8a6b00"><i style="background:#e0b400"></i>Gold · agrégé</span>
+              </div></div>
+            <div class="nd" id="z4" style="left:508px;top:66px"><div class="hd"><span class="mtile" style="background:#ff5f2e">DBX</span>Databricks</div><div class="sub">Notebooks PySpark · nettoyage, jointures, KPIs</div><div class="st"><span data-i="check"></span>7 min 48 s</div></div>
+            <div class="nd" id="z5" style="left:754px;top:66px"><div class="hd"><span class="mtile" style="background:#4f46e5">SYN</span>Synapse</div><div class="sub">SQL pool dédié · modèle en étoile</div><div class="st"><span data-i="check"></span>1 min 05 s</div></div>
+            <div class="nd" id="z6" style="left:754px;top:206px"><div class="hd"><span class="mtile" style="background:#e8b10b;color:#3a2a00">BI</span>Power BI</div><div class="sub">Rafraîchissement du jeu de données</div><div class="st"><span data-i="check"></span>Actualisé</div></div>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            <div class="ph"><span>Exécutions récentes</span><small>7 derniers jours</small></div>
+            <table class="tbl runs">
+              <tr><th>Run</th><th>Déclencheur</th><th>Début</th><th>Durée</th><th>Statut</th></tr>
+              <tr><td>run-20261213-0200</td><td>Planifié</td><td>13/12 02:00</td><td>14 min 05 s</td><td><span class="badge ok">Succeeded</span></td></tr>
+              <tr><td>run-20261212-0200</td><td>Planifié</td><td>12/12 02:00</td><td>13 min 41 s</td><td><span class="badge ok">Succeeded</span></td></tr>
+              <tr><td>run-20261211-1415</td><td>Manuel</td><td>11/12 14:15</td><td>2 min 10 s</td><td><span class="badge bad">Failed</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float dark" style="left:1168px;top:200px;width:376px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(255,95,46,.18);color:#ff8a65"><span data-i="code"></span></span>notebook · silver_to_gold</h4>
+    <div class="code" style="margin-top:10px">
+      <div><span class="c"># agrégation des ventes par magasin</span></div>
+      <div>df = spark.<span class="f">read</span>.<span class="f">format</span>(<span class="s">"delta"</span>)</div>
+      <div>&nbsp;&nbsp;.<span class="f">load</span>(<span class="s">"silver/ventes"</span>)</div>
+      <div>gold = (df.<span class="f">groupBy</span>(<span class="s">"magasin"</span>, <span class="s">"mois"</span>)</div>
+      <div>&nbsp;&nbsp;.<span class="f">agg</span>(F.<span class="f">sum</span>(<span class="s">"montant"</span>)))</div>
+      <div>gold.<span class="f">write</span>.<span class="f">mode</span>(<span class="s">"overwrite"</span>)</div>
+      <div>&nbsp;&nbsp;.<span class="f">save</span>(<span class="s">"gold/ventes_mensuelles"</span>)</div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1180px;top:486px;width:352px">
+    <h4><span class="ic-tile" style="background:#fdf6dc;color:#b88a00"><span data-i="bars"></span></span>Rapport — ventes mensuelles</h4>
+    <div class="row" style="gap:20px;margin-top:12px">
+      <div><div class="muted" style="font-size:11px">Chiffre d'affaires</div><b style="font:700 22px var(--display)">8,4 M</b></div>
+      <div><div class="muted" style="font-size:11px">Magasins</div><b style="font:700 22px var(--display)">36</b></div>
+    </div>
+    <svg viewBox="0 0 300 110" style="width:100%;margin-top:10px">
+      <g fill="#bcd8f5"><rect x="6" y="60" width="26" height="44" rx="4"/><rect x="44" y="48" width="26" height="56" rx="4"/><rect x="82" y="54" width="26" height="50" rx="4"/><rect x="120" y="36" width="26" height="68" rx="4"/><rect x="158" y="42" width="26" height="62" rx="4"/><rect x="196" y="24" width="26" height="80" rx="4"/></g>
+      <rect x="234" y="12" width="26" height="92" rx="4" fill="#0a6ed1"/>
+      <polyline points="19,54 57,42 95,48 133,30 171,36 209,18 247,6" fill="none" stroke="#e0b400" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="stackbar" data-stack="azure adf databricks spark synapse powerbi python" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script>
+  window.wire = function () {
+    link("z1", "b", "z2", "t", { gap: 3 });
+    link("z2", "r", "z3", "l", { f2: 0.62 });
+    link("z3", "r", "z4", "l", { f1: 0.3, f2: 0.5 });
+    link("z4", "r", "z5", "l");
+    link("z5", "b", "z6", "t");
+  };
+</script>
+</body>
+</html>

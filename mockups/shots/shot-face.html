@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #e0379b; --brand-2: #a21caf; --brand-ink: #f472b6; --brand-soft: rgba(224,55,155,.15); --brand-line: rgba(224,55,155,.4); --top: #160f1c;
+    --bd-1: #2a0d27; --bd-2: #0a0510; --glow-1: rgba(236, 72, 153, 0.4); --glow-2: rgba(139, 92, 246, 0.3);
+  }
+  .win.dk { --bg: #120d17; --line: #2a2133; }
+  .win.dk .panel { background: #19121f; border-color: #2c2236; }
+  .win.dk .side { background: #160f1c; border-right: 1px solid #2a2133; }
+  .side.rail .logo { background: linear-gradient(135deg, #e0379b, #8b5cf6); }
+  .topbar { background: #160f1c; border-bottom: 1px solid #2a2133; }
+  .lay { display: grid; grid-template-columns: 1fr 330px; gap: 14px; }
+  .cam { position: relative; height: 352px; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #2b1d35, #120c18 70%); }
+  .cam .tag { position: absolute; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 7px; background: rgba(0,0,0,.45); color: #f5d0e6; }
+  .rec { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.25); }
+  .pr { display: grid; grid-template-columns: 74px 1fr 42px; gap: 10px; align-items: center; font-size: 12.5px; padding: 6px 0; color: var(--ink-2); }
+  .pr .bar { height: 9px; }
+  .pr em { font-style: normal; font-family: var(--mono); font-size: 11.5px; text-align: right; color: var(--ink-3); }
+  .pr.top b { color: #fff; }
+  .pr.top em { color: var(--brand-ink); }
+  .cnn { display: flex; align-items: flex-end; gap: 10px; padding: 16px; }
+  .ly { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 10.5px; color: var(--ink-3); text-align: center; }
+  .ly .blk { border-radius: 6px; border: 1px solid rgba(224,55,155,.45); background: linear-gradient(135deg, rgba(224,55,155,.32), rgba(139,92,246,.22)); }
+  .ly b { color: var(--ink); font-size: 11px; display: block; }
+  .cnn .ar { color: #6b5a7a; margin-bottom: 34px; font-size: 14px; flex: 1; text-align: center; }
+  .ly .blk { transform: scale(1.15); transform-origin: bottom; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win dk" style="left:56px;top:52px;width:1150px;height:792px">
+    <div class="chrome dark"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>localhost:8501/demo-expressions</div></div>
+    <div class="app">
+      <aside class="side rail">
+        <span class="logo">Em</span>
+        <span class="r on"><span data-i="scan"></span></span>
+        <span class="r"><span data-i="image"></span></span>
+        <span class="r"><span data-i="trend"></span></span>
+        <span class="r"><span data-i="layers"></span></span>
+        <span class="r" style="margin-top:auto"><span data-i="settings"></span></span>
+      </aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Démo / <b>Reconnaissance d'expressions faciales</b></div><div class="right"><span class="badge" style="background:rgba(52,211,153,.14);color:#34d399">Webcam active</span><span class="btn"><span data-i="image"></span>Importer une image</span></div></div>
+        <div class="content" style="padding:18px 22px">
+          <div class="lay">
+            <div class="panel">
+              <div class="ph" style="color:#f1e8f5"><span>Flux caméra</span><small>détection de visage · prétraitement 48×48</small></div>
+              <div style="padding:14px">
+                <div class="cam">
+                  <svg viewBox="0 20 700 392" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%">
+                    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b9d2"/><stop offset="1" stop-color="#b9789e"/></linearGradient></defs>
+                    <path d="M240 412 C250 340 290 318 350 318 C410 318 450 340 460 412 Z" fill="#3b2a4a"/>
+                    <rect x="326" y="270" width="48" height="58" rx="18" fill="#c58bab"/>
+                    <ellipse cx="350" cy="190" rx="98" ry="122" fill="url(#sk)"/>
+                    <path d="M252 170 C250 92 300 58 352 58 C408 58 452 92 448 168 C432 126 400 104 350 104 C300 104 268 128 252 170 Z" fill="#4a2f5c"/>
+                    <path d="M298 172 q18 -10 36 0" stroke="#5a3a5e" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="M366 172 q18 -10 36 0" stroke="#5a3a5e" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="316" cy="192" rx="11" ry="7" fill="#3a2440"/><ellipse cx="384" cy="192" rx="11" ry="7" fill="#3a2440"/>
+                    <path d="M350 200 L342 236 Q350 242 358 236" stroke="#9c5f84" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M314 262 Q350 292 386 262" stroke="#7b2f5f" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <g fill="#f472b6">
+                      <circle cx="296" cy="170" r="3"/><circle cx="316" cy="164" r="3"/><circle cx="334" cy="170" r="3"/>
+                      <circle cx="366" cy="170" r="3"/><circle cx="384" cy="164" r="3"/><circle cx="404" cy="170" r="3"/>
+                      <circle cx="304" cy="192" r="3"/><circle cx="328" cy="192" r="3"/><circle cx="372" cy="192" r="3"/><circle cx="396" cy="192" r="3"/>
+                      <circle cx="350" cy="200" r="3"/><circle cx="342" cy="236" r="3"/><circle cx="358" cy="236" r="3"/>
+                      <circle cx="314" cy="262" r="3"/><circle cx="350" cy="278" r="3"/><circle cx="386" cy="262" r="3"/>
+                      <circle cx="262" cy="200" r="3"/><circle cx="270" cy="250" r="3"/><circle cx="300" cy="292" r="3"/><circle cx="350" cy="308" r="3"/><circle cx="400" cy="292" r="3"/><circle cx="430" cy="250" r="3"/><circle cx="438" cy="200" r="3"/>
+                    </g>
+                    <g stroke="rgba(244,114,182,.45)" stroke-width="1" fill="none">
+                      <polyline points="262,200 270,250 300,292 350,308 400,292 430,250 438,200"/>
+                      <polyline points="296,170 316,164 334,170"/><polyline points="366,170 384,164 404,170"/>
+                      <polyline points="350,200 342,236 358,236 350,200"/>
+                      <polyline points="314,262 350,278 386,262"/>
+                      <polyline points="328,192 350,200 372,192"/><polyline points="342,236 314,262"/><polyline points="358,236 386,262"/>
+                      <polyline points="304,192 270,250"/><polyline points="396,192 430,250"/>
+                    </g>
+                    <g stroke="#e0379b" stroke-width="3" fill="none">
+                      <path d="M238 84 v-20 h24"/><path d="M438 64 h24 v20"/><path d="M462 300 v22 h-24"/><path d="M262 322 h-24 v-22"/>
+                    </g>
+                    <rect x="238" y="30" width="146" height="26" rx="6" fill="#e0379b"/>
+                    <text x="250" y="48" fill="#fff" style="font:700 13px var(--font)">happy · 0,81</text>
+                  </svg>
+                  <span class="tag" style="left:14px;top:14px"><span class="rec"></span>EN DIRECT · 24 i/s</span>
+                  <span class="tag" style="right:14px;top:14px">1 visage détecté</span>
+                  <svg viewBox="0 0 48 48" style="position:absolute;right:14px;bottom:14px;width:96px;height:96px;border-radius:8px;border:2px solid rgba(255,255,255,.25);image-rendering:pixelated;filter:grayscale(1) contrast(1.1)">
+                    <rect width="48" height="48" fill="#3a3a3a"/><ellipse cx="24" cy="24" rx="15" ry="19" fill="#b5b5b5"/><rect x="9" y="5" width="30" height="9" rx="5" fill="#555"/><rect x="16" y="20" width="5" height="3" fill="#333"/><rect x="27" y="20" width="5" height="3" fill="#333"/><path d="M18 33 Q24 38 30 33" stroke="#444" stroke-width="2" fill="none"/>
+                  </svg>
+                  <span class="tag" style="right:118px;bottom:14px">entrée 48×48 · niveaux de gris</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="ph" style="color:#f1e8f5"><span>Probabilités</span><small>softmax · 7 classes</small></div>
+              <div class="pb">
+                <div class="pr top"><b>happy</b><div class="bar"><i style="width:81%"></i></div><em>0,81</em></div>
+                <div class="pr"><span>surprise</span><div class="bar"><i style="width:8%;background:#8b5cf6"></i></div><em>0,08</em></div>
+                <div class="pr"><span>neutral</span><div class="bar"><i style="width:6%;background:#8b5cf6"></i></div><em>0,06</em></div>
+                <div class="pr"><span>sad</span><div class="bar"><i style="width:2%;background:#8b5cf6"></i></div><em>0,02</em></div>
+                <div class="pr"><span>fear</span><div class="bar"><i style="width:1.5%;background:#8b5cf6"></i></div><em>0,01</em></div>
+                <div class="pr"><span>angry</span><div class="bar"><i style="width:1%;background:#8b5cf6"></i></div><em>0,01</em></div>
+                <div class="pr"><span>disgust</span><div class="bar"><i style="width:.6%;background:#8b5cf6"></i></div><em>0,01</em></div>
+                <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+                  <div class="muted" style="font-size:11px;font-weight:700;letter-spacing:.05em">HISTORIQUE (10 s)</div>
+                  <svg viewBox="0 0 290 70" style="width:100%;margin-top:8px">
+                    <polyline points="0,52 30,50 60,44 90,30 120,22 150,18 180,20 210,16 240,14 290,14" fill="none" stroke="#e0379b" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polyline points="0,20 30,24 60,30 90,44 120,52 150,56 180,55 210,58 240,58 290,58" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4 4"/>
+                  </svg>
+                  <div class="legend-row" style="margin-top:6px"><span><i style="background:#e0379b"></i>happy</span><span><i style="background:#8b5cf6"></i>neutral</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            <div class="ph" style="color:#f1e8f5"><span>Architecture du CNN</span><small>Keras · Sequential</small></div>
+            <div class="cnn">
+              <div class="ly"><div class="blk" style="width:44px;height:44px;background:#555;border-color:#777"></div><div><b>Input</b>48×48×1</div></div><span class="ar">→</span>
+              <div class="ly"><div class="blk" style="width:18px;height:62px"></div><div><b>Conv 32</b>3×3 · ReLU</div></div><span class="ar">→</span>
+              <div class="ly"><div class="blk" style="width:18px;height:46px"></div><div><b>MaxPool</b>2×2</div></div><span class="ar">→</span>
+              <div class="ly"><div class="blk" style="width:26px;height:52px"></div><div><b>Conv 64</b>BatchNorm</div></div><span class="ar">→</span>
+              <div class="ly"><div class="blk" style="width:26px;height:38px"></div><div><b>MaxPool</b>Dropout</div></div><span class="ar">→</span>
+              <div class="ly"><div class="blk" style="width:34px;height:42px"></div><div><b>Conv 128</b>3×3 · ReLU</div></div><span class="ar">→</span>
+              <div class="ly"><div class="blk" style="width:12px;height:60px"></div><div><b>Dense 256</b>Dropout 0,5</div></div><span class="ar">→</span>
+              <div class="ly"><div class="blk" style="width:12px;height:30px;background:#e0379b"></div><div><b>Softmax</b>7 classes</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float dark" style="left:1180px;top:120px;width:364px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(224,55,155,.18);color:#f472b6"><span data-i="trend"></span></span>Courbes d'entraînement</h4>
+    <svg class="chart" viewBox="0 0 320 150" style="width:100%;margin-top:12px">
+      <g stroke="rgba(255,255,255,.07)"><line x1="24" y1="20" x2="316" y2="20"/><line x1="24" y1="60" x2="316" y2="60"/><line x1="24" y1="100" x2="316" y2="100"/><line x1="24" y1="132" x2="316" y2="132"/></g>
+      <path d="M24 126 C60 90 90 70 130 58 C170 48 220 40 316 34" fill="none" stroke="#e0379b" stroke-width="2.5"/>
+      <path d="M24 128 C60 100 90 84 130 74 C170 66 220 62 316 60" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M24 30 C60 64 90 82 130 94 C170 102 220 108 316 112" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+      <path d="M24 32 C60 60 90 74 130 84 C170 88 220 90 316 92" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="24" y="147">époque 1</text><text x="270" y="147">époque 60</text>
+    </svg>
+    <div class="legend-row" style="margin-top:8px;color:#cbbfd6"><span><i style="background:#e0379b"></i>accuracy</span><span><i style="background:#f9a8d4"></i>val_accuracy</span><span><i style="background:#8b5cf6"></i>loss</span><span><i style="background:#c4b5fd"></i>val_loss</span></div>
+  </div>
+
+  <div class="float" style="left:1196px;top:476px;width:336px">
+    <h4><span class="ic-tile"><span data-i="image"></span></span>Jeu de données FER2013</h4>
+    <div style="display:flex;gap:6px;margin-top:14px">
+      <svg viewBox="0 0 48 48" width="52" height="52" style="border-radius:8px"><rect width="48" height="48" fill="#4a4a4a"/><ellipse cx="24" cy="25" rx="14" ry="18" fill="#9a9a9a"/><path d="M17 34 Q24 39 31 34" stroke="#333" stroke-width="2" fill="none"/></svg>
+      <svg viewBox="0 0 48 48" width="52" height="52" style="border-radius:8px"><rect width="48" height="48" fill="#5a5a5a"/><ellipse cx="24" cy="25" rx="14" ry="18" fill="#bdbdbd"/><ellipse cx="24" cy="34" rx="4" ry="5" fill="#333"/></svg>
+      <svg viewBox="0 0 48 48" width="52" height="52" style="border-radius:8px"><rect width="48" height="48" fill="#3a3a3a"/><ellipse cx="24" cy="25" rx="14" ry="18" fill="#a8a8a8"/><path d="M17 37 Q24 31 31 37" stroke="#333" stroke-width="2" fill="none"/></svg>
+      <svg viewBox="0 0 48 48" width="52" height="52" style="border-radius:8px"><rect width="48" height="48" fill="#505050"/><ellipse cx="24" cy="25" rx="14" ry="18" fill="#c4c4c4"/><line x1="18" y1="35" x2="30" y2="35" stroke="#333" stroke-width="2"/></svg>
+      <svg viewBox="0 0 48 48" width="52" height="52" style="border-radius:8px"><rect width="48" height="48" fill="#444"/><ellipse cx="24" cy="25" rx="14" ry="18" fill="#b0b0b0"/><path d="M16 14 l6 4 M32 14 l-6 4" stroke="#333" stroke-width="2"/><path d="M18 36 Q24 33 30 36" stroke="#333" stroke-width="2" fill="none"/></svg>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:12px">
+      <div class="muted">Images</div><b style="text-align:right">48×48 · gris</b>
+      <div class="muted">Classes</div><b style="text-align:right">7 émotions</b>
+      <div class="muted">Augmentation</div><b style="text-align:right">flip · rotation · zoom</b>
+    </div>
+  </div>
+
+  <div class="stackbar" data-stack="python tensorflow keras pandas" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #ff9900; --brand-2: #e47911; --brand-ink: #ffb84d; --brand-soft: rgba(255,153,0,.14); --brand-line: rgba(255,153,0,.35); --top: #161e2d;
+    --bd-1: #141c2a; --bd-2: #05080e; --glow-1: rgba(255, 153, 0, 0.26); --glow-2: rgba(59, 130, 246, 0.22);
+  }
+  .win.dk { --bg: #0f1520; }
+  .win.dk .side { background: #161e2d; border-right: 1px solid #232d3d; }
+  .side.rail .logo { background: linear-gradient(135deg, #ff9900, #e47911); color: #161e2d; }
+  .topbar { background: #161e2d; border-bottom: 1px solid #232d3d; }
+  .stg { flex: 1; padding: 13px 14px; border-radius: 12px; background: #151d2a; border: 1px solid #243041; }
+  .stg h6 { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: #e8edf3; }
+  .stg .sub { font-size: 11px; color: #7d8a99; margin-top: 8px; font-family: var(--mono); }
+  .stg .st { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 12px; font-weight: 600; color: #34d399; }
+  .stg .st .ic { width: 15px; height: 15px; color: inherit; }
+  .stg.run { border-color: rgba(96,165,250,.6); box-shadow: 0 0 0 3px rgba(96,165,250,.1); }
+  .stg.run .st { color: #93c5fd; }
+  .arw { width: 22px; display: grid; place-items: center; color: #3c4a5a; flex-shrink: 0; }
+  .arw svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .spin { width: 14px; height: 14px; border: 2px solid rgba(96,165,250,.3); border-top-color: #93c5fd; border-radius: 50%; }
+  .vpc { position: relative; height: 232px; border: 1.5px dashed rgba(52,211,153,.45); border-radius: 14px; margin: 14px 16px 16px; }
+  .vpc > .lbl { position: absolute; top: -10px; left: 14px; background: #141b24; padding: 0 8px; font-size: 11px; font-weight: 700; color: #34d399; }
+  .az { position: absolute; border: 1px dashed #2c3a4c; border-radius: 10px; }
+  .az .lbl { position: absolute; top: 8px; left: 10px; font-size: 10.5px; font-weight: 700; color: #7d8a99; letter-spacing: .04em; }
+  .bx { position: absolute; display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 10px; background: #1a2331; border: 1px solid #2a3647; font-size: 12px; color: #dbe3ec; }
+  .bx small { display: block; font-size: 10.5px; color: #7d8a99; }
+  .task { width: 176px; }
+  svg.vw { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  svg.vw path { fill: none; stroke: #4a5b72; stroke-width: 1.8; }
+  svg.vw circle { fill: #4a5b72; }
+  .task .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; margin-left: auto; box-shadow: 0 0 0 3px rgba(52,211,153,.16); }
+  .task.new .dot { background: #60a5fa; box-shadow: 0 0 0 3px rgba(96,165,250,.2); }
+  .wire { stroke: #3b4a5e !important; }
+  .term { font-family: var(--mono); font-size: 11.3px; line-height: 1.72; color: #c9d4e0; }
+  .term .g { color: #34d399; } .term .o { color: #ffb84d; } .term .m { color: #6b7887; } .term .c { color: #7dd3fc; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win dk" style="left:56px;top:52px;width:1150px;height:792px">
+    <div class="chrome dark"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>console.cloud.local/codesuite/codepipeline/vitrine-web</div></div>
+    <div class="app">
+      <aside class="side rail">
+        <span class="logo">aws</span>
+        <span class="r"><span data-i="home"></span></span>
+        <span class="r on"><span data-i="stream"></span></span>
+        <span class="r"><span data-i="cube"></span></span>
+        <span class="r"><span data-i="radar"></span></span>
+        <span class="r"><span data-i="logs"></span></span>
+        <span class="r" style="margin-top:auto"><span data-i="settings"></span></span>
+      </aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">CodePipeline / Pipelines / <b>vitrine-web</b></div><div class="right"><span class="badge" style="background:rgba(96,165,250,.14);color:#93c5fd">En cours</span><span class="btn ghost"><span data-i="x"></span>Arrêter</span><span class="btn" style="color:#161e2d"><span data-i="play"></span>Publier une modification</span></div></div>
+        <div class="content" style="padding:18px 22px">
+          <div class="row sb" style="margin-bottom:14px"><div><h2 class="page" style="color:#fff">Exécution #57</h2><p class="lead">commit <span class="mono" style="color:#ffb84d">9e14b07</span> · fix(header): menu mobile · déclenché par push sur main</p></div><span class="btn ghost"><span data-i="git"></span>main</span></div>
+
+          <div class="row" style="gap:0;align-items:stretch">
+            <div class="stg"><h6><span class="mtile" style="background:#3f8624">CC</span>Source</h6><div class="sub">CodeCommit · main</div><div class="st"><span data-i="check"></span>Réussi · 4 s</div></div>
+            <div class="arw"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="stg"><h6><span class="mtile" style="background:#3f8624">CB</span>Build</h6><div class="sub">docker build · tests</div><div class="st"><span data-i="check"></span>Réussi · 2 min 41 s</div></div>
+            <div class="arw"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="stg"><h6><span class="mtile" style="background:#e47911">ECR</span>Push</h6><div class="sub">vitrine-web:9e14b07</div><div class="st"><span data-i="check"></span>Image poussée</div></div>
+            <div class="arw"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="stg run"><h6><span class="mtile" style="background:#3f8624">CD</span>Deploy</h6><div class="sub">CodeDeploy · blue/green</div><div class="st"><span class="spin"></span>Trafic 50 % → green</div></div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <div class="ph" style="color:#e8edf3"><span>Service ECS · vitrine-web-svc</span><small>cluster prod · Fargate · 4 tâches souhaitées</small></div>
+            <div class="vpc" id="vpc"><span class="lbl">VPC 10.0.0.0/16</span>
+              <div class="bx" id="usr" style="left:22px;top:92px"><span data-i="globe" style="color:#93c5fd"></span><div>Utilisateurs<small>HTTPS</small></div></div>
+              <div class="bx" id="alb" style="left:176px;top:86px;padding:12px 14px"><span class="mtile" style="background:#8c4fff">ALB</span><div>Application LB<small>2 groupes cibles</small></div></div>
+              <div class="az" style="left:400px;top:16px;width:262px;height:200px"><span class="lbl">AZ eu-west-3a</span></div>
+              <div class="az" style="left:690px;top:16px;width:262px;height:200px"><span class="lbl">AZ eu-west-3b</span></div>
+              <div class="bx task" id="t1" style="left:443px;top:44px"><span data-t="docker" data-nolabel></span><div>task · blue<small>rev. 56 · en service</small></div><span class="dot"></span></div>
+              <div class="bx task new" id="t2" style="left:443px;top:138px"><span data-t="docker" data-nolabel></span><div>task · green<small>rev. 57 · nouvelle</small></div><span class="dot"></span></div>
+              <div class="bx task" id="t3" style="left:733px;top:44px"><span data-t="docker" data-nolabel></span><div>task · blue<small>rev. 56 · en service</small></div><span class="dot"></span></div>
+              <div class="bx task new" id="t4" style="left:733px;top:138px"><span data-t="docker" data-nolabel></span><div>task · green<small>rev. 57 · nouvelle</small></div><span class="dot"></span></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:14px">
+            <table class="tbl">
+              <tr><th>Tâche</th><th>Révision</th><th>Zone</th><th>Santé</th><th>Démarrée</th></tr>
+              <tr><td class="mono">4f2a…c91</td><td>vitrine-web:57</td><td>eu-west-3a</td><td><span class="badge ok" style="background:rgba(52,211,153,.14)">Healthy</span></td><td>il y a 1 min</td></tr>
+              <tr><td class="mono">b83e…07d</td><td>vitrine-web:57</td><td>eu-west-3b</td><td><span class="badge info" style="background:rgba(96,165,250,.14)">Checks 3/5</span></td><td>il y a 40 s</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float dark" style="left:1180px;top:150px;width:364px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(255,153,0,.16);color:#ffb84d"><span data-i="logs"></span></span>Journaux CodeBuild</h4>
+    <div class="term" style="margin-top:10px">
+      <div><span class="m">[phase]</span> <span class="c">PRE_BUILD</span> login ECR <span class="g">OK</span></div>
+      <div><span class="m">[phase]</span> <span class="c">BUILD</span> docker build -t vitrine-web .</div>
+      <div><span class="m">&nbsp;&nbsp;</span>Step 7/7 : CMD ["nginx"]</div>
+      <div><span class="m">&nbsp;&nbsp;</span>Successfully tagged <span class="o">9e14b07</span></div>
+      <div><span class="m">[phase]</span> <span class="c">POST_BUILD</span> docker push</div>
+      <div><span class="m">&nbsp;&nbsp;</span>imagedefinitions.json <span class="g">écrit</span></div>
+      <div><span class="g">BUILD SUCCEEDED</span> <span class="m">· 2 min 41 s</span></div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1194px;top:488px;width:340px">
+    <h4><span class="ic-tile"><span data-i="radar"></span></span>Groupes cibles ALB</h4>
+    <div style="display:grid;gap:12px;margin-top:14px;font-size:12.5px">
+      <div><div class="row sb"><span><b>tg-blue</b> · rev. 56</span><span class="muted">50 %</span></div><div class="bar" style="margin-top:6px"><i style="width:50%;background:#60a5fa"></i></div></div>
+      <div><div class="row sb"><span><b>tg-green</b> · rev. 57</span><span class="muted">50 %</span></div><div class="bar" style="margin-top:6px"><i style="width:50%;background:#34d399"></i></div></div>
+    </div>
+    <div class="row sb" style="margin-top:14px;font-size:11.5px"><span class="muted">Bascule complète dans 4 min</span><span class="badge warn">Rollback auto</span></div>
+  </div>
+
+  <div class="stackbar" data-stack="aws ecs docker git python" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script>
+  (function () {
+    var v = document.getElementById("vpc"), o = v.getBoundingClientRect();
+    function b(id) { var r = document.getElementById(id).getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, cy: (r.top + r.bottom) / 2 - o.top }; }
+    var u = b("usr"), a = b("alb"), t1 = b("t1"), t2 = b("t2"), t3 = b("t3"), t4 = b("t4");
+    var mid = (t1.b + t2.t) / 2, bx = a.r + 18, bx2 = t3.l - 22;
+    var d = "M" + u.r + " " + u.cy + " H" + a.l +
+      " M" + a.r + " " + a.cy + " H" + bx + " M" + bx + " " + t1.cy + " V" + t2.cy +
+      " M" + bx + " " + t1.cy + " H" + t1.l + " M" + bx + " " + t2.cy + " H" + t2.l +
+      " M" + bx + " " + mid + " H" + bx2 + " M" + bx2 + " " + t3.cy + " V" + t4.cy +
+      " M" + bx2 + " " + t3.cy + " H" + t3.l + " M" + bx2 + " " + t4.cy + " H" + t4.l;
+    var s = '<svg class="vw"><path d="' + d + '"/>';
+    [[a.l, u.cy], [t1.l, t1.cy], [t2.l, t2.cy], [t3.l, t3.cy], [t4.l, t4.cy]].forEach(function (p) { s += '<circle cx="' + (p[0] - 2) + '" cy="' + p[1] + '" r="3"/>'; });
+    v.insertAdjacentHTML("beforeend", s + "</svg>");
+  })();
+</script>
+</body>
+</html>

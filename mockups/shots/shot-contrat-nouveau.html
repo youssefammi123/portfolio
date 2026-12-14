@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="contrat.css">
+<style>
+  .grid2 { display: grid; grid-template-columns: 1fr 330px; gap: 14px; }
+  .form { padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .form .full { grid-column: 1 / -1; }
+  .alert { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; background: var(--warn-soft); border: 1px solid #f0d78f; font-size: 12.5px; color: #7a5a00; }
+  .alert .ic { width: 18px; height: 18px; color: var(--warn); margin-top: 1px; }
+  .alert b { color: #5c4300; }
+  .alert .btn { margin-left: auto; height: 30px; background: #fff; color: #7a5a00; border: 1px solid #f0d78f; }
+  .facts { padding: 4px 18px 14px; }
+  .fact { display: grid; grid-template-columns: 54px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed #e6ebe8; font-size: 12.5px; color: var(--ink-2); }
+  .fact .id { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  .fact b { color: var(--ink); font-weight: 600; }
+  .tree { padding: 14px 16px; font-size: 12.5px; }
+  .doc-head { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .docx { width: 38px; height: 46px; border-radius: 6px; background: #2b5fce; color: #fff; display: grid; place-items: center; font-size: 10px; font-weight: 800; position: relative; }
+  .docx::after { content: ""; position: absolute; top: 0; right: 0; border: 7px solid; border-color: #fff #fff #1d47a3 #1d47a3; }
+  .doc-head b { display: block; font-size: 13.5px; }
+  .doc-head span { font-size: 11.5px; color: var(--ink-3); }
+  .node { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; color: var(--ink-2); }
+  .node .n { font-family: var(--mono); font-size: 11px; color: var(--brand); width: 30px; }
+  .node.sub { padding-left: 30px; color: var(--ink-3); }
+  .node .tag { margin-left: auto; font-size: 10.5px; color: var(--ink-3); background: #f1f4f2; padding: 2px 7px; border-radius: 6px; }
+  .node.hl { background: var(--brand-soft); color: var(--brand-ink); font-weight: 600; }
+  .anon .row { display: grid; grid-template-columns: 1fr 18px auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dashed #e6ebe8; font-size: 12.5px; }
+  .anon .row:last-child { border-bottom: 0; }
+  .anon s { color: var(--ink-3); text-decoration-color: #c5ccc8; }
+  .anon code { font-family: var(--mono); font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: #1e2a24; color: #9be3b0; }
+  .anon .ic { width: 15px; height: 15px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:64px;top:54px;width:1236px;height:780px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>assistant-contrat.app/contrats/nouveau</div></div>
+    <div class="app">
+      <aside class="side" data-side="1"></aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Contrats / <b>Nouveau contrat</b></div><div class="right"><span class="btn ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.2)">Enregistrer le brouillon</span><span class="btn"><span data-i="sparkles"></span>Lancer la génération</span></div></div>
+        <div class="content">
+          <h2 class="page">Prestation de services — Atlas Conseil</h2>
+          <div class="stepper">
+            <div class="st done"><i>✓</i>Modèle</div><div class="ln done"></div>
+            <div class="st on"><i>2</i>Faits du dossier</div><div class="ln"></div>
+            <div class="st"><i>3</i>Génération</div><div class="ln"></div>
+            <div class="st"><i>4</i>Revue juridique</div><div class="ln"></div>
+            <div class="st"><i>5</i>Export Word</div>
+          </div>
+          <div class="grid2">
+            <div class="panel">
+              <div class="panel-head"><b>Faits du dossier</b><span class="chip"><span data-i="list"></span>18 faits saisis</span></div>
+              <div class="form">
+                <div class="field"><label>Prestataire</label><div class="input"><span data-i="users"></span>Atlas Conseil SARL</div></div>
+                <div class="field"><label>Interlocuteur</label><div class="input"><span data-i="user"></span>M. Karim Alaoui</div></div>
+                <div class="field full"><label>Objet du contrat</label><div class="input ta focus">Accompagnement à la refonte du référentiel clients : cadrage, migration des données et formation des équipes métiers.</div></div>
+                <div class="field"><label>Durée</label><div class="input">24 mois</div></div>
+                <div class="field"><label>Montant</label><div class="input">480 000 MAD HT</div></div>
+                <div class="alert"><span data-i="bell"></span><div><b>Contradiction détectée</b> — la durée saisie (24 mois) diffère de l'annexe financière (36 mois). L'article 2 sera reformulé après votre choix.</div><span class="btn">Choisir</span></div>
+              </div>
+              <div class="facts">
+                <div class="fact"><span class="id">F-07</span><span>Pénalités de retard : <b>0,5 % par jour</b>, plafonnées à 10 %</span><span class="badge ok nodot">art. 7</span></div>
+                <div class="fact"><span class="id">F-11</span><span>Confidentialité : <b>2 ans</b> après la fin du contrat</span><span class="badge ok nodot">art. 4</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="doc-head"><span class="docx">DOCX</span><div><b>Prestation de services v3</b><span>Modèle de la Direction juridique · 12 articles</span></div></div>
+              <div class="tree">
+                <div class="node"><span class="n">1</span>Objet<span class="tag">Titre 1</span></div>
+                <div class="node hl"><span class="n">2</span>Durée<span class="tag">Titre 1</span></div>
+                <div class="node sub">2.1 Renouvellement<span class="tag">Titre 2</span></div>
+                <div class="node"><span class="n">3</span>Prix et modalités<span class="tag">Tableau</span></div>
+                <div class="node"><span class="n">4</span>Confidentialité<span class="tag">Titre 1</span></div>
+                <div class="node"><span class="n">5</span>Propriété intellectuelle<span class="tag">Titre 1</span></div>
+                <div class="node"><span class="n">6</span>Responsabilité<span class="tag">Titre 1</span></div>
+                <div class="node"><span class="n">7</span>Pénalités de retard<span class="tag">Liste</span></div>
+                <div class="node sub">7.1 Plafond<span class="tag">Titre 2</span></div>
+                <div class="node"><span class="n">8</span>Résiliation<span class="tag">Titre 1</span></div>
+                <div class="node" style="color:var(--ink-3)"><span class="n">…</span>4 autres articles</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float anon" style="left:1210px;top:132px;width:330px">
+    <h4><span class="ic-tile"><span data-i="shield"></span></span>Anonymisation avant envoi au LLM</h4>
+    <div style="margin-top:12px">
+      <div class="row"><s>Atlas Conseil SARL</s><span data-i="stream"></span><code>[ORG_1]</code></div>
+      <div class="row"><s>M. Karim Alaoui</s><span data-i="stream"></span><code>[PERSON_1]</code></div>
+      <div class="row"><s>MA64 0117 8000…</s><span data-i="stream"></span><code>[IBAN_1]</code></div>
+      <div class="row"><s>k.alaoui@atlas.ma</s><span data-i="stream"></span><code>[EMAIL_1]</code></div>
+    </div>
+    <div class="row-sb"><small>4 entités masquées</small><small style="color:var(--ok);font-weight:700">LLM interne</small></div>
+  </div>
+
+  <div class="float" style="left:1250px;top:560px;width:290px">
+    <h4><span class="ic-tile"><span data-i="doc"></span></span>Lecture du modèle Word</h4>
+    <div class="checks2" style="border-top:0;padding-top:4px">
+      <div><span data-i="check" style="color:var(--ok)"></span>Styles détectés<span class="badge mute nodot">14</span></div>
+      <div><span data-i="check" style="color:var(--ok)"></span>Numérotation Word<span class="badge ok nodot">OK</span></div>
+      <div><span data-i="check" style="color:var(--ok)"></span>Tableaux<span class="badge mute nodot">3</span></div>
+      <div><span data-i="check" style="color:var(--ok)"></span>Champs variables<span class="badge mute nodot">22</span></div>
+    </div>
+  </div>
+  <div class="stackbar" data-stack="react typescript tailwind fastapi postgres redis qwen docx keycloak argocd" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script src="contrat.js"></script>
+</body>
+</html>

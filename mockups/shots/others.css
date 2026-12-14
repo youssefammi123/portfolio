@@ -1,0 +1,77 @@
+/* Shared extras for the non-Contrat project shots (on top of shot.css). */
+
+/* dark app variant */
+.win.dk { --bg: #0e131a; --line: #1f2731; --ink: #e8edf3; --ink-2: #b4bfcc; --ink-3: #7d8a99; background: var(--bg); color: var(--ink); }
+.win.dk .panel { background: #141b24; border-color: #212b37; box-shadow: none; }
+.win.dk .tbl th { background: #17202b; border-color: #212b37; }
+.win.dk .tbl td { border-color: #1b2430; }
+.win.dk .btn.ghost { background: #18212c; border-color: #263140; color: var(--ink-2); }
+.win.dk .bar { background: #1e2733; }
+.win.dk .badge.mute { background: #1e2733; }
+
+/* simple sidebar (icons + labels) */
+.side.slim { width: 200px; }
+.side.rail { width: 64px; align-items: center; padding: 14px 0; gap: 8px; }
+.side.rail .r { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; color: rgba(255,255,255,.7); }
+.side.rail .r.on { background: rgba(255,255,255,.16); color: #fff; }
+.side.rail .r .ic { width: 20px; height: 20px; color: inherit; }
+.side.rail .logo { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.2); display: grid; place-items: center; margin-bottom: 10px; color: #fff; font-weight: 800; font-family: var(--display); }
+
+.ph { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.ph small { font-weight: 500; color: var(--ink-3); font-size: 11.5px; }
+.pb { padding: 14px 16px; }
+.muted { color: var(--ink-3); }
+.mono { font-family: var(--mono); }
+.row { display: flex; align-items: center; gap: 10px; }
+.sb { justify-content: space-between; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* message bubbles */
+.q { align-self: flex-end; max-width: 76%; background: var(--brand); color: #fff; padding: 12px 16px; border-radius: 16px 16px 4px 16px; font-size: 13.5px; line-height: 1.5; }
+.a { max-width: 92%; background: #fff; border: 1px solid var(--line); padding: 14px 16px; border-radius: 16px 16px 16px 4px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.win.dk .a { background: #141b24; }
+.cite { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-ink); font-size: 10.5px; font-weight: 800; vertical-align: 1px; margin: 0 2px; }
+.hl { background: rgba(255, 214, 92, 0.45); border-radius: 3px; padding: 1px 2px; }
+
+/* chunk cards */
+.chunk { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.5; color: var(--ink-2); background: #fff; }
+.chunk .top { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.chunk .score { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--brand-ink); background: var(--brand-soft); padding: 1px 7px; border-radius: 6px; }
+
+/* step trace */
+.trace { display: grid; gap: 0; }
+.trace .t { position: relative; display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; padding: 8px 0; font-size: 12.5px; }
+.trace .t::before { content: ""; position: absolute; left: 10px; top: 28px; bottom: -8px; width: 2px; background: var(--line); }
+.trace .t:last-child::before { display: none; }
+.trace .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok); position: relative; z-index: 1; }
+.trace .n .ic { width: 13px; height: 13px; color: inherit; }
+.trace .n.run { background: var(--brand-soft); color: var(--brand); }
+.trace b { font-weight: 600; color: var(--ink); }
+.trace small { display: block; color: var(--ink-3); font-size: 11px; margin-top: 1px; }
+.trace .ms { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+
+/* charts */
+svg.chart text { font-family: var(--font); font-size: 10px; fill: var(--ink-3); }
+.legend-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--ink-2); }
+.legend-row i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* monogram tile for techs not in base.js */
+.mtile { width: 26px; height: 26px; border-radius: 7px; display: inline-grid; place-items: center; color: #fff; font: 800 10.5px var(--display); flex-shrink: 0; }
+
+/* pipeline stages */
+.stages { display: flex; align-items: stretch; gap: 0; }
+.stage { flex: 1; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); position: relative; }
+.win.dk .stage { background: #141b24; }
+.stage + .arrow { }
+.arrow { width: 34px; display: grid; place-items: center; color: var(--ink-3); flex-shrink: 0; }
+.arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stage h6 { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.stage .sub { font-size: 11.5px; color: var(--ink-3); margin-top: 6px; }
+.stage .badge { margin-top: 10px; }
+
+/* connectors drawn by base.js link() */
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 5; }
+.wire { fill: none; stroke: var(--brand); stroke-width: 1.8; }
+.wire.dash { stroke-dasharray: 6 5; }
+.wire-label text { font-family: var(--font); font-size: 11px; font-weight: 600; fill: var(--ink-3); }
+.wire-label rect { fill: var(--bg); }

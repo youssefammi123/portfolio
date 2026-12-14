@@ -313,12 +313,12 @@ const PROJECTS = {
   "cdg-ai-contrats": {
     title: "Assistant Contrat Juridique",
     meta: "CDG Capital · Direction Juridique · juin → déc. 2026 · 832 commits",
-    image: "./assets/images/project-contrat-dashboard.png?v=noise1",
+    image: "./assets/images/shot-contrat-dashboard.webp?v=shot2",
     gallery: [
-      "./assets/images/project-contrat-nouveau.png?v=noise1",
-      "./assets/images/project-contrat-decisions.png?v=noise1",
-      "./assets/images/project-contrat-templates.png?v=noise1",
-      "./assets/images/project-contrat-flux.png?v=noise1"
+      "./assets/images/shot-contrat-nouveau.webp?v=shot2",
+      "./assets/images/shot-contrat-decisions.webp?v=shot2",
+      "./assets/images/shot-contrat-templates.webp?v=shot2",
+      "./assets/images/shot-contrat-flux.webp?v=shot2"
     ],
     logo: "./assets/images/logos/cdg-capital.png",
     diagram: false,
@@ -336,8 +336,8 @@ const PROJECTS = {
   "cdg-ai-juridique": {
     title: "Assistant Juridique IA",
     meta: "CDG Capital · LegalTech · févr. → déc. 2026 · 93 commits",
-    image: "./assets/images/project-ai-juridique-dark.png?v=noise1",
-    extra: "./assets/images/project-ai-juridique-light.png?v=noise1",
+    image: "./assets/images/shot-juridique-dark.webp?v=shot2",
+    extra: "./assets/images/shot-juridique-light.webp?v=shot2",
     logo: "./assets/images/logos/cdg-capital.png",
     diagram: false,
     ui: true,
@@ -386,7 +386,7 @@ const PROJECTS = {
   "cdg-idscc": {
     title: "IDSCC — RAG Copilot FinTech",
     meta: "CDG Capital · September 2025 — Present · Casablanca",
-    image: "./assets/images/project-cdg-rag.jpg",
+    image: "./assets/images/shot-idscc.webp?v=shot2",
     logo: "./assets/images/logos/cdg-capital.png",
     text: "At CDG Capital I design AI systems for investment banking: retrieval-augmented generation over internal knowledge, document intelligence, and agent workflows that help analysts move from raw files to a usable answer.",
     points: [
@@ -399,7 +399,7 @@ const PROJECTS = {
   "cdg-mlops": {
     title: "GitOps & MLOps",
     meta: "CDG Capital · juil. → déc. 2026 · 292 commits de déploiement",
-    image: "./assets/images/project-cdg-mlops.jpg",
+    image: "./assets/images/shot-mlops.webp?v=shot2",
     logo: "./assets/images/logos/cdg-capital.png",
     text: "Je livre moi-même mes applications en recette, de l'image Docker jusqu'au cluster Kubernetes, en GitOps.",
     points: [
@@ -433,7 +433,7 @@ const PROJECTS = {
   "safran-rag": {
     title: "Aeronautical Data & LLM / RAG",
     meta: "Safran Engineering Services · February 2025 — August 2025 · Casablanca",
-    image: "./assets/images/project-safran.jpg",
+    image: "./assets/images/shot-safran.webp?v=shot2",
     logo: "./assets/images/logos/safran.svg",
     text: "Final-year data science internship: automate aeronautical data preparation and support engineering decisions with NLP, LLM fine-tuning and RAG.",
     points: [
@@ -446,7 +446,7 @@ const PROJECTS = {
   "nlp-cv": {
     title: "NLP CV Analysis System",
     meta: "3D Smart Factory · PFA · juil. 2024 — févr. 2025 · Mohammedia",
-    image: "./assets/images/project-nlp-cv.jpg",
+    image: "./assets/images/shot-nlp-cv.webp?v=shot2",
     extra: "./assets/images/project-nlp-cv-architecture.png",
     logo: "./assets/images/logos/3d-smart-factory.png",
     video: "./assets/videos/nlp-cv-demo.mp4",
@@ -467,7 +467,7 @@ const PROJECTS = {
   "azure-de": {
     title: "Azure Data Engineering",
     meta: "ENSAO · Data Engineering",
-    image: "./assets/images/project-azure.jpg",
+    image: "./assets/images/shot-azure.webp?v=shot2",
     logo: "./assets/images/logos/ensao.png",
     text: "End-to-end analytics on Azure: ingest, transform and serve data for reporting.",
     points: [
@@ -499,7 +499,7 @@ const PROJECTS = {
     title: "AWS — Monolithe → Microservices & CI/CD",
     meta: "ENSAO · Projet AWS · Transition monolithique → microservices",
     image: "./assets/images/project-aws-cicd-arch.png?v=1",
-    extra: "./assets/images/project-aws.jpg",
+    extra: "./assets/images/shot-aws.webp?v=shot2",
     logo: "./assets/images/logos/ensao.png",
     diagram: true,
     text: "Transformation d'une application monolithique vers des microservices sur AWS pour gagner en scalabilité, maintenabilité et efficacité de déploiement. Pipeline CI/CD automatisé jusqu'à ECS Fargate, derrière un load balancer haute disponibilité.",
@@ -513,7 +513,7 @@ const PROJECTS = {
   "face-cnn": {
     title: "Facial Expression Recognition",
     meta: "ENSAO · February 2023 — June 2023",
-    image: "./assets/images/project-face.jpg",
+    image: "./assets/images/shot-face.webp?v=shot2",
     logo: "./assets/images/logos/ensao.png",
     text: "Team lead on a CNN that classifies human facial expressions from images (FER2013 / Kaggle), trained with TensorFlow and Keras.",
     points: [
@@ -526,7 +526,7 @@ const PROJECTS = {
   "estate": {
     title: "Real Estate Price Analysis",
     meta: "Academic project",
-    image: "./assets/images/project-estate.jpg",
+    image: "./assets/images/shot-estate.webp?v=shot2",
     logo: "",
     text: "Predict listing prices from housing features with multiple regression — from cleaning and EDA to a readable model.",
     points: [
@@ -538,7 +538,7 @@ const PROJECTS = {
   "wind": {
     title: "Wind Speed Forecasting",
     meta: "Academic project · Time series",
-    image: "./assets/images/project-wind.jpg",
+    image: "./assets/images/shot-wind.webp?v=shot2",
     logo: "",
     text: "Compare classical and deep time-series models on wind speed: ARIMA against RNN, LSTM and ANN.",
     points: [
@@ -550,7 +550,7 @@ const PROJECTS = {
   "lms": {
     title: "Learning Recommendation System",
     meta: "ENSAO PFA · February 2024 — June 2024",
-    image: "./assets/images/project-lms.jpg",
+    image: "./assets/images/shot-lms.webp?v=shot2",
     logo: "./assets/images/logos/ensao.png",
     text: "Django app that recommends an LMS from user needs. Models include KNN, SVM and a decision tree, tracked with TensorBoard.",
     points: [
@@ -607,6 +607,14 @@ var openProjectModal = function (id) {
     banner.classList.remove("is-ui");
   }
 
+  // product shots carry their own backdrop: no frame, edge to edge
+  if (/\/shot-/.test(project.image)) {
+    banner.classList.remove("is-diagram", "is-ui");
+    banner.classList.add("is-shot");
+  } else {
+    banner.classList.remove("is-shot");
+  }
+
   if (project.logo) {
     logo.src = project.logo;
     logo.hidden = false;
@@ -646,7 +654,7 @@ var openProjectModal = function (id) {
     if (project.gallery && project.gallery.length) {
       project.gallery.forEach(function (src, index) {
         const fig = document.createElement("figure");
-        fig.className = "project-modal-extra is-ui";
+        fig.className = "project-modal-extra " + (/\/shot-/.test(src) ? "is-shot" : "is-ui");
         const gImg = document.createElement("img");
         gImg.src = src;
         gImg.alt = project.title + " — vue " + (index + 2);
@@ -674,6 +682,7 @@ var openProjectModal = function (id) {
       extraWrap.classList.remove("is-ui");
       extraWrap.classList.remove("is-diagram-extra");
     }
+    extraWrap.classList.toggle("is-shot", /\/shot-/.test(project.extra));
   } else if (extraWrap) {
     extraWrap.hidden = true;
   }

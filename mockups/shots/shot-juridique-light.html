@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="juridique.css">
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:150px;top:46px;width:1400px;height:790px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>assistant-juridique.app/nouvelle-conversation</div></div>
+    <div class="app jw light" style="flex-direction:column">
+      <div class="jtop"></div>
+      <div class="jbody">
+        <aside class="jconv" data-on="-1"></aside>
+
+        <section class="jchat">
+          <div class="jhead">
+            <div><b>Nouvelle conversation</b><small>Lois, dahirs, circulaires et jurisprudence marocaines</small></div>
+          </div>
+          <div class="welcome">
+            <span class="seal"><span data-j="scale"></span></span>
+            <h3>Comment puis-je vous aider ?</h3>
+            <p>Posez une question sur le droit marocain. Chaque réponse cite ses sources, et vous pouvez ouvrir le texte officiel en un clic.</p>
+            <div class="filters">
+              <span class="on"><span data-j="book"></span>Lois</span>
+              <span class="on"><span data-j="scroll"></span>Dahirs</span>
+              <span class="on"><span data-i="doc"></span>Circulaires</span>
+              <span><span data-j="gavel"></span>Jurisprudence</span>
+            </div>
+            <div class="sugg">
+              <div><span data-i="list"></span><b>Obligations d'un contrat</b>Résumer les obligations essentielles d'un contrat de prestation</div>
+              <div><span data-j="gavel"></span><b>Litige commercial</b>Identifier les textes applicables à un retard de paiement</div>
+              <div><span data-i="split"></span><b>Comparer deux textes</b>Comparer deux dispositions sur la protection des données</div>
+            </div>
+          </div>
+          <div class="compose" style="box-shadow:0 0 0 4px rgba(47,154,98,.12),0 10px 30px -18px rgba(0,0,0,.3);border-color:#9fd3b4">
+            <div class="ph" style="color:var(--j-ink)">Quelles sont les conditions de validité d'une clause de non-concurrence<span class="caret" style="height:14px;width:2px"></span></div>
+            <div class="row"><span class="mode on">Synthèse</span><span class="mode">Analyse détaillée</span><span class="send"><span data-j="send"></span></span></div>
+          </div>
+          <div class="disclaim">Vérifiez les sources citées avant toute décision juridique.</div>
+        </section>
+
+        <aside class="jrefs">
+          <div class="t"><small>Dossier de la conversation</small><b>Références</b></div>
+          <div class="count"><span class="n">0</span><div><b>sources consultées</b><small>elles s'ajoutent au fil des réponses</small></div></div>
+          <div class="empty"><span data-j="book"></span><b>Aucune source pour le moment</b>Les textes consultés par l'assistant apparaîtront ici, numérotés et cliquables.</div>
+          <div class="foot"><i></i>Accès réservé à la Direction juridique</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="float" style="left:40px;top:300px;width:352px">
+    <h4><span class="ic-tile"><span data-i="database"></span></span>Base documentaire</h4>
+    <div class="corp">
+      <div><span>Lois et codes<b>1 240 textes</b></span><div class="bar"><i style="width:92%"></i></div></div>
+      <div><span>Dahirs<b>860 textes</b></span><div class="bar"><i style="width:66%"></i></div></div>
+      <div><span>Circulaires<b>410 textes</b></span><div class="bar"><i style="width:34%"></i></div></div>
+      <div><span>Jurisprudence<b>2 150 décisions</b></span><div class="bar"><i style="width:100%;background:#7cc49a"></i></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;color:var(--ink-3)"><span class="badge ok">Index à jour</span><span></span>dernière collecte 14 déc. · 06:00</div>
+  </div>
+
+  <div class="stackbar" data-stack="react vite tailwind fastapi openai mcp crawl4ai redis keycloak kubernetes" style="left:176px;top:812px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script src="juridique.js"></script>
+</body>
+</html>

@@ -80,17 +80,65 @@
     oracle: M("O", "#e0251b", "Oracle"),
     nexus: M("Nx", "#1b8f5a", "Nexus"),
     maven: M("Mv", "#b9223a", "Maven"),
-    sonar: M("SQ", "#3f8fc7", "SonarQube")
+    sonar: M("SQ", "#3f8fc7", "SonarQube"),
+    react: T("reactjs.png", "React"),
+    typescript: T("typescript.png", "TypeScript"),
+    tailwind: T("tailwind.png", "Tailwind"),
+    keycloak: T("keycloak.svg", "Keycloak"),
+    argocd: T("argo.svg", "Argo CD"),
+    redis: T("redis.svg", "Redis"),
+    kubernetes: T("kubernetes.svg", "Kubernetes"),
+    python: T("python.svg", "Python"),
+    n8n: T("n8n.svg", "n8n"),
+    huggingface: T("huggingface.svg", "Hugging Face"),
+    nextjs: T("nextdotjs.svg", "Next.js"),
+    grafana: T("grafana.svg", "Grafana"),
+    aws: T("amazonaws.svg", "AWS"),
+    vite: M("Vi", "#646cff", "Vite"),
+    qwen: M("Qw", "#615ced", "Qwen3"),
+    openai: M("AI", "#10a37f", "OpenAI"),
+    mistral: M("Mi", "#f2610a", "Mistral"),
+    ollama: M("Ol", "#2b2b2b", "Ollama"),
+    crawl4ai: M("C4", "#0b7285", "Crawl4AI"),
+    mcp: M("MCP", "#3a3a48", "MCP"),
+    langchain: M("LC", "#1c3c3c", "LangChain"),
+    chromadb: M("Ch", "#ff6446", "ChromaDB"),
+    flask: M("Fl", "#1f1f1f", "Flask"),
+    django: M("Dj", "#0c4b33", "Django"),
+    tensorflow: M("TF", "#ff6f00", "TensorFlow"),
+    keras: M("K", "#d00000", "Keras"),
+    pandas: M("pd", "#150458", "pandas"),
+    sklearn: M("sk", "#f7931e", "scikit-learn"),
+    electron: M("El", "#47848f", "Electron"),
+    azure: M("Az", "#0078d4", "Azure"),
+    adf: M("DF", "#0078d4", "Data Factory"),
+    databricks: M("Db", "#ff3621", "Databricks"),
+    synapse: M("Sy", "#0063b1", "Synapse"),
+    powerbi: M("BI", "#e8b800", "Power BI"),
+    ecs: M("ECS", "#ff9900", "ECS Fargate"),
+    harbor: M("Hb", "#4f9e2d", "Harbor"),
+    kustomize: M("Kz", "#326ce5", "Kustomize"),
+    helm: M("He", "#0f1689", "Helm"),
+    sqlalchemy: M("SA", "#d71f00", "SQLAlchemy"),
+    docx: M("W", "#2b5fce", "python-docx"),
+    playwright: M("Pw", "#2ead33", "Playwright"),
+    statsmodels: M("SM", "#4a6fa5", "statsmodels"),
+    tensorboard: M("TB", "#ff8f00", "TensorBoard"),
+    shadcn: M("ui", "#111111", "shadcn/ui"),
+    zustand: M("Zu", "#5c4a3a", "Zustand"),
+    gpt4: M("G4", "#10a37f", "GPT-4"),
+    llama: M("Ll", "#0467df", "Llama")
   };
 
   const icon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+  window.__icon = icon;
 
   document.querySelectorAll("[data-i]").forEach(function (el) {
     el.classList.add("ic");
     el.innerHTML = icon(el.dataset.i);
   });
 
-  document.querySelectorAll("[data-t]").forEach(function (el) {
+  const renderTech = function (el) {
     const t = TECH[el.dataset.t];
     if (!t) return;
     el.classList.add("tech");
@@ -99,7 +147,14 @@
       : '<span class="tile mono-tile" style="background:' + t.color + '">' + t.mono + "</span>";
     const label = el.hasAttribute("data-nolabel") ? "" : '<span class="nm">' + (el.dataset.label || t.name) + "</span>";
     el.innerHTML = tile + label;
+  };
+  window.__tech = renderTech;
+  // stack bar: <div class="stackbar" data-stack="react vite typescript …" data-title="Stack"></div>
+  document.querySelectorAll("[data-stack]").forEach(function (bar) {
+    bar.innerHTML = '<span class="sb-title">' + (bar.dataset.title || "Stack") + "</span>" +
+      bar.dataset.stack.trim().split(/\s+/).map(function (k) { return '<span data-t="' + k + '"></span>'; }).join("");
   });
+  document.querySelectorAll("[data-t]").forEach(renderTech);
 
   // ---------- connectors ----------
   const canvas = document.querySelector(".canvas");

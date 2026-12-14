@@ -3615,3 +3615,14 @@ body:has(.project-modal-container.active) .term-launcher,
   .term-launcher span { animation: none; }
   .contrib-grid.is-animating span { opacity: 1; transform: none; }
 }
+
+/* product shots: 16:9 images that carry their own backdrop, shown edge to edge */
+.project-img > img.project-shot { object-fit: cover; object-position: center; padding: 0; background: #07120b; }
+.project-item > a:hover img.project-shot { transform: scale(1.03); }
+.project-modal-banner.is-shot { height: auto; min-height: 0; max-height: none; padding: 0; background: #07120b; }
+.project-modal-banner.is-shot img[data-project-modal-img] { height: auto; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; }
+.project-modal-extra.is-shot { padding: 0; background: #07120b; }
+.project-modal-extra.is-shot img { display: block; }
+/* the shots keep their tech bar bottom-left: the employer badge goes top-right */
+.project-img > img.project-shot ~ .project-logo-badge { left: auto; bottom: auto; top: 10px; right: 10px; }
+.project-modal-banner.is-shot .project-modal-logo { left: auto; bottom: auto; top: 14px; right: 68px; }

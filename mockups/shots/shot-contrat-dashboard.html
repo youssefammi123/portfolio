@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="contrat.css">
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:64px;top:54px;width:1236px;height:780px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>assistant-contrat.app/tableau-de-bord</div></div>
+    <div class="app">
+      <aside class="side" data-side="0"></aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Contrats / <b>Tableau de bord</b></div><div class="right"><div class="search"><span data-i="search"></span>Rechercher un contrat…</div><span class="btn"><span data-i="sparkles"></span>Nouveau contrat</span></div></div>
+        <div class="content">
+          <h2 class="page">Bonjour, Maître Benali</h2>
+          <p class="lead">7 points demandent votre validation avant signature.</p>
+
+          <div class="kpis">
+            <div class="panel kpi"><small>Contrats actifs</small><strong>24</strong><span class="delta">+4 ce mois</span>
+              <svg class="spark" viewBox="0 0 120 36"><polyline points="0,30 20,26 40,28 60,18 80,20 100,10 120,8" /></svg></div>
+            <div class="panel kpi"><small>En revue juridique</small><strong>13</strong><span class="delta" style="color:var(--warn)">5 urgents</span>
+              <svg class="spark warn" viewBox="0 0 120 36"><polyline points="0,20 20,22 40,14 60,18 80,12 100,16 120,10" /></svg></div>
+            <div class="panel kpi"><small>Points à vérifier</small><strong>7</strong><span class="delta" style="color:var(--bad)">sur 3 contrats</span>
+              <div class="dots"><i class="b"></i><i class="b"></i><i class="b"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i></div></div>
+            <div class="panel kpi"><small>Signés ce mois</small><strong>18</strong><span class="delta">délai moyen 3,2 j</span>
+              <div class="mini-bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:100%"></i></div></div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head"><b>Contrats récents</b><span class="chip"><span data-i="list"></span>Tous les statuts</span></div>
+              <table class="tbl">
+                <tr><th>Référence</th><th>Intitulé</th><th>Statut</th><th>Confiance IA</th><th>Mise à jour</th></tr>
+                <tr><td class="ref">CTR-2026-024</td><td><b>Prestation de services</b> · Atlas Conseil</td><td><span class="badge warn">En revue</span></td><td><div class="conf"><div class="bar"><i style="width:91%"></i></div>91 %</div></td><td>il y a 12 min</td></tr>
+                <tr><td class="ref">CTR-2026-023</td><td><b>Accord de confidentialité</b> · Nord Data</td><td><span class="badge ok">Validé</span></td><td><div class="conf"><div class="bar"><i style="width:97%"></i></div>97 %</div></td><td>il y a 1 h</td></tr>
+                <tr><td class="ref">CTR-2026-022</td><td><b>Maintenance applicative</b> · Sigma IT</td><td><span class="badge info">Génération</span></td><td><div class="conf"><div class="bar"><i style="width:64%;background:var(--info)"></i></div>—</div></td><td>il y a 2 h</td></tr>
+                <tr><td class="ref">CTR-2026-021</td><td><b>Licence logicielle</b> · Orion Software</td><td><span class="badge bad">À corriger</span></td><td><div class="conf"><div class="bar"><i style="width:68%;background:var(--bad)"></i></div>68 %</div></td><td>hier</td></tr>
+                <tr><td class="ref">CTR-2026-020</td><td><b>Avenant n°2</b> · Delta Services</td><td><span class="badge ok">Signé</span></td><td><div class="conf"><div class="bar"><i style="width:95%"></i></div>95 %</div></td><td>hier</td></tr>
+                <tr><td class="ref">CTR-2026-019</td><td><b>Contrat cadre</b> · Helios Group</td><td><span class="badge warn">En revue</span></td><td><div class="conf"><div class="bar"><i style="width:88%"></i></div>88 %</div></td><td>12 déc.</td></tr>
+              </table>
+            </div>
+            <div class="panel feed">
+              <div class="panel-head"><b>Activité de l'assistant</b><span class="live"><i></i>en direct</span></div>
+              <div class="ev"><span class="dot ok"></span><div><b>Article 4 — Confidentialité</b> généré<small>CTR-2026-024 · conforme au modèle</small></div></div>
+              <div class="ev"><span class="dot warn"></span><div><b>Contradiction détectée</b> sur la durée<small>Faits : 24 mois · Annexe : 36 mois</small></div></div>
+              <div class="ev"><span class="dot info"></span><div><b>Données sensibles anonymisées</b><small>3 entités masquées avant l'appel LLM</small></div></div>
+              <div class="ev"><span class="dot ok"></span><div><b>Export Word</b> fidèle au modèle<small>CTR-2026-023 · 14 articles</small></div></div>
+              <div class="ev"><span class="dot mute"></span><div><b>Relecture aller-retour</b> terminée<small>CTR-2026-020 · aucune divergence</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1196px;top:150px;width:342px">
+    <h4><span class="ic-tile"><span data-i="sparkles"></span></span>Génération article par article</h4>
+    <div class="gen">
+      <div class="g done"><span data-i="check"></span>Plan du modèle .docx lu<small>12 articles · 3 annexes</small></div>
+      <div class="g done"><span data-i="check"></span>Registre des faits vérifié<small>18 faits · 1 contradiction</small></div>
+      <div class="g run"><span class="spin"></span>Article 7 — Pénalités<small>rédaction en cours…</small></div>
+      <div class="g"><span class="o"></span>Relecture aller-retour</div>
+    </div>
+    <div class="bar" style="margin-top:14px;height:8px"><i style="width:58%"></i></div>
+    <div class="row-sb"><small>7 / 12 articles</small><small>Qwen3 · JSON · T = 0</small></div>
+  </div>
+
+  <div class="float" style="left:1236px;top:548px;width:302px">
+    <div style="display:flex;gap:16px;align-items:center">
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#edf1ee" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--brand)" stroke-width="4" stroke-dasharray="88.6 94.2" stroke-linecap="round"/></svg><b>94</b></div>
+      <div><h4>Score de confiance</h4><small class="mut">Contrôle avant signature</small></div>
+    </div>
+    <div class="checks2">
+      <div><span data-i="check" style="color:var(--ok)"></span>Preuve des faits<span class="badge ok nodot">12/12</span></div>
+      <div><span data-i="check" style="color:var(--ok)"></span>Modifications vs modèle<span class="badge mute nodot">3</span></div>
+      <div><span data-i="bell" style="color:var(--warn)"></span>Articles à vérifier<span class="badge warn nodot">2</span></div>
+    </div>
+  </div>
+  <div class="stackbar" data-stack="react typescript tailwind fastapi postgres redis qwen docx keycloak argocd" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script src="contrat.js"></script>
+</body>
+</html>

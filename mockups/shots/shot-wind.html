@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #0891b2; --brand-2: #0e7490; --brand-ink: #0e7490; --brand-soft: #e2f5f9; --brand-line: #b3e2ec; --top: #0f2a36;
+    --bd-1: #0b2a3a; --bd-2: #03101a; --glow-1: rgba(56, 189, 248, 0.38); --glow-2: rgba(45, 212, 191, 0.3);
+    --bg: #f3f8fb; --line: #dfeaf0;
+  }
+  .side.rail { background: linear-gradient(180deg, #0f3446, #0a2431); }
+  .side.rail .logo { background: linear-gradient(135deg, #38bdf8, #14b8a6); }
+  .tg { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .tg i { width: 12px; height: 3px; border-radius: 2px; }
+  .tg .sw { width: 26px; height: 15px; border-radius: 99px; background: #cfdde6; position: relative; margin-left: 4px; }
+  .tg .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
+  .tg.on .sw { background: var(--brand); }
+  .tg.on .sw::after { left: 13px; }
+  .tg.off { color: var(--ink-3); }
+  svg.chart .gr { stroke: #edf3f7; }
+  svg.chart .ax { stroke: #cfdde6; }
+  .g3 { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-size: 12.5px; }
+  .kv span { color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:56px;top:52px;width:1150px;height:792px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>localhost:8888/lab/prevision-vent.ipynb</div></div>
+    <div class="app">
+      <aside class="side rail">
+        <span class="logo">Wx</span>
+        <span class="r"><span data-i="database"></span></span>
+        <span class="r on"><span data-i="trend"></span></span>
+        <span class="r"><span data-i="cpu"></span></span>
+        <span class="r"><span data-i="bars"></span></span>
+        <span class="r" style="margin-top:auto"><span data-i="settings"></span></span>
+      </aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Station côtière / <b>Prévision de la vitesse du vent</b></div><div class="right"><span class="chip" style="background:rgba(255,255,255,.08);color:#cfe6ee;border-color:rgba(255,255,255,.12)">pas horaire · horizon 48 h</span><span class="btn"><span data-i="play"></span>Relancer la prévision</span></div></div>
+        <div class="content" style="padding:18px 22px">
+          <div class="row sb"><div><h2 class="page">Série réelle et prévisions des modèles</h2><p class="lead">Vitesse du vent à 10 m · m/s · comparaison statistique et réseaux de neurones</p></div></div>
+          <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
+            <span class="tg on"><i style="background:#0f2a36"></i>Réel<span class="sw"></span></span>
+            <span class="tg on"><i style="background:#f59e0b"></i>ARIMA<span class="sw"></span></span>
+            <span class="tg on"><i style="background:#8b5cf6"></i>RNN<span class="sw"></span></span>
+            <span class="tg on"><i style="background:#0891b2"></i>LSTM<span class="sw"></span></span>
+            <span class="tg off"><i style="background:#ec4899"></i>ANN<span class="sw"></span></span>
+            <span class="tg on" style="margin-left:auto"><i style="background:rgba(8,145,178,.3);height:10px"></i>Intervalle 95 %<span class="sw"></span></span>
+          </div>
+          <div class="panel" style="margin-top:12px">
+            <svg class="chart" viewBox="0 0 980 300" style="width:100%;display:block;padding:10px 12px 4px" id="main">
+              <g class="gr"><line x1="40" y1="30" x2="970" y2="30"/><line x1="40" y1="90" x2="970" y2="90"/><line x1="40" y1="150" x2="970" y2="150"/><line x1="40" y1="210" x2="970" y2="210"/></g>
+              <line class="ax" x1="40" y1="270" x2="970" y2="270"/>
+              <rect x="640" y="16" width="330" height="254" fill="#0891b2" fill-opacity=".05"/>
+              <line x1="640" y1="16" x2="640" y2="270" stroke="#0891b2" stroke-dasharray="5 5"/>
+              <text x="648" y="28" style="fill:#0e7490;font-weight:700">horizon de prévision</text>
+              <path id="band" fill="#0891b2" fill-opacity=".14"/>
+              <path id="real" fill="none" stroke="#0f2a36" stroke-width="2.2"/>
+              <path id="arima" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="7 5"/>
+              <path id="rnn" fill="none" stroke="#8b5cf6" stroke-width="2.2"/>
+              <path id="lstm" fill="none" stroke="#0891b2" stroke-width="3"/>
+              <text x="40" y="290">J-6</text><text x="240" y="290">J-4</text><text x="440" y="290">J-2</text><text x="636" y="290">maintenant</text><text x="800" y="290">+24 h</text><text x="940" y="290">+48 h</text>
+            </svg>
+          </div>
+          <div class="g3">
+            <div class="panel">
+              <div class="ph"><span>Stationnarité</span><small>test ADF</small></div>
+              <div class="pb">
+                <div class="kv">
+                  <span>Série brute</span><b><span class="badge warn">non stationnaire</span></b>
+                  <span>Après différenciation (d = 1)</span><b><span class="badge ok">stationnaire</span></b>
+                  <span>Saisonnalité</span><b>24 h</b>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="ph"><span>Autocorrélation</span><small>ACF · série différenciée</small></div>
+              <svg class="chart" viewBox="0 0 300 110" style="width:100%;display:block;padding:8px 12px">
+                <line class="ax" x1="10" y1="60" x2="290" y2="60"/>
+                <rect x="10" y="30" width="280" height="60" fill="#0891b2" fill-opacity=".06"/>
+                <g fill="#0891b2" id="acf"></g>
+              </svg>
+            </div>
+            <div class="panel">
+              <div class="ph"><span>Paramètres</span><small>modèle sélectionné</small></div>
+              <div class="pb">
+                <div class="kv">
+                  <span>ARIMA</span><b class="mono">(2, 1, 2)</b>
+                  <span>LSTM</span><b class="mono">2 × 64 · fenêtre 48</b>
+                  <span>Normalisation</span><b>Min-Max</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1180px;top:140px;width:364px">
+    <h4><span class="ic-tile"><span data-i="radar"></span></span>Prévision — prochaines 12 h</h4>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px;text-align:center;font-size:11px" id="hours"></div>
+    <div class="row sb" style="margin-top:14px;font-size:12px"><span class="muted">Rafales attendues</span><span class="badge warn">vers 18 h</span></div>
+  </div>
+
+  <div class="float dark" style="left:1196px;top:440px;width:340px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(56,189,248,.18);color:#7dd3fc"><span data-i="cpu"></span></span>Entraînement LSTM</h4>
+    <svg class="chart" viewBox="0 0 300 110" style="width:100%;margin-top:12px">
+      <g stroke="rgba(255,255,255,.07)"><line x1="0" y1="20" x2="300" y2="20"/><line x1="0" y1="55" x2="300" y2="55"/><line x1="0" y1="90" x2="300" y2="90"/></g>
+      <path d="M0 14 C40 50 80 70 130 80 C180 86 230 90 300 92" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <path d="M0 18 C40 50 80 66 130 74 C180 78 230 80 300 82" fill="none" stroke="#5eead4" stroke-width="2" stroke-dasharray="5 4"/>
+    </svg>
+    <div class="legend-row" style="margin-top:8px;color:#b9cbd6"><span><i style="background:#38bdf8"></i>loss</span><span><i style="background:#5eead4"></i>val_loss</span><span>· early stopping</span></div>
+  </div>
+
+  <div class="stackbar" data-stack="python pandas statsmodels tensorflow keras" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script>
+  (function () {
+    var s = 11; function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+    function f(t) { return 150 - 55 * Math.sin(t / 38) - 22 * Math.sin(t / 11 + 1) ; }
+    function y(t) { return f(t) + (r() - 0.5) * 22; }
+    var X0 = 40, X1 = 970, now = 640, step = 6;
+    var real = "", arima = "", rnn = "", lstm = "", up = [], dn = [];
+    for (var x = X0; x <= X1; x += step) {
+      var v = y(x);
+      if (x <= 820) real += (real ? " L" : "M") + x + " " + v.toFixed(1);
+      if (x >= now) {
+        var k = (x - now) / (X1 - now), base = f(x);
+        lstm += (lstm ? " L" : "M") + x + " " + (base + (r() - 0.5) * 8).toFixed(1);
+        rnn += (rnn ? " L" : "M") + x + " " + (base + 10 * Math.sin(x / 15) + 6).toFixed(1);
+        arima += (arima ? " L" : "M") + x + " " + (150 - 55 * Math.sin(now / 38) + (base - 150 + 55 * Math.sin(now / 38)) * 0.35).toFixed(1);
+        var w = 10 + k * 42; up.push(x + " " + (base - w).toFixed(1)); dn.unshift(x + " " + (base + w).toFixed(1));
+      }
+    }
+    var $ = function (id) { return document.getElementById(id); };
+    $("real").setAttribute("d", real); $("lstm").setAttribute("d", lstm); $("rnn").setAttribute("d", rnn); $("arima").setAttribute("d", arima);
+    $("band").setAttribute("d", "M" + up.join(" L") + " L" + dn.join(" L") + " Z");
+    var acf = [1, .62, .31, .14, -.08, -.12, .05, .09, -.04, .03, -.06, .02, .04, -.03], h = "";
+    acf.forEach(function (a, i) { var x = 16 + i * 20, hh = Math.abs(a) * 48; h += '<rect x="' + x + '" y="' + (a >= 0 ? 60 - hh : 60) + '" width="6" height="' + Math.max(hh, 1) + '" rx="2"/>'; });
+    $("acf").innerHTML = h;
+    var hrs = [["12 h", 7.4], ["14 h", 8.1], ["16 h", 9.6], ["18 h", 11.8], ["20 h", 10.2], ["22 h", 8.7]], o = "";
+    hrs.forEach(function (p) {
+      o += '<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span class="muted">' + p[0] + '</span>' +
+        '<div style="width:22px;height:70px;border-radius:7px;background:var(--brand-soft);display:flex;align-items:flex-end;overflow:hidden"><i style="display:block;width:100%;height:' + (p[1] / 12 * 100) + '%;background:' + (p[1] > 11 ? '#f59e0b' : 'var(--brand)') + ';border-radius:7px"></i></div>' +
+        '<b style="font-size:11.5px">' + p[1].toString().replace(".", ",") + '</b></div>';
+    });
+    $("hours").innerHTML = o;
+  })();
+</script>
+</body>
+</html>

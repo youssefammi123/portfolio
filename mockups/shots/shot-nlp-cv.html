@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #7c3aed; --brand-2: #5b21b6; --brand-ink: #5b21b6; --brand-soft: #f3edff; --brand-line: #ddd0fb; --top: #1c1433;
+    --bd-1: #1d1238; --bd-2: #0a0618; --glow-1: rgba(168, 85, 247, 0.42); --glow-2: rgba(236, 72, 153, 0.24);
+    --bg: #f7f6fb; --line: #e7e4f0;
+  }
+  .side { background: linear-gradient(180deg, #2a1a52, #1a1038); }
+  .side .nav.on { background: rgba(167, 139, 250, .22); }
+  .cols { display: grid; grid-template-columns: 268px 1fr 312px; gap: 14px; margin-top: 16px; }
+  .cv-head { display: flex; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid var(--line); }
+  .cv-head .av { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #a78bfa, #f472b6); color: #fff; display: grid; place-items: center; font: 700 17px var(--display); }
+  .cv-head b { font-size: 15px; display: block; }
+  .cv-head span { font-size: 12px; color: var(--ink-3); }
+  .sec2 { padding: 12px 16px; border-bottom: 1px solid #f0eef6; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+  .sec2 .t { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--ink-3); margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sk { display: grid; grid-template-columns: 112px 1fr 34px; gap: 10px; align-items: center; font-size: 12.5px; padding: 7px 0; }
+  .sk b { font-weight: 600; }
+  .sk .bar { height: 8px; }
+  .sk em { font-style: normal; font-size: 11.5px; font-weight: 700; text-align: right; color: var(--ink-2); }
+  .gap .bar i { background: #f59e0b; }
+  .opt { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 12.5px; margin-top: 8px; color: var(--ink-2); }
+  .opt i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cfc7e6; flex-shrink: 0; }
+  .opt.sel { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); font-weight: 600; }
+  .opt.sel i { border: 5px solid var(--brand); }
+  .lvl { display: flex; gap: 4px; }
+  .lvl i { width: 18px; height: 6px; border-radius: 3px; background: #e7e4f0; }
+  .lvl i.on { background: var(--brand); }
+  .emb { display: grid; grid-template-columns: auto 18px auto 18px auto; align-items: center; gap: 6px; margin-top: 14px; font-size: 11.5px; text-align: center; }
+  .emb .box { padding: 9px 10px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-ink); font-weight: 700; }
+  .emb .ar { color: var(--ink-3); }
+  .steps-q { display: flex; gap: 10px; }
+  .steps-q span { width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid var(--line); display: grid; place-items: center; font-weight: 800; font-size: 14px; color: var(--ink-3); position: relative; padding-bottom: 10px; }
+  .steps-q small { position: absolute; bottom: 5px; font-size: 9.5px; font-weight: 600; }
+  .steps-q .ok { background: #ecfdf3; border-color: #a7e3c0; color: #15803d; }
+  .steps-q .cur { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 6px 16px -6px var(--brand); }
+  .coll { display: grid; gap: 8px; margin-top: 14px; }
+  .coll div { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+  .coll .mono { margin-left: auto; color: var(--ink-3); font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:56px;top:54px;width:1150px;height:788px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>talentmatch.app/candidats/218/analyse</div></div>
+    <div class="app">
+      <aside class="side" style="width:200px">
+        <div class="brand"><span class="mark"><span data-i="users" style="color:#fff;width:19px;height:19px"></span></span><div><b>TalentMatch</b><span>Recrutement</span></div></div>
+        <div class="sec">RECRUTEMENT</div>
+        <div class="nav"><span data-i="home"></span>Tableau de bord</div>
+        <div class="nav on"><span data-i="users"></span>Candidats<span class="count">48</span></div>
+        <div class="nav"><span data-i="doc"></span>Fiches de poste</div>
+        <div class="nav"><span data-i="clipboard"></span>Tests adaptatifs</div>
+        <div class="nav"><span data-i="bars"></span>Rapports</div>
+      </aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Candidats / <b>Analyse du CV</b></div><div class="right"><div class="search"><span data-i="search"></span>Rechercher…</div><span class="btn"><span data-i="sparkles"></span>Lancer le test</span></div></div>
+        <div class="content" style="padding:20px 22px">
+          <div class="row sb"><div><h2 class="page">Data Scientist junior</h2><p class="lead">Correspondance entre le CV et la fiche de poste · analysé en 4,1 s</p></div><span class="chip"><span data-i="doc"></span>Fiche DS-2025-07</span></div>
+          <div class="cols">
+            <div class="panel">
+              <div class="cv-head"><span class="av">SB</span><div><b>Salma Berrada</b><span>Ingénieure data · 2 ans d'expérience</span></div></div>
+              <div class="sec2"><div class="t">EXPÉRIENCE</div><b>Data analyst</b> · Nova Retail<br><span class="muted">2023 – 2025 · Casablanca</span></div>
+              <div class="sec2"><div class="t">FORMATION</div><b>Diplôme d'ingénieur</b> · Data science<br><span class="muted">2018 – 2023</span></div>
+              <div class="sec2" style="border:0"><div class="t">COMPÉTENCES EXTRAITES</div>
+                <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">SQL</span><span class="chip">NLP</span><span class="chip">Power BI</span><span class="chip">Git</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="ph"><span>Compétences vs poste</span><small>pondérées</small></div>
+              <div class="pb">
+                <div class="row" style="gap:18px;margin-bottom:10px">
+                  <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#efeaf9" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--brand)" stroke-width="4" stroke-dasharray="77.3 94.2" stroke-linecap="round"/></svg><b>82</b></div>
+                  <div><b style="font-size:14px">Bonne correspondance</b><div class="muted" style="font-size:12px;margin-top:3px">5 compétences sur 7 couvertes · 2 écarts</div></div>
+                </div>
+                <div class="sk"><b>Python</b><div class="bar"><i style="width:94%"></i></div><em>94</em></div>
+                <div class="sk"><b>Machine learning</b><div class="bar"><i style="width:86%"></i></div><em>86</em></div>
+                <div class="sk"><b>SQL</b><div class="bar"><i style="width:80%"></i></div><em>80</em></div>
+                <div class="sk"><b>NLP</b><div class="bar"><i style="width:72%"></i></div><em>72</em></div>
+                <div class="sk"><b>Visualisation</b><div class="bar"><i style="width:68%"></i></div><em>68</em></div>
+                <div class="sk gap"><b>Docker</b><div class="bar"><i style="width:30%"></i></div><em>30</em></div>
+                <div class="sk gap"><b>Spark</b><div class="bar"><i style="width:22%"></i></div><em>22</em></div>
+                <div class="row" style="gap:8px;margin-top:10px"><span class="badge warn">Écarts</span><span class="muted" style="font-size:12px">ciblés en priorité par le test</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="ph"><span>Test adaptatif</span><small>question 3 / 8</small></div>
+              <div class="pb">
+                <div class="row sb" style="font-size:12px"><span class="muted">Niveau</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+                <div style="font-size:13.5px;font-weight:600;line-height:1.5;margin-top:12px">Pour classer des avis clients en trois catégories avec peu de données annotées, quelle approche privilégier en premier&nbsp;?</div>
+                <div class="opt"><i></i>Entraîner un LSTM depuis zéro</div>
+                <div class="opt sel"><i></i>Affiner un modèle pré-entraîné</div>
+                <div class="opt"><i></i>Règles par mots-clés uniquement</div>
+                <div class="opt"><i></i>Clustering K-means</div>
+                <div class="muted" style="font-size:11px;margin-top:12px">Générée par RAG à partir du CV et de la fiche de poste</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            <div class="ph"><span>Progression du test adaptatif</span><small>difficulté ajustée après chaque réponse</small></div>
+            <div class="pb" style="display:flex;align-items:center;gap:26px">
+              <div class="steps-q">
+                <span class="ok">1<small>Python</small></span><span class="ok">2<small>SQL</small></span><span class="cur">3<small>NLP</small></span><span>4<small>Docker</small></span><span>5<small>Spark</small></span><span>6<small>ML</small></span><span>7<small>Visu.</small></span><span>8<small>Cas</small></span>
+              </div>
+              <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;flex:1">2 bonnes réponses · niveau relevé à <b>3/5</b>. Les prochaines questions ciblent les écarts <b>Docker</b> et <b>Spark</b>.</div>
+              <span class="btn ghost"><span data-i="doc"></span>Rapport PDF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1186px;top:150px;width:358px">
+    <h4><span class="ic-tile"><span data-i="layers"></span></span>Pipeline d'embeddings</h4>
+    <div class="emb"><span class="box">CV &amp; fiches</span><span class="ar">→</span><span class="box">Découpage</span><span class="ar">→</span><span class="box">Vecteurs</span></div>
+    <div class="coll">
+      <div><span data-i="database" style="color:var(--brand)"></span>Collection <b>cvs</b><span class="mono">1 482 docs</span></div>
+      <div><span data-i="database" style="color:var(--brand)"></span>Collection <b>jobs</b><span class="mono">214 docs</span></div>
+      <div><span data-i="database" style="color:var(--brand)"></span>Collection <b>questions</b><span class="mono">3 960 docs</span></div>
+    </div>
+    <div class="row" style="gap:6px;margin-top:14px;flex-wrap:wrap"><span class="chip">LangChain</span><span class="chip">ChromaDB</span><span class="chip">Hugging Face</span><span class="chip">GPT-4</span></div>
+  </div>
+
+  <div class="float dark" style="left:1200px;top:500px;width:344px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(167,139,250,.2);color:#c4b5fd"><span data-i="code"></span></span>API Flask</h4>
+    <div style="font-family:var(--mono);font-size:11.5px;line-height:1.8;margin-top:10px;color:#c9c3dc">
+      <div><span style="color:#34d399">POST</span> /api/cv/parse <span style="float:right;color:#7d8a99">212 ms</span></div>
+      <div><span style="color:#34d399">POST</span> /api/match <span style="float:right;color:#7d8a99">380 ms</span></div>
+      <div><span style="color:#34d399">POST</span> /api/test/next <span style="float:right;color:#7d8a99">1,2 s</span></div>
+      <div><span style="color:#60a5fa">GET</span>&nbsp; /api/report/218 <span style="float:right;color:#7d8a99">95 ms</span></div>
+    </div>
+  </div>
+  <div class="stackbar" data-stack="react flask langchain chromadb huggingface llama gpt4 python" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+</body>
+</html>

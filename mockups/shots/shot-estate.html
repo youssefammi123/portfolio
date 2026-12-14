@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="others.css">
+<style>
+  :root {
+    --brand: #0f8b8d; --brand-2: #0b6466; --brand-ink: #0b6466; --brand-soft: #e3f3f1; --brand-line: #b9e0dc; --top: #2a2420;
+    --bd-1: #3a2c1f; --bd-2: #120d08; --glow-1: rgba(234, 179, 110, 0.38); --glow-2: rgba(20, 184, 166, 0.28);
+    --bg: #faf7f2; --line: #ece4d8; --sand: #d9a066;
+  }
+  .side { background: linear-gradient(180deg, #2f2822, #221c17); }
+  .side .nav.on { background: rgba(15,139,141,.28); }
+  .g { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-top: 14px; }
+  svg.chart .ax { stroke: #d8cfc2; }
+  svg.chart .gr { stroke: #f0eae1; }
+  .coef { display: grid; grid-template-columns: 128px 1fr; gap: 10px; align-items: center; font-size: 12px; padding: 4px 0; color: var(--ink-2); }
+  .cb { position: relative; height: 14px; }
+  .cb::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: #d8cfc2; }
+  .cb i { position: absolute; top: 0; height: 100%; border-radius: 4px; }
+  .cb .p { left: 50%; background: var(--brand); }
+  .cb .n { right: 50%; background: var(--sand); }
+  .tbl td.num { font-family: var(--mono); font-size: 12px; text-align: right; }
+  .tbl th.num { text-align: right; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="win" style="left:56px;top:52px;width:1150px;height:792px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><span data-i="shield"></span>localhost:8888/lab/prix-immobilier.ipynb</div></div>
+    <div class="app">
+      <aside class="side" style="width:196px">
+        <div class="brand"><span class="mark" style="background:linear-gradient(135deg,#d9a066,#0f8b8d)"><span data-i="home" style="color:#fff;width:19px;height:19px"></span></span><div><b>ImmoStat</b><span>Analyse des prix</span></div></div>
+        <div class="sec">ÉTUDE</div>
+        <div class="nav"><span data-i="table"></span>Données</div>
+        <div class="nav"><span data-i="search"></span>Exploration</div>
+        <div class="nav on"><span data-i="trend"></span>Régression</div>
+        <div class="nav"><span data-i="check"></span>Diagnostics</div>
+        <div class="nav"><span data-i="doc"></span>Rapport</div>
+      </aside>
+      <div class="main">
+        <div class="topbar"><div class="crumbs">Étude / <b>Régression linéaire multiple</b></div><div class="right"><span class="chip" style="background:rgba(255,255,255,.08);color:#e9dfd2;border-color:rgba(255,255,255,.12)">4 312 biens · 12 variables</span><span class="btn"><span data-i="play"></span>Réentraîner</span></div></div>
+        <div class="content" style="padding:18px 22px">
+          <div class="row sb"><div><h2 class="page">Prix au m² — modèle de régression</h2><p class="lead">Variable cible : prix de vente · variables explicatives standardisées · validation croisée 5 plis</p></div></div>
+          <div class="g">
+            <div class="panel">
+              <div class="ph"><span>Prix prédit vs prix réel</span><small>jeu de test</small></div>
+              <svg class="chart" viewBox="0 0 470 262" style="width:100%;display:block;padding:8px 10px 4px">
+                <g class="gr"><line x1="40" y1="30" x2="460" y2="30"/><line x1="40" y1="90" x2="460" y2="90"/><line x1="40" y1="150" x2="460" y2="150"/><line x1="40" y1="210" x2="460" y2="210"/></g>
+                <line class="ax" x1="40" y1="236" x2="460" y2="236"/><line class="ax" x1="40" y1="14" x2="40" y2="236"/>
+                <line x1="40" y1="236" x2="460" y2="20" stroke="#d9a066" stroke-width="2" stroke-dasharray="6 5"/>
+                <g fill="#0f8b8d" fill-opacity=".55" id="pts"></g>
+                <text x="210" y="256">prix réel</text><text x="6" y="24">prédit</text>
+              </svg>
+            </div>
+            <div class="panel">
+              <div class="ph"><span>Distribution des résidus</span><small>centrée sur 0</small></div>
+              <svg class="chart" viewBox="0 0 400 262" style="width:100%;display:block;padding:8px 10px 4px">
+                <line class="ax" x1="20" y1="236" x2="390" y2="236"/>
+                <g fill="#d9a066" id="hist"></g>
+                <path id="kde" fill="none" stroke="#0f8b8d" stroke-width="2.5"/>
+                <line x1="205" y1="20" x2="205" y2="236" stroke="#0b6466" stroke-dasharray="4 4"/>
+                <text x="198" y="254">0</text><text x="22" y="254">−</text><text x="378" y="254">+</text>
+              </svg>
+            </div>
+          </div>
+          <div class="g" style="grid-template-columns:1fr 1.15fr">
+            <div class="panel">
+              <div class="ph"><span>Coefficients standardisés</span><small><span style="color:#0f8b8d;font-weight:700">■ hausse</span> · <span style="color:#c4813f;font-weight:700">■ baisse</span></small></div>
+              <div class="pb" style="padding-top:10px">
+                <div class="coef"><span>Surface habitable</span><div class="cb"><i class="p" style="width:44%"></i></div></div>
+                <div class="coef"><span>Quartier (centre)</span><div class="cb"><i class="p" style="width:30%"></i></div></div>
+                <div class="coef"><span>Nb de pièces</span><div class="cb"><i class="p" style="width:17%"></i></div></div>
+                <div class="coef"><span>Étage</span><div class="cb"><i class="p" style="width:8%"></i></div></div>
+                <div class="coef"><span>Distance transports</span><div class="cb"><i class="n" style="width:22%"></i></div></div>
+                <div class="coef"><span>Âge du bâtiment</span><div class="cb"><i class="n" style="width:15%"></i></div></div>
+                <div class="coef"><span>Balcon / terrasse</span><div class="cb"><i class="p" style="width:11%"></i></div></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="ph"><span>Variables du modèle</span><small>après sélection</small></div>
+              <table class="tbl">
+                <tr><th>Variable</th><th>Type</th><th class="num">Moyenne</th><th>Transformation</th></tr>
+                <tr><td>surface_m2</td><td>numérique</td><td class="num">78,4</td><td>log</td></tr>
+                <tr><td>quartier</td><td>catégorielle</td><td class="num">—</td><td>one-hot</td></tr>
+                <tr><td>nb_pieces</td><td>numérique</td><td class="num">3,2</td><td>standardisée</td></tr>
+                <tr><td>dist_transport_km</td><td>numérique</td><td class="num">1,6</td><td>standardisée</td></tr>
+                <tr><td>annee_construction</td><td>numérique</td><td class="num">1987</td><td>âge</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float" style="left:1180px;top:132px;width:364px">
+    <h4><span class="ic-tile"><span data-i="settings"></span></span>Configuration du modèle</h4>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin-top:14px;font-size:12.5px">
+      <span class="muted">Estimateur</span><b style="text-align:right">OLS · LinearRegression</b>
+      <span class="muted">Régularisation</span><b style="text-align:right">Ridge (comparée)</b>
+      <span class="muted">Découpage</span><b style="text-align:right">80 / 20 · stratifié</b>
+      <span class="muted">Valeurs aberrantes</span><b style="text-align:right">IQR · 1,5</b>
+      <span class="muted">Colinéarité</span><b style="text-align:right">VIF &lt; 5</b>
+    </div>
+    <div class="row" style="gap:6px;margin-top:14px;flex-wrap:wrap"><span class="badge ok">Normalité OK</span><span class="badge ok">Homoscédasticité OK</span></div>
+  </div>
+
+  <div class="float dark" style="left:1196px;top:470px;width:340px">
+    <h4 style="color:#fff"><span class="ic-tile" style="background:rgba(217,160,102,.2);color:#f0c38e"><span data-i="home"></span></span>Estimation d'un bien</h4>
+    <div style="font-size:12px;color:#b9ae9f;margin-top:10px">Appartement · 3 pièces · 72 m² · 4ᵉ étage · centre</div>
+    <div style="font:700 30px var(--display);color:#fff;margin-top:10px">312 400 €</div>
+    <div style="font-size:12px;color:#8f857a">intervalle de prédiction 95 % : 288 k – 337 k</div>
+    <svg viewBox="0 0 300 26" style="width:100%;margin-top:12px"><rect x="0" y="10" width="300" height="6" rx="3" fill="#3a332c"/><rect x="70" y="10" width="160" height="6" rx="3" fill="#0f8b8d"/><circle cx="150" cy="13" r="8" fill="#f0c38e" stroke="#221c17" stroke-width="3"/></svg>
+  </div>
+
+  <div class="stackbar" data-stack="python pandas sklearn statsmodels" style="left:104px;top:808px"></div>
+</div>
+<script src="../arch/base.js"></script>
+<script>
+  // deterministic pseudo-random points around y = x
+  (function () {
+    var s = 7; function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+    var g = document.getElementById("pts"), h = "";
+    for (var k = 0; k < 120; k++) {
+      var x = 52 + r() * 396, n = (r() + r() + r() - 1.5) * 34;
+      var y = 236 - (x - 40) * (216 / 420) + n;
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.6"/>';
+    }
+    g.innerHTML = h;
+    var bins = [3, 6, 11, 19, 30, 42, 52, 56, 50, 40, 28, 18, 10, 6, 3], hh = "", d = "";
+    for (var i = 0; i < bins.length; i++) {
+      var bx = 28 + i * 24, bh = bins[i] * 3.6;
+      hh += '<rect x="' + bx + '" y="' + (236 - bh) + '" width="20" height="' + bh + '" rx="3" fill-opacity=".75"/>';
+      d += (i ? " L" : "M") + (bx + 10) + " " + (236 - bh - 6);
+    }
+    document.getElementById("hist").innerHTML = hh;
+    document.getElementById("kde").setAttribute("d", d);
+  })();
+</script>
+</body>
+</html>
