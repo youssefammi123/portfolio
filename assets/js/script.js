@@ -779,3 +779,46 @@ const bootReveals = function () {
 
 if (document.readyState === "complete") bootReveals();
 else window.addEventListener("load", bootReveals);
+
+
+/* CV viewer: the eye buttons open the PDF in a modal instead of downloading it. */
+(function () {
+  const viewer = document.querySelector("[data-cv-viewer]");
+  if (!viewer) return;
+  const frame = viewer.querySelector("[data-cv-frame]");
+  const title = viewer.querySelector(".cv-viewer-title");
+  const download = viewer.querySelector("[data-cv-download]");
+  let opener = null;
+
+  // Phones and browsers without an inline PDF viewer get the PDF in a new tab instead.
+  const canEmbed = () => navigator.pdfViewerEnabled !== false && window.matchMedia("(min-width: 700px)").matches;
+
+  function open(src, name, trigger) {
+    if (!canEmbed()) { window.open(src, "_blank", "noopener"); return; }
+    opener = trigger;
+    title.textContent = name;
+    download.href = src;
+    frame.src = src + "#view=FitH";
+    frame.title = name;
+    viewer.hidden = false;
+    document.body.classList.add("cv-viewer-open");
+    viewer.querySelector("button[data-cv-close]").focus();
+  }
+
+  function close() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    frame.src = "about:blank";
+    document.body.classList.remove("cv-viewer-open");
+    if (opener) opener.focus();
+  }
+
+  document.querySelectorAll("[data-cv-view]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      open(el.dataset.cvView, el.dataset.cvTitle || "CV", el);
+    });
+  });
+  viewer.querySelectorAll("[data-cv-close]").forEach(function (el) { el.addEventListener("click", close); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();

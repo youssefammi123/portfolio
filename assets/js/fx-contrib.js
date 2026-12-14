@@ -22,7 +22,7 @@ const GITLAB_ACTIVITY = {
 };
 
 const GITLAB_LANES = [
-  { label: "Data Lake — presse & open data", from: "2025-09-17", to: "2026-02-27", project: "cdg-datalake" },
+  { label: "Data Lake — données externes", from: "2025-09-17", to: "2026-02-27", project: "cdg-datalake" },
   { label: "Event Repository (Kafka)", from: "2025-11-19", to: "2025-12-11", project: "cdg-event-repo" },
   { label: "Assistant Juridique IA", from: "2026-02-03", to: "2026-12-11", project: "cdg-ai-juridique" },
   { label: "Assistant Contrat Juridique", from: "2026-04-10", to: "2026-12-10", project: "cdg-ai-contrats" },

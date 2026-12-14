@@ -1753,6 +1753,40 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 .cv-download--resume { margin: 0 0 30px; max-width: 420px; }
 
+/* sidebar: each CV gets a download button and an eye (preview) button */
+.cv-download--side { flex-direction: column; }
+.cv-row { display: flex; gap: 8px; }
+.cv-row .form-btn:first-child { flex: 1; }
+.cv-download .cv-eye { flex: 0 0 auto; width: 46px; padding: 10px 0; justify-content: center; }
+.cv-eye ion-icon { font-size: 18px; }
+
+/* CV viewer */
+.cv-viewer { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; }
+.cv-viewer[hidden] { display: none; }
+.cv-viewer-overlay { position: absolute; inset: 0; background: hsla(0, 0%, 5%, 0.8); }
+.cv-viewer-box {
+  position: relative;
+  width: min(900px, 100%);
+  height: min(92vh, 1200px);
+  display: flex;
+  flex-direction: column;
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  border-radius: 16px;
+  box-shadow: var(--shadow-5);
+  overflow: hidden;
+}
+.cv-viewer-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--jet); }
+.cv-viewer-title { flex: 1; color: var(--white-2); font-size: var(--fs-5); font-weight: var(--fw-500); }
+.cv-viewer-action {
+  display: inline-grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--onyx); color: var(--orange-yellow-crayola); font-size: 20px;
+}
+.cv-viewer-action:hover, .cv-viewer-action:focus-visible { background: var(--jet); }
+.cv-viewer-frame { flex: 1; width: 100%; border: 0; background: #525659; }
+body.cv-viewer-open { overflow: hidden; }
+
 .form-btn:disabled:hover { background: var(--border-gradient-onyx); }
 
 .form-btn:disabled:hover::before { background: var(--bg-gradient-jet); }

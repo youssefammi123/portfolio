@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://youssefammi123.github.io/portfolio/assets/images/linkedin-portfolio-thumbnail.png">
 
   <link rel="shortcut icon" href="./assets/images/avatar.png" type="image/png">
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261214b">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261214c">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,15 +159,25 @@
 
         </ul>
 
-        <div class="cv-download">
-          <a href="./assets/cv/CV_Youssef_Ammi_FR.pdf" class="form-btn" download>
-            <ion-icon name="download-outline"></ion-icon>
-            <span>CV (FR)</span>
-          </a>
-          <a href="./assets/cv/CV_Youssef_Ammi_EN.pdf" class="form-btn" download>
-            <ion-icon name="download-outline"></ion-icon>
-            <span>Resume (EN)</span>
-          </a>
+        <div class="cv-download cv-download--side">
+          <div class="cv-row">
+            <a href="./assets/cv/CV_Youssef_Ammi_FR.pdf" class="form-btn" download>
+              <ion-icon name="download-outline"></ion-icon>
+              <span>CV (FR)</span>
+            </a>
+            <button type="button" class="form-btn cv-eye" data-cv-view="./assets/cv/CV_Youssef_Ammi_FR.pdf" data-cv-title="CV (FR)" aria-label="Voir le CV (FR)" title="Voir le CV (FR)">
+              <ion-icon name="eye-outline"></ion-icon>
+            </button>
+          </div>
+          <div class="cv-row">
+            <a href="./assets/cv/CV_Youssef_Ammi_EN.pdf" class="form-btn" download>
+              <ion-icon name="download-outline"></ion-icon>
+              <span>Resume (EN)</span>
+            </a>
+            <button type="button" class="form-btn cv-eye" data-cv-view="./assets/cv/CV_Youssef_Ammi_EN.pdf" data-cv-title="Resume (EN)" aria-label="View the resume (EN)" title="View the resume (EN)">
+              <ion-icon name="eye-outline"></ion-icon>
+            </button>
+          </div>
         </div>
 
       </div>
@@ -391,12 +401,12 @@
         </header>
 
         <div class="cv-download cv-download--resume">
-          <a href="./assets/cv/CV_Youssef_Ammi_FR.pdf" class="form-btn" target="_blank" rel="noopener">
-            <ion-icon name="document-text-outline"></ion-icon>
+          <a href="./assets/cv/CV_Youssef_Ammi_FR.pdf" class="form-btn" target="_blank" rel="noopener" data-cv-view="./assets/cv/CV_Youssef_Ammi_FR.pdf" data-cv-title="CV (FR)">
+            <ion-icon name="eye-outline"></ion-icon>
             <span>Voir le CV (FR)</span>
           </a>
-          <a href="./assets/cv/CV_Youssef_Ammi_EN.pdf" class="form-btn" target="_blank" rel="noopener">
-            <ion-icon name="document-text-outline"></ion-icon>
+          <a href="./assets/cv/CV_Youssef_Ammi_EN.pdf" class="form-btn" target="_blank" rel="noopener" data-cv-view="./assets/cv/CV_Youssef_Ammi_EN.pdf" data-cv-title="Resume (EN)">
+            <ion-icon name="eye-outline"></ion-icon>
             <span>View Resume (EN)</span>
           </a>
         </div>
@@ -1181,13 +1191,27 @@
 
   </main>
 
+  <!-- CV viewer -->
+  <div class="cv-viewer" data-cv-viewer hidden>
+    <div class="cv-viewer-overlay" data-cv-close></div>
+    <div class="cv-viewer-box" role="dialog" aria-modal="true" aria-labelledby="cv-viewer-title">
+      <div class="cv-viewer-bar">
+        <h3 class="cv-viewer-title" id="cv-viewer-title">CV</h3>
+        <a class="cv-viewer-action" data-cv-download href="#" download aria-label="Télécharger"><ion-icon name="download-outline"></ion-icon></a>
+        <button type="button" class="cv-viewer-action" data-cv-close aria-label="Fermer"><ion-icon name="close-outline"></ion-icon></button>
+      </div>
+      <iframe class="cv-viewer-frame" data-cv-frame title="CV" src="about:blank"></iframe>
+    </div>
+  </div>
+
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="./assets/js/fx-background.js?v=20261214b" defer></script>
-  <script src="./assets/js/fx-tech-balls.js?v=20261214b" defer></script>
-  <script src="./assets/js/fx-effects.js?v=20261214b" defer></script>
-  <script src="./assets/js/script.js?v=20261214b" defer></script>
-  <script src="./assets/js/fx-contrib.js?v=20261214b" defer></script>
-  <script src="./assets/js/fx-terminal.js?v=20261214b" defer></script>
+  <script src="./assets/js/fx-background.js?v=20261214c" defer></script>
+  <script src="./assets/js/fx-tech-balls.js?v=20261214c" defer></script>
+  <script src="./assets/js/fx-effects.js?v=20261214c" defer></script>
+  <script src="./assets/js/script.js?v=20261214c" defer></script>
+  <script src="./assets/js/fx-contrib.js?v=20261214c" defer></script>
+  <script src="./assets/js/fx-terminal.js?v=20261214c" defer></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
