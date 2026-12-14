@@ -331,10 +331,69 @@ const PROJECTS = {
       "Anonymisation des données sensibles avant tout appel LLM : intégration de l'API d'anonymisation de l'équipe, routage dédié vers un LLM interne.",
       "Frontend migré de Next.js vers Vite ; RBAC administrateur / juriste via Keycloak ; déploiement GitOps (Kustomize + ArgoCD)."
     ],
-    tags: ["FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "pgvector", "Redis", "Qwen3", "Mistral", "Ollama", "OpenAI", "python-docx", "Tesseract", "React", "Vite", "TypeScript", "Tailwind", "shadcn/ui", "Zustand", "Keycloak", "Docker", "Jenkins", "ArgoCD"],
-    tags: ["FastAPI", "OpenAI Agents SDK", "MCP", "Crawl4AI", "Playwright", "React", "Vite", "Tailwind", "Keycloak", "Redis", "PostgreSQL", "Kubernetes", "ArgoCD"],
-    tags: ["Airflow", "Selenium", "BeautifulSoup", "pandas", "S3", "Elastic App Search", "Flask", "Presto", "Spark", "Hive", "Helm", "Jenkins", "SonarQube"],
-    tags: ["Java 17", "Spring Boot", "Spring Kafka", "Avro", "Schema Registry", "CloudEvents", "Spring Batch", "JPA", "Flyway", "Oracle", "PostgreSQL", "MongoDB", "Maven", "Jenkins"],
+    tags: ["FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "pgvector", "Redis", "Qwen3", "Mistral", "Ollama", "OpenAI", "python-docx", "Tesseract", "React", "Vite", "TypeScript", "Tailwind", "shadcn/ui", "Zustand", "Keycloak", "Docker", "Jenkins", "ArgoCD"]
+  },
+  "cdg-ai-juridique": {
+    title: "Assistant Juridique IA",
+    meta: "CDG Capital · LegalTech · févr. → déc. 2026 · 93 commits",
+    image: "./assets/images/project-ai-juridique-dark.png?v=noise1",
+    extra: "./assets/images/project-ai-juridique-light.png?v=noise1",
+    logo: "./assets/images/logos/cdg-capital.png",
+    diagram: false,
+    ui: true,
+    text: "Assistant sur le droit marocain : recherche dans les lois, dahirs, circulaires et décisions de justice, réponses sourcées avec citations cliquables et niveau de fiabilité. SSO Keycloak, déployé en recette Kubernetes.",
+    points: [
+      "Workflow d'agents OpenAI avec File Search, pipeline de classement et service de similarité des réponses.",
+      "Scraping JurisMaroc migré vers Crawl4AI et exposé en serveur MCP (session persistante, compatible K8s read-only).",
+      "Frontend React 18 + Vite + Tailwind : streaming, citations interactives, bouton stop/copier, phases de chargement animées.",
+      "Accès conditionné à un rôle Keycloak, cache et rate limit Redis, PostgreSQL."
+    ],
+    tags: ["FastAPI", "OpenAI Agents SDK", "MCP", "Crawl4AI", "Playwright", "React", "Vite", "Tailwind", "Keycloak", "Redis", "PostgreSQL", "Kubernetes", "ArgoCD"]
+  },
+  "cdg-datalake": {
+    title: "Data Lake — presse & open data",
+    meta: "CDG Capital · Data Factory · sept. 2025 → févr. 2026 · 146 commits",
+    image: "./assets/images/project-datalake-pipeline.png?v=arch1",
+    extra: "./assets/images/project-datalake-watchtower.png?v=arch1",
+    logo: "./assets/images/logos/cdg-capital.png",
+    diagram: true,
+    text: "Data Lake qui transforme des données externes (web, PDF, Excel, images) en jeux de données structurés pour les métiers de la banque. J'y ai repris et fiabilisé les DAGs Airflow de collecte d'open data financier et de presse économique.",
+    points: [
+      "Open data BKAM, AMMC, HCP, ASFIM et Bourse de Casablanca, vers Object Store / S3.",
+      "Scrapers presse : Le Matin, Aujourd'hui, L'Economiste, LaVieEco, Le Boursier, Infomédiaire, FinanceNews, LNT — passage à Selenium contre les 403, sélecteurs de secours, filtrage par date.",
+      "Indexation Elastic App Search avec retry et backoff exponentiel ; API Flask au-dessus de Presto pour les exports Excel.",
+      "Plateforme : OCR et détection de tableaux, Spark, Hive, Superset et contrôle qualité WatchTower."
+    ],
+    tags: ["Airflow", "Selenium", "BeautifulSoup", "pandas", "S3", "Elastic App Search", "Flask", "Presto", "Spark", "Hive", "Helm", "Jenkins", "SonarQube"]
+  },
+  "cdg-event-repo": {
+    title: "Event Repository — Java & Kafka",
+    meta: "CDG Capital · Event-driven architecture · nov. → déc. 2025",
+    image: "./assets/images/project-event-repo.png?v=arch1",
+    extra: "./assets/images/project-event-cicd.png?v=arch1",
+    logo: "./assets/images/logos/cdg-capital.png",
+    diagram: true,
+    text: "Event Repository : la colonne vertébrale événementielle qui capte les événements métier (Core Banking, paiements, CRM, marché), les publie sur Kafka en Avro et les projette dans Oracle, PostgreSQL et MongoDB. J'y ai développé des producers et projectors pour le risque, l'ALM et les services titres (4 microservices, 5 MR mergées).",
+    points: [
+      "capvar-producer : producer d'événements spreads_plus (RS-35) — schéma Avro, normalizer, SQL.",
+      "risque-projector : consumer SpreadPlus.",
+      "alm-projector : discount factor sur la courbe BAM, conversion du taux zéro-coupon, intérêts courus (ICNE) des obligations.",
+      "securities-services-projector : market data actions et OPCVM, migration Flyway.",
+      "Starters maison producer / projector : Spring Batch (Reader → Processor → Composite Writer), CI/CD Jenkins + Maven + SonarQube."
+    ],
+    tags: ["Java 17", "Spring Boot", "Spring Kafka", "Avro", "Schema Registry", "CloudEvents", "Spring Batch", "JPA", "Flyway", "Oracle", "PostgreSQL", "MongoDB", "Maven", "Jenkins"]
+  },
+  "cdg-idscc": {
+    title: "IDSCC — RAG Copilot FinTech",
+    meta: "CDG Capital · September 2025 — Present · Casablanca",
+    image: "./assets/images/project-cdg-rag.jpg",
+    logo: "./assets/images/logos/cdg-capital.png",
+    text: "At CDG Capital I design AI systems for investment banking: retrieval-augmented generation over internal knowledge, document intelligence, and agent workflows that help analysts move from raw files to a usable answer.",
+    points: [
+      "RAG pipelines over financial and internal documents, with OCR for scanned sources.",
+      "Claude-based agents and n8n orchestrations for multi-step research tasks.",
+      "Focus on reliability, access control and auditability in a regulated FinTech context."
+    ],
     tags: ["LLM", "RAG", "Claude", "OCR", "n8n", "FinTech", "Python"]
   },
   "cdg-mlops": {
