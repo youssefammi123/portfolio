@@ -62,7 +62,6 @@
     fastapi: T("fastapi.svg", "FastAPI"),
     git: T("git.png", "Git"),
     mongodb: T("mongodb.png", "MongoDB"),
-    nutanix: M("NX", "#1b4fa0", "Nutanix Objects"),
     s3: M("S3", "#3f8f3a", "Amazon S3"),
     elastic: M("ES", "#00a3a0", "Elasticsearch"),
     pytorch: M("PT", "#ee4c2c", "PyTorch"),

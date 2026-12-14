@@ -450,8 +450,8 @@
                 <ul>
                   <li>Assistant Contrat Juridique : génération article par article depuis les modèles Word, revue avant signature, anonymisation, OCR FR/AR — 832 commits, 1<sup>er</sup> contributeur du frontend.</li>
                   <li>Assistant Juridique IA : agents OpenAI + serveur MCP de scraping JurisMaroc, réponses sourcées, SSO Keycloak.</li>
-                  <li>Data Lake : DAGs Airflow d'open data financier (BKAM, AMMC, HCP, Bourse) et de scraping presse, indexation Elastic.</li>
-                  <li>Event Repository : microservices Java 17 / Spring Kafka (spreads_plus, ALM, market data OPCVM).</li>
+                  <li>Data Lake : pipelines Airflow de collecte de données externes, scraping web et traitement documentaire (OCR, tableaux).</li>
+                  <li>Event Repository : microservices Java 17 / Spring Kafka, producteurs et projecteurs d'événements.</li>
                   <li>GitOps : déploiement de mes applications en recette (Kubernetes, Kustomize, ArgoCD, Harbor, Jenkins).</li>
                 </ul>
                 <div class="skill-tags">
@@ -785,11 +785,11 @@
               <a href="#" data-project="cdg-datalake">
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img class="project-diagram" src="./assets/images/project-datalake-pipeline.png?v=arch1" alt="Data Lake — financial indicators pipeline at CDG Capital" loading="lazy">
+                  <img class="project-diagram" src="./assets/images/project-datalake-public.png?v=pub1" alt="Data Lake — collecte et traitement de données externes" loading="lazy">
                   <img class="project-logo-badge" src="./assets/images/logos/cdg-capital.png" alt="">
                 </figure>
-                <h3 class="project-title">Data Lake — presse &amp; open data</h3>
-                <p class="project-category">CDG Capital · Airflow · Selenium · Elastic</p>
+                <h3 class="project-title">Data Lake — données externes</h3>
+                <p class="project-category">CDG Capital · Airflow · Selenium · Spark</p>
               </a>
             </li>
 
@@ -797,7 +797,7 @@
               <a href="#" data-project="cdg-event-repo">
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img class="project-diagram" src="./assets/images/project-event-repo.png?v=arch1" alt="Event Repository architecture at CDG Capital" loading="lazy">
+                  <img class="project-diagram" src="./assets/images/project-event-public.png?v=pub1" alt="Event Repository — architecture orientée événements" loading="lazy">
                   <img class="project-logo-badge" src="./assets/images/logos/cdg-capital.png" alt="">
                 </figure>
                 <h3 class="project-title">Event Repository</h3>

@@ -351,37 +351,34 @@ const PROJECTS = {
     tags: ["FastAPI", "OpenAI Agents SDK", "MCP", "Crawl4AI", "Playwright", "React", "Vite", "Tailwind", "Keycloak", "Redis", "PostgreSQL", "Kubernetes", "ArgoCD"]
   },
   "cdg-datalake": {
-    title: "Data Lake — presse & open data",
-    meta: "CDG Capital · Data Factory · sept. 2025 → févr. 2026 · 146 commits",
-    image: "./assets/images/project-datalake-pipeline.png?v=arch1",
-    extra: "./assets/images/project-datalake-watchtower.png?v=arch1",
+    title: "Data Lake — données externes",
+    meta: "CDG Capital · Data Engineering · sept. 2025 → févr. 2026 · 146 commits",
+    image: "./assets/images/project-datalake-public.png?v=pub1",
     logo: "./assets/images/logos/cdg-capital.png",
     diagram: true,
-    text: "Data Lake qui transforme des données externes (web, PDF, Excel, images) en jeux de données structurés pour les métiers de la banque. J'y ai repris et fiabilisé les DAGs Airflow de collecte d'open data financier et de presse économique.",
+    text: "Plateforme qui transforme des données externes (sites web, PDF, Excel, documents scannés) en jeux de données structurés pour les équipes métiers. J'y ai repris et fiabilisé les pipelines de collecte orchestrés avec Airflow.",
     points: [
-      "Open data BKAM, AMMC, HCP, ASFIM et Bourse de Casablanca, vers Object Store / S3.",
-      "Scrapers presse : Le Matin, Aujourd'hui, L'Economiste, LaVieEco, Le Boursier, Infomédiaire, FinanceNews, LNT — passage à Selenium contre les 403, sélecteurs de secours, filtrage par date.",
-      "Indexation Elastic App Search avec retry et backoff exponentiel ; API Flask au-dessus de Presto pour les exports Excel.",
-      "Plateforme : OCR et détection de tableaux, Spark, Hive, Superset et contrôle qualité WatchTower."
+      "Scrapers web robustes avec Selenium : sélecteurs de secours, gestion des blocages, filtrage par date.",
+      "Traitement documentaire : OCR, détection et extraction de tableaux, classification des documents.",
+      "Indexation pour la recherche avec relance automatique et backoff exponentiel ; API Flask pour les exports.",
+      "Calcul distribué avec Spark sur un stockage objet compatible S3."
     ],
-    tags: ["Airflow", "Selenium", "BeautifulSoup", "pandas", "S3", "Elastic App Search", "Flask", "Presto", "Spark", "Hive", "Helm", "Jenkins", "SonarQube"]
+    tags: ["Airflow", "Selenium", "BeautifulSoup", "pandas", "Spark", "Flask", "S3"]
   },
   "cdg-event-repo": {
     title: "Event Repository — Java & Kafka",
     meta: "CDG Capital · Event-driven architecture · nov. → déc. 2025",
-    image: "./assets/images/project-event-repo.png?v=arch1",
-    extra: "./assets/images/project-event-cicd.png?v=arch1",
+    image: "./assets/images/project-event-public.png?v=pub1",
     logo: "./assets/images/logos/cdg-capital.png",
     diagram: true,
-    text: "Event Repository : la colonne vertébrale événementielle qui capte les événements métier (Core Banking, paiements, CRM, marché), les publie sur Kafka en Avro et les projette dans Oracle, PostgreSQL et MongoDB. J'y ai développé des producers et projectors pour le risque, l'ALM et les services titres (4 microservices, 5 MR mergées).",
+    text: "Socle événementiel qui capte les changements des applications métiers, les publie sur Kafka avec des schémas Avro et les projette dans des bases relationnelles et documentaires. J'y ai développé des microservices producteurs et projecteurs.",
     points: [
-      "capvar-producer : producer d'événements spreads_plus (RS-35) — schéma Avro, normalizer, SQL.",
-      "risque-projector : consumer SpreadPlus.",
-      "alm-projector : discount factor sur la courbe BAM, conversion du taux zéro-coupon, intérêts courus (ICNE) des obligations.",
-      "securities-services-projector : market data actions et OPCVM, migration Flyway.",
-      "Starters maison producer / projector : Spring Batch (Reader → Processor → Composite Writer), CI/CD Jenkins + Maven + SonarQube."
+      "Producteurs Spring Batch : lecture, transformation et publication d'événements typés.",
+      "Projecteurs Spring Boot : consommation des événements et mise à jour des vues métier.",
+      "Contrats d'événements versionnés (Avro) et migrations de schémas avec Flyway.",
+      "Build Maven, intégration continue et analyse de la qualité du code."
     ],
-    tags: ["Java 17", "Spring Boot", "Spring Kafka", "Avro", "Schema Registry", "CloudEvents", "Spring Batch", "JPA", "Flyway", "Oracle", "PostgreSQL", "MongoDB", "Maven", "Jenkins"]
+    tags: ["Java 17", "Spring Boot", "Spring Kafka", "Spring Batch", "Avro", "Flyway", "Maven"]
   },
   "cdg-idscc": {
     title: "IDSCC — RAG Copilot FinTech",

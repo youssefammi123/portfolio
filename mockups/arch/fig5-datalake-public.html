@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Public version of the Data Lake figure: no internal product, tool or model names. */
+  .grid {
+    display: grid;
+    grid-template-columns: 190px 200px 1fr 236px 220px;
+    grid-template-rows: 50px 742px;
+    column-gap: 34px;
+    row-gap: 16px;
+  }
+  .col { padding: 20px 18px; display: flex; flex-direction: column; }
+
+  .src-list { display: flex; flex-direction: column; justify-content: space-around; flex: 1; margin-top: 8px; }
+  .src { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; }
+  .src .ic-tile { width: 42px; height: 42px; border-radius: 11px; }
+  .src .ic-tile .ic { width: 22px; height: 22px; }
+  .src small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+
+  .store { align-items: center; text-align: center; }
+  .store .bucket { width: 120px; height: 120px; color: var(--accent); margin: 40px 0 14px; }
+  .store .bucket svg { stroke-width: 1.25; }
+  .store h3 { font-size: 19px; color: var(--accent-ink); }
+  .zones { display: grid; gap: 10px; width: 100%; margin-top: 26px; }
+  .zone { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 600; background: #fff; }
+  .zone small { display: block; font-weight: 400; color: var(--ink-3); font-size: 11.5px; }
+  .store .checks { margin-top: auto; text-align: left; width: 100%; padding: 16px 4px 4px; border-top: 1px dashed var(--line-2); }
+
+  .pipe { padding: 22px; display: grid; grid-template-rows: 1fr 1fr; gap: 28px; background: #fbfaff; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .step { padding: 16px; display: flex; flex-direction: column; gap: 12px; border-radius: 12px; }
+  .step .ic-tile { width: 48px; height: 48px; }
+  .step .ic-tile .ic { width: 26px; height: 26px; }
+  .step b { font-size: 15px; }
+  .step p { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+
+  .spark { align-items: stretch; }
+  .spark .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 8px 0 18px; border-bottom: 1px dashed var(--line-2); }
+  .spark .hero h3 { font-size: 17px; color: var(--accent-ink); }
+  .spark .hero p { font-size: 13px; color: var(--ink-2); }
+  .spark .checks { flex: 1; align-content: space-evenly; margin-top: 10px; }
+  .spark .checks li .ic { color: var(--accent); }
+
+  .cons .hero { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .cons .hero .ic-tile { width: 46px; height: 46px; background: var(--accent); color: #fff; }
+  .cons .hero .ic-tile .ic { width: 26px; height: 26px; }
+  .cons .hero b { font-size: 16px; color: var(--accent-ink); display: block; }
+  .cons .hero span { font-size: 12px; color: var(--ink-3); }
+  .svc { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; margin-bottom: 12px; font-size: 13px; font-weight: 600; background: #fff; }
+  .svc .ic-tile { width: 32px; height: 32px; }
+  .svc .ic-tile .ic { width: 18px; height: 18px; }
+  .cons p.small { margin-top: auto; text-align: center; color: var(--ink-2); }
+
+  .airflow-pill { margin-left: auto; background: #fff; color: var(--ink); border-radius: 9px; padding: 5px 12px 5px 6px; }
+  .airflow-pill .tech { font-size: 13px; }
+  .bottom { position: absolute; left: 44px; right: 44px; bottom: 34px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <header class="fig-head">
+    <div class="fig-title">
+      <span class="fig-tag">FIG. 01</span>
+      <h1>Data Lake <span>— des données externes aux jeux de données métiers</span></h1>
+    </div>
+    <div class="fig-meta">Collecte · traitement documentaire · calcul distribué</div>
+  </header>
+
+  <div class="grid">
+    <div class="stage-head"><span class="num">1</span>Sources</div>
+    <div class="stage-head"><span class="num">2</span>Stockage</div>
+    <div class="stage-head"><span class="num">3</span>Traitement documentaire<span class="airflow-pill"><span data-t="airflow" data-label="Airflow"></span></span></div>
+    <div class="stage-head"><span class="num">4</span>Calcul distribué</div>
+    <div class="stage-head"><span class="num">5</span>Consommation</div>
+
+    <div class="card col" id="c1">
+      <div class="eyebrow">Données externes</div>
+      <div class="src-list">
+        <div class="src"><span class="ic-tile" style="background:#efeafd;color:#5b3fd0"><i data-i="globe"></i></span><div>Sites web<small>publications publiques</small></div></div>
+        <div class="src"><span class="ic-tile" style="background:#fdecea;color:#d1352b"><i data-i="file"></i></span><div>PDF<small>rapports</small></div></div>
+        <div class="src"><span class="ic-tile" style="background:#e7f5ec;color:#1f8a4c"><i data-i="table"></i></span><div>Excel / CSV<small>tableaux</small></div></div>
+        <div class="src"><span class="ic-tile" style="background:#e5f5f5;color:#0f8a8a"><i data-i="image"></i></span><div>Images<small>documents scannés</small></div></div>
+      </div>
+    </div>
+
+    <div class="card col store" id="c2">
+      <i class="bucket" data-i="bucket"></i>
+      <h3>Stockage objet</h3>
+      <div class="zones">
+        <div class="zone">Zone brute<small>fichiers tels que collectés</small></div>
+        <div class="zone">Zone préparée<small>données nettoyées</small></div>
+        <div class="zone">Zone exposée<small>jeux de données prêts</small></div>
+      </div>
+      <ul class="checks">
+        <li><i data-i="check"></i>Scalable</li>
+        <li><i data-i="check"></i>Sécurisé</li>
+        <li><i data-i="check"></i>Traçable</li>
+      </ul>
+    </div>
+
+    <div class="card pipe" id="c3">
+      <div class="row">
+        <div class="card step" id="p1"><span class="ic-tile"><i data-i="scan"></i></span><b>Prétraitement</b><p>Format, netteté et orientation des documents</p></div>
+        <div class="card step" id="p2"><span class="ic-tile"><i data-i="doc"></i></span><b>OCR</b><p>Reconnaissance du texte des documents scannés</p></div>
+        <div class="card step" id="p3"><span class="ic-tile"><i data-i="table"></i></span><b>Détection de tableaux</b><p>Modèle de deep learning qui repère les tableaux dans les pages</p></div>
+      </div>
+      <div class="row">
+        <div class="card step" id="p6"><span class="ic-tile"><i data-i="filecheck"></i></span><b>Normalisation</b><p>Formats communs et contrôles de qualité avant chargement</p></div>
+        <div class="card step" id="p5"><span class="ic-tile"><i data-i="search"></i></span><b>Classification</b><p>Identification du type de document et découpage en sections</p></div>
+        <div class="card step" id="p4"><span class="ic-tile"><i data-i="layers"></i></span><b>Extraction structurée</b><p>Lignes, colonnes et cellules converties en données tabulaires</p></div>
+      </div>
+    </div>
+
+    <div class="card col spark" id="c4">
+      <div class="hero">
+        <span data-t="spark" data-nolabel class="xl"></span>
+        <h3>Apache Spark</h3>
+        <p>Traitements distribués</p>
+      </div>
+      <ul class="checks">
+        <li><i data-i="check"></i>Nettoyage et dédoublonnage</li>
+        <li><i data-i="check"></i>Agrégations</li>
+        <li><i data-i="check"></i>Calcul d'indicateurs</li>
+        <li><i data-i="check"></i>Préparation des jeux de données</li>
+      </ul>
+    </div>
+
+    <div class="card col cons" id="c5">
+      <div class="hero"><span class="ic-tile"><i data-i="layers"></i></span><div><b>Services de données</b><span>Accès pour les équipes métiers</span></div></div>
+      <div class="svc"><span class="ic-tile"><i data-i="plug"></i></span>API REST</div>
+      <div class="svc"><span class="ic-tile"><i data-i="search"></i></span>Recherche plein texte</div>
+      <div class="svc"><span class="ic-tile"><i data-i="trend"></i></span>Tableaux de bord</div>
+      <div class="svc"><span class="ic-tile"><i data-i="table"></i></span>Exports de données</div>
+      <p class="small">Données structurées et à jour pour les analyses métiers</p>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="legend">
+      <div><span class="lg-box"></span>Étape de traitement</div>
+      <div><span class="lg-line"></span>Flux de données</div>
+      <div><span data-t="airflow" data-label="Orchestration"></span></div>
+      <div><span data-t="python" data-label="Traitements Python"></span></div>
+      <div><span data-t="spark" data-label="Calcul distribué"></span></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+<script>
+  window.wire = function () {
+    link("c1", "r", "c2", "l");
+    link("c2", "r", "c3", "l");
+    link("p1", "r", "p2", "l"); link("p2", "r", "p3", "l");
+    link("p4", "l", "p5", "r"); link("p5", "l", "p6", "r");
+    link("p3", "b", "p4", "t", { f1: 0.5, f2: 0.5 });
+    link("c3", "r", "c4", "l");
+    link("c4", "r", "c5", "l");
+  };
+</script>
+</body>
+</html>

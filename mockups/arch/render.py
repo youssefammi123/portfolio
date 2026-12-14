@@ -14,10 +14,8 @@ EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "assets", "images"))
 TARGET = {
-    "fig1-datalake-pipeline": "project-datalake-pipeline.png",
-    "fig2-datalake-watchtower": "project-datalake-watchtower.png",
-    "fig3-event-repo": "project-event-repo.png",
-    "fig4-event-cicd": "project-event-cicd.png",
+    "fig5-datalake-public": "project-datalake-public.png",
+    "fig6-event-public": "project-event-public.png",
 }
 SCALE = 1.5
 
