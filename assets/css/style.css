@@ -611,22 +611,17 @@ article { display: none; }
 
 article.active {
   display: block;
-  animation: pageIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes pageIn {
   0% {
     opacity: 0;
-    transform: translateY(22px);
-    filter: blur(4px);
-  }
-  60% {
-    filter: blur(0);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -3032,10 +3027,10 @@ body.cv-viewer-open { overflow: hidden; }
 
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -3659,3 +3654,92 @@ body:has(.project-modal-container.active) .term-launcher,
 /* the shots keep their tech bar bottom-left: the employer badge goes top-right */
 .project-img > img.project-shot ~ .project-logo-badge { left: auto; bottom: auto; top: 10px; right: 10px; }
 .project-modal-banner.is-shot .project-modal-logo { left: auto; bottom: auto; top: 14px; right: 68px; }
+
+/*-----------------------------------*\
+  #CURSOR
+\*-----------------------------------*/
+
+html.has-cx * { cursor: none !important; }
+html.has-cx :is(input, textarea, select, [contenteditable="true"], iframe) { cursor: auto !important; }
+html.has-cx :is(input:not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]) { cursor: text !important; }
+
+.cx-dot,
+.cx-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.cx-dot.is-on,
+.cx-ring.is-on { opacity: 1; }
+
+.cx-dot.is-text,
+.cx-ring.is-text { opacity: 0; }
+
+.cx-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #ffe2a0;
+  box-shadow: 0 0 8px rgba(255, 193, 84, 0.9);
+}
+
+.cx-ring {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+}
+
+.cx-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cx-rim {
+  fill: rgba(255, 193, 84, 0);
+  stroke: rgba(255, 214, 140, 0.85);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s ease;
+}
+
+.cx-orbit {
+  fill: none;
+  stroke: rgba(255, 193, 84, 0.7);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+  animation: cxOrbit 2.4s linear infinite;
+}
+
+.cx-ring.is-hot svg { transform: scale(1.6); }
+.cx-ring.is-hot .cx-rim { fill: rgba(255, 193, 84, 0.1); }
+.cx-ring.is-hot .cx-orbit { animation-duration: 0.9s; }
+.cx-ring.is-down svg { transform: scale(0.8); }
+
+.cx-ring::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 193, 84, 0.8);
+  opacity: 0;
+}
+
+.cx-ring.is-click::after { animation: cxClick 0.5s ease-out; }
+
+@keyframes cxOrbit { to { stroke-dashoffset: -36; } }
+
+@keyframes cxClick {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3.2); }
+}

@@ -296,7 +296,7 @@ for (let i = 0; i < navigationLinks.length; i++) {
         pages[j].classList.add("active");
         navigationLinks[j].classList.add("active");
         restartPageAnimation(pages[j]);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "instant" });
         observeReveals();
       } else {
         pages[j].classList.remove("active");
@@ -766,7 +766,7 @@ const observeReveals = function () {
   document.querySelectorAll(".service-item, .timeline-item, .project-item.active, .blog-post-item, .skill-group, .clients-item").forEach(function (el, index) {
     el.classList.add("reveal");
     el.classList.remove("visible");
-    el.style.transitionDelay = Math.min(index * 0.05, 0.5) + "s";
+    el.style.transitionDelay = Math.min(index * 0.015, 0.09) + "s";
     if (revealObserver) revealObserver.observe(el);
     else el.classList.add("visible");
   });
